@@ -75,13 +75,14 @@
 <h2>Where damage was reported, period by period</h2>
 <div class="card">
   <div class="phases" id="phases" role="group" aria-label="Period"></div>
+  <div class="ctl" style="margin:0 0 8px;align-items:center"><label style="font-weight:600"><input type="checkbox" id="dayOn"> Day by day</label><button id="dayPlay" disabled>Play</button><input type="range" id="dayRange" min="0" max="140" value="0" step="1" disabled aria-label="Day" style="flex:1;min-width:160px;max-width:520px"><span id="dayLab" class="note" style="min-width:130px"></span></div>
   <div class="ctl" style="margin:0 0 10px"><label style="font-weight:600"><input type="checkbox" id="showHeat"> Heatmap: shade the most-affected areas in the selected period</label></div>
   <div class="mapwrap">
     <div id="map"></div>
     <div id="side"></div>
   </div>
   <div class="legend" id="legend"></div>
-  <div class="note" id="heatKey" style="display:none;margin-top:6px">Heatmap: <span style="display:inline-block;vertical-align:middle;width:110px;height:10px;border-radius:5px;background:linear-gradient(90deg,#fde0b2,#fba94c,#e8590c,#8f1d0a)"></span> fewer → more dated buildings close together in the selected period. It follows the period buttons above and shows only buildings with a date, so it reflects what was reported and dated, not all damage.</div>
+  <div class="note" id="heatKey" style="display:none;margin-top:6px">Heatmap: <span style="display:inline-block;vertical-align:middle;width:110px;height:10px;border-radius:5px;background:linear-gradient(90deg,#fde0b2,#fba94c,#e8590c,#8f1d0a)"></span> fewer → more dated buildings close together in the selected period. It follows the period buttons or the day-by-day slider above (day by day it is cumulative: everything dated up to that day) and shows only buildings with a date, so it reflects what was reported and dated, not all damage.</div>
   <div class="ctl">
     <label><input type="checkbox" id="showUnd"> Show undated buildings (grey)</label>
     <label><input type="checkbox" id="showBar" checked> Barricades active in the period</label>
@@ -189,6 +190,8 @@ const lay=L.layerGroup().addTo(map);
 let heat=null;
 const HG={0.25:"#fde0b2",0.5:"#fba94c",0.75:"#e8590c",1:"#8f1d0a"};
 let cur=-2; // -2 = all dated
+let day=null; // null = period mode; otherwise days since 13 May 2024
+const dstr=n=>new Date(Date.UTC(2024,4,13+n)).toISOString().slice(0,10);
 const SIDE={
  "-2":["All dated buildings","Every mapped building with a date, May to September 2024. The cluster in northern Nouméa and Koutio is the first three days; the scattered points in the bush and islands are June to September."],
  0:["13–14 May","Fires in six districts at once across the north of Nouméa and Koutio: shops, factories, schools, police posts and community buildings."],
@@ -201,25 +204,37 @@ const SIDE={
 function active(b,i){ if(i===-2) return true; const s=PH[i][1],e=PH[i][2],a=b[5],z=b[6]||b[5]; return a&&a<=e&&z>=s; }
 function draw(){
   lay.clearLayers();
+  const D=day===null?null:dstr(day);
   const und=document.getElementById("showUnd").checked, sb=document.getElementById("showBar").checked;
   if(und) P.filter(p=>!p[5]).forEach(p=>L.circleMarker([p[2],p[3]],{radius:3.5,color:"#8a8f98",weight:1,fillColor:"#c9ccd1",fillOpacity:.6}).bindPopup("<b>"+esc(p[0])+"</b><br>"+esc(p[1])+"<br><i>undated</i>").addTo(lay));
-  if(sb) B.filter(b=>active(b,cur)).forEach(b=>L.marker([b[2],b[3]],{icon:L.divIcon({className:"",html:'<span class="dia" style="border-color:'+(b[4]==="r"?"#0b5cad":b[4]==="p"?"#333":"#888")+'"></span>',iconSize:[13,13],iconAnchor:[6,6]})}).bindPopup("<b>Barricade: "+esc(b[0])+"</b><br>"+esc(b[1])+"<br>"+(b[4]==="r"?"Residents":b[4]==="p"?"Protesters":"Holder not known")+"; first reported "+fmt(b[5])+(b[6]?", last "+fmt(b[6]):"")).addTo(lay));
-  const sel=dated.filter(p=>cur===-2||ph(p[5])===cur);
+  const act=b=>D?(b[5]&&b[5]<=D&&(b[6]||b[5])>=D):active(b,cur);
+  if(sb) B.filter(act).forEach(b=>L.marker([b[2],b[3]],{icon:L.divIcon({className:"",html:'<span class="dia" style="border-color:'+(b[4]==="r"?"#0b5cad":b[4]==="p"?"#333":"#888")+'"></span>',iconSize:[13,13],iconAnchor:[6,6]})}).bindPopup("<b>Barricade: "+esc(b[0])+"</b><br>"+esc(b[1])+"<br>"+(b[4]==="r"?"Residents":b[4]==="p"?"Protesters":"Holder not known")+"; first reported "+fmt(b[5])+(b[6]?", last "+fmt(b[6]):"")).addTo(lay));
+  const sel=D?dated.filter(p=>p[5]<=D):dated.filter(p=>cur===-2||ph(p[5])===cur);
+  const isNew=p=>!D||p[5]===D, nw=sel.filter(isNew);
   const hot=document.getElementById("showHeat").checked&&!!L.heatLayer;
   if(heat){ map.removeLayer(heat); heat=null; }
-  if(hot) heat=L.heatLayer(sel.map(p=>[p[2],p[3],1]),{radius:30,blur:24,minOpacity:.35,max:cur===-2?10:4,maxZoom:map.getZoom(),gradient:HG}).addTo(map);
+  if(hot) heat=L.heatLayer(sel.map(p=>[p[2],p[3],1]),{radius:30,blur:24,minOpacity:.35,max:D?6:cur===-2?10:4,maxZoom:map.getZoom(),gradient:HG}).addTo(map);
   document.getElementById("heatKey").style.display=hot?"":"none";
-  sel.forEach(p=>L.circleMarker([p[2],p[3]],hot?{radius:3,color:"#fff",weight:1,fillColor:"#222",fillOpacity:.8}:{radius:6.5,color:"#fff",weight:2,fillColor:GC[p[4]],fillOpacity:.95}).bindPopup("<b>"+esc(p[0])+"</b><br>"+esc(p[1])+"<br>"+GN[p[4]]+" · "+(p[6]?"about ":"")+fmt(p[5])+"<br><span style='color:#667080'>"+esc(p[9])+"</span>").addTo(lay));
-  const ks=K.filter(k=>k[4]&&(cur===-2||ph(k[4])===cur));
+  sel.forEach(p=>L.circleMarker([p[2],p[3]],D&&isNew(p)?{radius:7.5,color:"#111",weight:2,fillColor:GC[p[4]],fillOpacity:1}:hot?{radius:3,color:"#fff",weight:1,fillColor:"#222",fillOpacity:.8}:D?{radius:4.5,color:"#fff",weight:1,fillColor:GC[p[4]],fillOpacity:.6}:{radius:6.5,color:"#fff",weight:2,fillColor:GC[p[4]],fillOpacity:.95}).bindPopup("<b>"+esc(p[0])+"</b><br>"+esc(p[1])+"<br>"+GN[p[4]]+" · "+(p[6]?"about ":"")+fmt(p[5])+"<br><span style='color:#667080'>"+esc(p[9])+"</span>").addTo(lay));
+  const ks=K.filter(k=>k[4]&&(D?k[4]<=D:(cur===-2||ph(k[4])===cur)));
   ks.forEach(k=>L.marker([k[2],k[3]],{icon:L.divIcon({className:"",html:'<span class="kmark" style="font-size:17px;text-shadow:0 0 3px #fff,0 0 3px #fff">✚</span>',iconSize:[16,16],iconAnchor:[8,10]})}).bindPopup("<b>"+esc(k[0])+"</b><br>"+esc(k[1])+" · "+fmt(k[4])+"<br><span style='color:#667080'>"+esc(k[5])+"</span>").addTo(lay));
   const g=[0,0,0,0,0]; sel.forEach(p=>g[p[4]]++);
-  const zc={}; sel.forEach(p=>zc[p[8]]=(zc[p[8]]||0)+1);
+  const zc={}; (D?nw:sel).forEach(p=>zc[p[8]]=(zc[p[8]]||0)+1);
   const top=Object.entries(zc).sort((a,b)=>b[1]-a[1]).slice(0,4).map(e=>esc(e[0])+" ("+e[1]+")").join("; ");
-  document.getElementById("side").innerHTML="<h3>"+SIDE[cur][0]+"</h3><div class='stat'><div><b>"+sel.length+"</b>dated buildings</div><div><b>"+ks.length+"</b>death records</div><div><b>"+B.filter(b=>active(b,cur)).length+"</b>barricade areas</div></div><p>"+SIDE[cur][1]+"</p><p class='note'><b>Most affected:</b> "+(top||"none")+"</p><p class='note'>"+g.map((n,i)=>n?'<span class="sw" style="background:'+GC[i]+'"></span> '+n+" "+GN[i].toLowerCase():"").filter(Boolean).join("<br>")+"</p>";
-  [...document.querySelectorAll("#phases button")].forEach(b=>b.classList.toggle("on",+b.dataset.i===cur));
+  document.getElementById("side").innerHTML="<h3>"+(D?fmt(D):SIDE[cur][0])+"</h3><div class='stat'><div><b>"+(D?nw.length:sel.length)+"</b>"+(D?"new that day":"dated buildings")+"</div>"+(D?"<div><b>"+sel.length+"</b>to date</div>":"")+"<div><b>"+ks.length+"</b>death records"+(D?" to date":"")+"</div><div><b>"+B.filter(act).length+"</b>barricade areas"+(D?" active":"")+"</div></div><p>"+(D?"Buildings dated to this day are drawn large with a dark outline; earlier ones are small and faded. "+(nw.length?"<b>New:</b> "+nw.slice(0,8).map(p=>esc(p[0])).join("; ")+(nw.length>8?"; and "+(nw.length-8)+" more":"")+".":"No mapped building is dated to this day."):SIDE[cur][1])+"</p><p class='note'><b>"+(D?"Areas hit that day":"Most affected")+":</b> "+(top||"none")+"</p><p class='note'>"+g.map((n,i)=>n?'<span class="sw" style="background:'+GC[i]+'"></span> '+n+" "+GN[i].toLowerCase():"").filter(Boolean).join("<br>")+"</p>";
+  [...document.querySelectorAll("#phases button")].forEach(b=>b.classList.toggle("on",day===null&&+b.dataset.i===cur));
+  document.getElementById("dayLab").textContent=D?fmt(D):"13 May – 30 Sep 2024";
 }
 const pb=document.getElementById("phases");
-[[-2,"All dated"]].concat(PH.map((p,i)=>[i,p[0]])).forEach(([i,l])=>{ const b=document.createElement("button"); b.textContent=l; b.dataset.i=i; b.onclick=()=>{cur=i; draw(); if(i>=4) map.setView([-21.6,165.9],8); else if(map.getZoom()<11) map.setView([-22.225,166.46],12);}; pb.appendChild(b); });
+[[-2,"All dated"]].concat(PH.map((p,i)=>[i,p[0]])).forEach(([i,l])=>{ const b=document.createElement("button"); b.textContent=l; b.dataset.i=i; b.onclick=()=>{cur=i; dayOff(); draw(); if(i>=4) map.setView([-21.6,165.9],8); else if(map.getZoom()<11) map.setView([-22.225,166.46],12);}; pb.appendChild(b); });
+let timer=null;
+const dOn=document.getElementById("dayOn"), dR=document.getElementById("dayRange"), dP=document.getElementById("dayPlay");
+function stop(){ clearInterval(timer); timer=null; dP.textContent="Play"; }
+function dayOff(){ stop(); dOn.checked=false; dR.disabled=dP.disabled=true; day=null; }
+dOn.onchange=()=>{ if(dOn.checked){ dR.disabled=dP.disabled=false; day=+dR.value; } else dayOff(); draw(); };
+dR.oninput=()=>{ day=+dR.value; draw(); };
+dP.onclick=()=>{ if(timer){ stop(); return; } if(+dR.value>=+dR.max) dR.value=0; dP.textContent="Pause";
+  timer=setInterval(()=>{ if(+dR.value>=+dR.max){ stop(); return; } dR.value=+dR.value+1; day=+dR.value; draw(); },450); };
 document.getElementById("showHeat").onchange=draw; map.on("zoomend",()=>{ if(heat) draw(); });
 document.getElementById("showUnd").onchange=draw; document.getElementById("showBar").onchange=draw;
 document.getElementById("zNou").onclick=()=>map.setView([-22.225,166.46],12);
