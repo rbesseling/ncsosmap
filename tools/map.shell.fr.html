@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Émeutes de 2024 en Nouvelle-Calédonie : bâtiments endommagés et barrages</title>
+<meta name="claude:search" content="Une carte interactive des émeutes de mai 2024 en Nouvelle-Calédonie. Elle montre les bâtiments endommagés et détruits, les barrages, les interpellations et les décès sous forme de marqueurs que l’on peut filtrer par type et par jour, avec des notes et des sources pour chacun. Des onglets donnent une synthèse, les chiffres des coûts et la liste des sources. Aussi appelée carte des dégâts ou carte des émeutes de Nouméa.">
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet.heat/0.2.0/leaflet-heat.js"></script>
+<style>
+  :root { --bg:#f7f5f1; --panel:#ffffff; --ink:#1f2328; --muted:#667080; --line:#e2ded6; --accent:#0b5cad; }
+  * { box-sizing:border-box; }
+  html,body { height:100%; margin:0; }
+  body { background:var(--bg); color:var(--ink); font:14px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+         display:grid; grid-template-columns:390px 1fr; grid-template-rows:100%; }
+  aside { background:var(--panel); border-right:1px solid var(--line); overflow:auto; min-height:0; }
+  header { padding:16px 16px 10px; }
+  h1 { font-size:17px; margin:0 0 4px; line-height:1.25; }
+  header p { margin:0; color:var(--muted); font-size:12.5px; }
+  .tabs { display:flex; border-bottom:1px solid var(--line); padding:0 16px; gap:4px; position:sticky; top:0; background:var(--panel); z-index:3; }
+  .tabs button { font:inherit; font-weight:600; border:0; background:none; padding:8px 10px; cursor:pointer; color:var(--muted); border-bottom:2px solid transparent; }
+  .tabs button.on { color:var(--ink); border-bottom-color:var(--accent); }
+  .filters, .sec { padding:10px 16px; border-bottom:1px solid var(--line); }
+  h2 { font-size:11px; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); margin:8px 0 4px; font-weight:600; }
+  .filters h2:first-child, .sec h2:first-child { margin-top:0; }
+  .filters label { display:flex; align-items:center; gap:8px; cursor:pointer; font-size:13px; padding:2px 0; }
+  .dot { width:12px; height:12px; border-radius:50%; flex:none; border:2px solid; }
+  .dia { width:11px; height:11px; flex:none; border:2px solid; transform:rotate(45deg); margin:0 1px; }
+  .approx { background:transparent !important; }
+  .count { margin-left:auto; color:var(--muted); font-variant-numeric:tabular-nums; }
+  .key { font-size:12px; color:var(--muted); display:flex; flex-wrap:wrap; gap:6px 14px; padding-top:8px; }
+  .key span { display:flex; align-items:center; gap:6px; }
+  a { color:var(--accent); }
+  .group { padding:8px 16px 4px; font-size:11px; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); background:var(--bg); position:sticky; top:37px; z-index:1; }
+  .item { padding:8px 16px; border-bottom:1px solid var(--line); cursor:pointer; display:flex; gap:10px; align-items:flex-start; }
+  .item:hover { background:#faf8f4; }
+  .item .dot, .item .dia { margin-top:4px; }
+  .item b { font-weight:600; display:block; }
+  .item small { color:var(--muted); }
+  footer { padding:10px 16px; font-size:11.5px; color:var(--muted); }
+  /* summary */
+  .tiles { display:grid; grid-template-columns:1fr 1fr 1fr; gap:8px; }
+  .tile { border:1px solid var(--line); border-radius:8px; padding:8px 10px; }
+  .tile b { display:block; font-size:20px; line-height:1.2; font-variant-numeric:tabular-nums; }
+  .tile small { color:var(--muted); font-size:11.5px; line-height:1.3; display:block; }
+  .row { display:grid; grid-template-columns:128px 1fr 26px; align-items:center; gap:8px; font-size:12.5px; margin:5px 0; }
+  .row .lab { line-height:1.2; }
+  .row .n { text-align:right; font-variant-numeric:tabular-nums; color:var(--muted); }
+  .bar { display:flex; gap:2px; height:14px; }
+  .bar i { display:block; height:100%; min-width:2px; }
+  .bar i:last-child { border-radius:0 4px 4px 0; }
+  .legend { display:flex; flex-wrap:wrap; gap:4px 12px; font-size:11.5px; color:var(--muted); margin:6px 0 2px; }
+  .legend span { display:flex; align-items:center; gap:5px; }
+  .sw { width:10px; height:10px; border-radius:2px; display:inline-block; }
+  .note { font-size:11.5px; color:var(--muted); margin:6px 0 0; }
+  table { border-collapse:collapse; width:100%; font-size:12.5px; }
+  td, th { text-align:left; padding:5px 6px 5px 0; border-bottom:1px solid var(--line); vertical-align:top; }
+  th { font-size:11px; color:var(--muted); font-weight:600; }
+  td.num { white-space:nowrap; font-variant-numeric:tabular-nums; font-weight:600; }
+  td small { color:var(--muted); display:block; }
+  .wk { display:flex; align-items:flex-end; gap:2px; height:90px; border-bottom:1px solid var(--line); }
+  .wk div { flex:1; background:#c62828; border-radius:3px 3px 0 0; min-height:0; position:relative; }
+  .wk div span { position:absolute; top:-15px; left:0; right:0; text-align:center; font-size:10px; color:var(--muted); }
+  .wkx { display:flex; justify-content:space-between; font-size:10.5px; color:var(--muted); margin-top:3px; }
+  .src { margin:0; padding-left:22px; font-size:12.5px; } .src li { margin:3px 0; overflow-wrap:anywhere; }
+  /* map + timeline */
+  main { display:grid; grid-template-rows:1fr auto; min-height:0; min-width:0; }
+  #map { min-height:240px; }
+  #tl { background:var(--panel); border-top:1px solid var(--line); padding:8px 14px 10px; display:grid; grid-template-columns:auto auto 1fr auto; gap:6px 12px; align-items:center; font-size:13px; }
+  #tl label { display:flex; align-items:center; gap:6px; cursor:pointer; font-weight:600; }
+  #tl button { font:inherit; border:1px solid var(--line); background:#fff; border-radius:6px; padding:3px 10px; cursor:pointer; }
+  #tl button:disabled, #tl input[type=range]:disabled { opacity:.4; cursor:default; }
+  #tlwrap { position:relative; }
+  #spark { display:flex; align-items:flex-end; gap:1px; height:22px; margin:0 8px; }
+  #spark i { flex:1; background:#c62828; opacity:.55; min-height:0; }
+  #spark i.cur { opacity:1; outline:1px solid #111; }
+  #tl input[type=range] { width:100%; margin:0; }
+  #tldate { font-variant-numeric:tabular-nums; min-width:210px; text-align:right; }
+  #tldate b { display:block; }
+  #tldate small { color:var(--muted); }
+  .leaflet-popup-content { font-size:13px; line-height:1.4; margin:12px 14px; }
+  .leaflet-popup-content b { font-size:14px; }
+  .pmedia { margin-top:8px; }
+  .pmedia .pimg { display:block; width:100%; max-height:190px; object-fit:cover; border-radius:6px; margin-bottom:4px; background:#eee; }
+  .pmedia small { display:block; line-height:1.3; }
+  .tag { display:inline-block; font-size:11px; padding:1px 7px; border-radius:10px; color:#fff; margin:4px 4px 4px 0; }
+  .tag.loc { background:#eef0f3; color:#444; }
+  .dm { border-radius:50%; background:rgba(0,105,92,.82); border:2px solid #fff; box-shadow:0 0 0 1.5px #00695c; color:#fff; font:600 11px/1 system-ui,sans-serif; text-align:center; box-sizing:border-box; }
+  .dnames { max-height:150px; overflow:auto; margin:6px 0; font-size:11.5px; line-height:1.45; }
+  .bm { width:14px; height:14px; border:2.5px solid; transform:rotate(45deg); box-shadow:0 0 0 1.5px #fff; }
+  @media (max-width:820px) { body { grid-template-columns:1fr; grid-template-rows:55% 45%; } aside { order:2; border-right:0; border-top:1px solid var(--line); }
+    #tl { grid-template-columns:auto auto 1fr; } #tldate { grid-column:1 / -1; text-align:left; } }
+.prov{font-size:12px;line-height:1.4;margin:6px 0 0;padding:6px 8px;border-left:3px solid #888;background:rgba(128,128,128,.12);border-radius:3px}
+.when{font-size:12.5px;line-height:1.45;margin:6px 0 0}
+.lang{font-size:12px;margin:0 0 6px}.lang b{font-weight:700}
+</style>
+</head>
+<body>
+<aside>
+  <header>
+    <div class="lang"><a href="nc-2024-damage-map.html" lang="en" hreflang="en">English</a> · <b>Français</b></div>
+    <h1>Émeutes de 2024 en Nouvelle-Calédonie : bâtiments endommagés et barrages</h1>
+    <p>Sites nommés signalés dans la presse, mai-septembre 2024. Un tableau partiel : environ 2 500 bâtiments ont été signalés comme endommagés et bien plus de 90 barrages ont été levés ; aucun inventaire officiel site par site n’a été publié. <a href="nc-2024-timeline.fr.html">Chronologie et tendances →</a></p>
+    <p class="when"><b>Quand cela s’est produit.</b> Les émeutes ont commencé le soir du 13 mai 2024, alors que le Parlement français débattait d’une modification du corps électoral pour les élections provinciales. Les destructions les plus graves ont eu lieu du 13 au 15 mai. L’état d’urgence a été en vigueur du 15 au 28 mai, et la réforme a été suspendue le 12 juin. Les violences ont repris à partir du 23 juin, après le transfert dans l’Hexagone de responsables indépendantistes interpellés, et se sont poursuivies par endroits jusqu’en septembre. Le couvre-feu nocturne a été levé le 2 décembre 2024.</p>
+<p class="prov"><b>Recherche indépendante en sources ouvertes.</b> Tout ce qui figure ici est compilé à partir d’informations accessibles au public : articles de presse, publications officielles, OpenStreetMap et livres publiés, tous répertoriés dans l’onglet Sources. Il ne s’agit pas d’un document officiel et il peut comporter des erreurs ou des lacunes.</p>
+  </header>
+  <div class="tabs"><button id="tabSites" class="on">Sites</button><button id="tabSum">Synthèse et coûts</button><button id="tabSrc">Sources</button></div>
+  <div id="paneSites">
+    <div class="filters" id="filters"></div>
+    <div id="list"></div>
+  </div>
+  <div id="paneSum" hidden>
+    <div class="sec"><div class="tiles" id="tiles"></div></div>
+    <div class="sec">
+      <h2>Bâtiments cartographiés par type</h2>
+      <div class="legend" id="typeLegend"></div>
+      <div id="typeChart"></div>
+      <p class="note">Les chiffres correspondent aux sites figurant sur cette carte, et non à l’ensemble des bâtiments endommagés. Officiellement, environ 700 à 900 entreprises, 25 établissements scolaires (dont 6 détruits), 21 cabinets médicaux, 6 pharmacies et plus de 200 maisons ont été touchés.</p>
+    </div>
+    <div class="sec">
+      <h2>Signalements de dégâts cartographiés par semaine</h2>
+      <div class="wk" id="wk"></div><div class="wkx" id="wkx"></div>
+      <p class="note" id="wkNote"></p>
+    </div>
+    <div class="sec">
+      <h2>Estimation du coût total par le gouvernement</h2>
+      <div class="legend" id="costLegend"></div>
+      <div class="bar" id="costBar" style="height:22px"></div>
+      <p class="note">265,7 milliards de F CFP (environ 2,2 milliards d’euros), montant provisoire au 22 juin 2024. Les chiffres ultérieurs diffèrent : « plus de 260 milliards » (2025) et « plus de 200 milliards » selon les assureurs (2026).</p>
+    </div>
+    <div class="sec">
+      <h2>Chiffres clés</h2>
+      <table id="costTable"></table>
+    </div>
+    <div class="sec">
+      <h2>Locaux d’entreprise détruits par quartier</h2>
+      <table id="hoodTable"></table>
+      <h2>Décès</h2>
+      <p class="note" style="margin:0 0 8px">Quatorze personnes ont été tuées par balle entre le 15 mai et le 19 septembre 2024 : douze civils, pour la plupart kanak, et deux gendarmes. Sept ont été tuées par des gendarmes ou des policiers, cinq par des civils, un gendarme par un tireur non identifié et un autre par le tir accidentel d’un collègue. Les noms et les circonstances sont ceux publiés par La 1ère. D’autres personnes sont mortes de façon indirecte : un motard à un barrage, un patient dialysé qui n’a pas pu accéder aux soins, et un bébé perdu avant la naissance près de Boulouparis.</p>
+      <h2>Interpellations au fil du temps</h2>
+      <p class="note" style="margin:0 0 8px">Cumuls communiqués par le haut-commissariat. La seule répartition géographique jamais publiée distingue la zone police (la ville de Nouméa) et la zone gendarmerie (tout le reste du territoire). Le procureur a recensé 2 530 personnes placées en garde à vue à janvier 2025, dont 502 ont été déférées devant un juge et 243 incarcérées.</p>
+      <table><tr><th>Date</th><th>Total des interpellations</th><th>Zone police</th><th>Zone gendarmerie</th></tr><tr><td>15 mai 2024</td><td>plus de 130</td><td></td><td></td></tr><tr><td>16 mai 2024</td><td>près de 200</td><td></td><td></td></tr><tr><td>27 mai 2024</td><td>plus de 460</td><td></td><td></td></tr><tr><td>30 mai 2024</td><td>614</td><td></td><td></td></tr><tr><td>6 juin 2024</td><td>864</td><td></td><td></td></tr><tr><td>13 juin 2024</td><td>1 139</td><td>711</td><td>428</td></tr><tr><td>24 juin 2024</td><td>1 493</td><td></td><td></td></tr><tr><td>5 juillet 2024</td><td>1 703</td><td></td><td></td></tr><tr><td>2 août 2024</td><td>2 235</td><td>1 252</td><td>983</td></tr><tr><td>14 août 2024</td><td>2 459</td><td>1 331</td><td>1 128</td></tr><tr><td>26 août 2024</td><td>2 625</td><td>1 415</td><td>1 210</td></tr><tr><td>24 septembre 2024</td><td>2 938</td><td></td><td></td></tr><tr><td>31 décembre 2024</td><td>3 702</td><td></td><td></td></tr></table>
+      <p class="note">Établissements figurant sur la liste du gouvernement pour le dispositif de chômage total spécifique lié aux émeutes, qui recense les locaux endommagés à 50 % au moins. Elle ne couvre que les entreprises dont les salariés privés d’emploi ont eu recours au dispositif, et sous-estime donc le total ; le quartier est celui indiqué dans la liste. 423 établissements au total.</p>
+    </div>
+    <div class="sec">
+      <h2>Sites particuliers</h2>
+      <table id="siteTable"></table>
+      <p class="note">1 euro = 119,33 F CFP (parité fixe). Les chiffres proviennent de dates et de périmètres différents et ne doivent pas être additionnés.</p>
+    </div>
+  </div>
+  <div id="paneSrc" hidden>
+    <div class="sec">
+      <h2>Comment cette carte a été établie</h2>
+      <p class="note" style="font-size:12.5px;color:var(--ink);margin:0">Aucun inventaire officiel, bâtiment par bâtiment, des dégâts de 2024 n’a été publié. Les sites ont été recensés par des recherches par mots-clés dans les archives de presse ci-dessous, puis par la lecture de chaque article. Seuls les sites nommés ou localisables sont cartographiés.</p>
+      <p class="note">Les coordonnées proviennent d’OpenStreetMap (objets nommés, interrogés via l’API Overpass). Les marqueurs creux sont placés par quartier, et non à l’adresse. Les marqueurs gris sont des bâtiments répertoriés comme ruines dans OpenStreetMap, sans lien confirmé avec les émeutes. La fenêtre de chaque marqueur indique le média dont provient l’information.</p>
+      <p class="note">Les couches aériennes de la carte (en haut à droite) sont des versions d’Esri World Imagery Wayback, prises par les satellites Maxar à environ 0,5 m de résolution : avant les émeutes (29 septembre 2019 pour Nouméa et Dumbéa, 15 novembre 2022 pour Païta), après (30 août et 21 septembre 2024 ; 28 février 2025 pour Païta) et un an plus tard (25 septembre 2025). Les dates ont été relevées dans les métadonnées d’Esri pour quatre points et peuvent différer ailleurs.</p>
+      <p class="note">La couverture est partielle : les recherches ont été faites par mots-clés, sans lecture intégrale de chaque archive, et quelques articles étaient réservés aux abonnés. Les titres ci-dessous sont ceux des articles eux-mêmes, sauf lorsqu’une page n’en fournissait pas.</p>
+    </div>
+    <div class="sec" id="todoSrc">
+      <h2>Sources restant à vérifier</h2>
+      <p class="note" style="margin:0 0 8px">Pas encore explorées. Classées dans l’ordre prévu, les plus prometteuses d’abord.</p>
+      <p class="note" style="font-size:12.5px;color:var(--ink);margin:8px 0 2px"><b>Phase 1 · Susceptible d’ajouter des bâtiments nommés (en partie réalisée)</b></p>
+      <p class="note" style="margin:2px 0 4px">Vérifié à ce jour : la liste des sites municipaux endommagés établie par Dumbéa et la liste de 13 sites de la province Sud figurent désormais sur la carte. Les procès-verbaux du conseil municipal de Nouméa confirment « plus de 37 » bâtiments municipaux, sans les nommer. Le recensement et la carte de la CCI restent non publiés (la carte imprimée est attribuée au gouvernement et montre des points sans nom), mais les 13 numéros de son magazine ont été lus pour y relever les entreprises nommées, et la liste en données ouvertes du gouvernement, soit 423 établissements aux locaux endommagés à 50 % au moins, constitue désormais une couche de la carte, regroupée par quartier car elle ne donne pas d’adresses. 37 de ces entreprises ont pu être rapprochées par leur nom d’un lieu dans OpenStreetMap et sont affichées comme marqueurs individuels. Restent à obtenir : la liste brute de la CCI avec adresses, les déclarations de sinistre des assureurs, la liste du Mont-Dore et la liste complète des 80 projets de l’État.</p>
+      <ul class="src">
+        <li><b>Données de la CCI et des assureurs.</b> La chambre de commerce a dénombré environ 740 entreprises touchées et publié une répartition par commune et par zone ; le comité des assureurs détient 3 610 déclarations de sinistre. Ni l’une ni l’autre ne publie d’adresses, à notre connaissance, mais les enquêtes et les cartes de la CCI pourraient nommer des zones et des rues.</li>
+        <li><b>Documents communaux.</b> Nouméa a recensé « au moins 37 bâtiments municipaux » et Dumbéa a déposé 11 dossiers de reconstruction. Les procès-verbaux des conseils municipaux et la liste du haut-commissariat des 80 projets de reconstruction financés par l’État devraient nommer chacun d’eux.</li>
+      </ul>
+      <p class="note" style="font-size:12.5px;color:var(--ink);margin:10px 0 2px"><b>Phase 2 · Susceptible d’ajouter des précisions et des dates (en partie réalisée)</b></p>
+      <p class="note" style="margin:2px 0 4px">Vérifié à ce jour : les points de situation du haut-commissariat (désormais datés sur les marqueurs de barrage), deux jugements du tribunal administratif, le rapport du Sénat et l’estimation des coûts du gouvernement de juillet 2024. Le rapport de la commission des lois de l’Assemblée nationale, le rapport 2024 de la chambre territoriale des comptes et le rapport de l’AFD sur les communes ont été lus par la suite et ont fourni des totaux, mais aucun nouveau site ; les pages de direct quotidiennes de La 1ère nomment peu de lieux. Non lus : le rapport de l’IEOM et l’avis de la CNCDH. Radio Rythme Bleu diffuse surtout des bulletins audio et Radio Djiido n’a pas d’archives consultables par recherche, si bien que le point de vue des militants reste peu documenté. Les comptes rendus d’audiences pénales trouvés à ce jour ne nomment aucun bâtiment.</p>
+      <ul class="src">
+        <li><b>Communiqués quotidiens du haut-commissariat</b> (mai à septembre 2024) : la meilleure source pour les levées de barrages datées et les incidents nuit par nuit.</li>
+        <li><b>Rapports officiels :</b> les rapports de l’Assemblée nationale et du Sénat sur la crise, la chambre territoriale des comptes, ainsi que les rapports économiques de l’IEOM et de l’ISEE, surtout pour les coûts.</li>
+        <li><b>Autres médias :</b> Radio Rythme Bleu, Radio Djiido, NC News, Caledosphère, Actu.nc et les archives photo de l’AFP. Radio Djiido en particulier permettrait d’équilibrer le récit du côté des barrages de militants, que les sources actuelles couvrent peu.</li>
+        <li><b>Chronique judiciaire :</b> les procès pour incendie volontaire nomment le bâtiment, la date et souvent la rue.</li>
+      </ul>
+      <p class="note" style="font-size:12.5px;color:var(--ink);margin:10px 0 2px"><b>Phase 3 · Plus difficile à exploiter mais unique (en partie réalisée)</b></p>
+      <p class="note" style="margin:2px 0 4px">Vérifié à ce jour : aucune carte participative publique des barrages datant de mai 2024 n’a pu être retrouvée, et les groupes Facebook sont fermés à la recherche. Le blog d’un habitant, lu en entier pour la période de mai à septembre 2024, a fourni des barrages de riverains dans les quartiers sud et quelques bâtiments. Aucune source publiée ne nomme la Rue Michel Kauma ; son barrage figure sur la carte sur la foi de connaissances locales, et elle traverse les rues de Motor Pool et de Val Plaisance, où le blog décrit des barrages à l’entrée des rues adjacentes.</p>
+      <ul class="src">
+        <li><b>Réseaux sociaux de l’époque :</b> les groupes Facebook de quartier et les cartes participatives de l’état des routes que les habitants ont partagées en mai 2024 sont probablement la seule trace de la plupart des barrages de riverains. Ils sont difficiles à vérifier et en partie privés.</li>
+        <li><b>Connaissances locales :</b> vérifier sur le terrain les marqueurs approximatifs (creux) et ajouter les barrages connus de première main, comme celui, non confirmé, de la Rue Michel Kauma.</li>
+      </ul>
+    </div>
+    <div id="srcList"></div>
+  </div>
+  <footer>
+    Sources : La 1ère, Les Nouvelles Calédoniennes, DNC, La Voix du Caillou, AFP, Al Jazeera, communiqués du haut-commissariat et du gouvernement, Wikipedia, attributs OpenStreetMap. Coordonnées et fond de carte © les contributeurs d’OpenStreetMap.
+  </footer>
+</aside>
+<main>
+  <div id="map"></div>
+  <div id="tl">
+    <label><input type="checkbox" id="tlOn"> Jour par jour</label>
+    <button id="tlPlay" disabled>Lecture</button>
+    <div id="tlwrap"><div id="spark"></div><input type="range" id="tlRange" min="0" max="140" value="0" disabled></div>
+    <div id="tldate"><b>Toutes les dates affichées</b><small>Cochez « Jour par jour » pour parcourir la période du 13 mai au 30 septembre 2024</small></div>
+  </div>
+</main>
+<script>
+// Buildings: [name, place, lat, lon, status, exact, note, source, type, date, dateApprox]
+// status: b = burned/destroyed, p = partly burned or damaged, o = OSM-tagged ruin (cause not verified, no date)
+/*@S@*/
+// Barricades: [name, place, lat, lon, holder, exact, note, source, firstReported, lastReported|null]
+// holder: p = protesters / independence activists, r = residents' groups (voisins vigilants), u = not stated
+// Government open data: establishments on the riot-specific total-unemployment list, grouped by the neighbourhood given in the list
+/*@D@*/
+/*@A@*/
+/*@K@*/
+/*@R@*/
+/*@B@*/
+const CAT = {
+  b:{label:"Incendié ou détruit", color:"#c62828"},
+  p:{label:"Partiellement incendié ou endommagé", color:"#e08a00"},
+  o:{label:"Ruine dans OpenStreetMap, cause non vérifiée", color:"#6b7280"}
+};
+const TYPE = {
+  retail:"Commerces et centres commerciaux", industry:"Usines, entrepôts et ateliers", school:"Écoles et formation",
+  public:"Services publics et santé", culture:"Vie associative, culture et sport", worship:"Lieux de culte", other:"Autre ou inconnu"
+};
+const HOLD = {
+  p:{label:"Militants indépendantistes", color:"#6a3d9a"},
+  r:{label:"Collectifs de riverains (voisins vigilants)", color:"#1f78b4"},
+  u:{label:"Tenu par : non précisé", color:"#263238"}
+};
+const DAY0 = Date.UTC(2024,4,13), NDAYS = 141, MS = 864e5;
+const dayOf = iso => iso ? Math.round((Date.parse(iso+"T00:00:00Z")-DAY0)/MS) : null;
+const d1er = s => s.replace(/(^|\s)1 /,(m,a)=>a+"1er ");
+const fmt = n => d1er(new Date(DAY0+n*MS).toLocaleDateString("fr-FR",{weekday:"short",day:"numeric",month:"long",year:"numeric",timeZone:"UTC"}));
+const fmtS = iso => d1er(new Date(iso+"T00:00:00Z").toLocaleDateString("fr-FR",{day:"numeric",month:"long",year:"numeric",timeZone:"UTC"}));
+const map = L.map("map").setView([-22.243,166.468],13);
+const HOME=[[-22.30,166.41],[-22.19,166.56]], ALL=[[-22.70,164.20],[-20.25,168.10]];
+const street = L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}",{maxZoom:19,attribution:'Plan : Esri, HERE, Garmin, &copy; les contributeurs d’<a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'}).addTo(map);
+const osm = L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,attribution:'&copy; les contributeurs d’<a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'});
+// Esri World Imagery Wayback releases; capture dates checked against Esri's metadata service for Nouméa, Dumbéa and Païta
+const wb = rel => L.tileLayer("https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/"+rel+"/{z}/{y}/{x}",{maxZoom:19,maxNativeZoom:18,attribution:'Imagerie : Esri World Imagery Wayback, Maxar'});
+let showMarkers = true, showHeat = false, heat = null;
+L.control.layers({"Plan":street,"Plan (OpenStreetMap)":osm,"Vue aérienne avant (sept. 2019 ; Païta nov. 2022)":wb(13968),"Vue aérienne après (août-sept. 2024 ; Païta févr. 2025)":wb(48925),"Vue aérienne ultérieure (sept. 2025)":wb(32246)},null,{collapsed:false}).addTo(map);
+const mk = L.control({position:"topright"});
+mk.onAdd = ()=>{ const d=L.DomUtil.create("div","leaflet-control-layers leaflet-control-layers-expanded"); d.innerHTML='<label style="cursor:pointer"><input type="checkbox" checked> Afficher les marqueurs</label><label style="cursor:pointer" title="Colore les zones où les bâtiments actuellement affichés sont les plus rapprochés. Suit les filtres et le curseur jour par jour."><input type="checkbox" id="heatOn"> Carte de chaleur des bâtiments endommagés</label><div id="heatKey" style="display:none;font-size:11px;margin-top:3px">moins <span style="display:inline-block;vertical-align:middle;width:70px;height:8px;border-radius:4px;background:linear-gradient(90deg,#fde0b2,#fba94c,#e8590c,#8f1d0a)"></span> plus</div>'; L.DomEvent.disableClickPropagation(d); const [a,b]=d.querySelectorAll("input"); a.onchange=e=>{ showMarkers=e.target.checked; refresh(); }; b.onchange=e=>{ showHeat=e.target.checked; d.querySelector("#heatKey").style.display=showHeat?"":"none"; refresh(); }; return d; };
+mk.addTo(map);
+const esc = t => t.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const $ = id => document.getElementById(id);
+const list = $("list"), filters = $("filters");
+const on = {status:{b:1,p:1,o:1}, type:{}, hold:{p:1,r:1,u:1}};
+Object.keys(TYPE).forEach(k=>on.type[k]=1);
+let tday = null; // null = all dates
+const items = [];
+/*@MEDIA@*/
+// one photo or article per point: name -> [imageUrl|"", caption, credit, pageUrl, kind]
+const med = name => { const m = MEDIA[name]; if(!m) return ""; const [img,cap,credit,page,kind] = m;
+  const pic = img ? `<a href="${esc(page)}" target="_blank" rel="noopener"><img class="pimg" src="${esc(img)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"></a>` : "";
+  return `<div class="pmedia">${pic}<small>${kind==="photo"&&cap?esc(cap)+" ":""}<a href="${esc(page)}" target="_blank" rel="noopener">${kind==="video"?"Voir la vidéo":kind==="photo"?"Photo : "+esc(credit):"Article avec photos : "+esc(credit)} ↗</a></small></div>`; };
+const locTag = x => `<span class="tag loc">${x?"emplacement exact":"emplacement approximatif"}</span>`;
+S.forEach(([name,place,lat,lon,s,exact,note,src,type,date,dApprox])=>{
+  const c = CAT[s], dn = dayOf(date), baseR = s==="o"?6:8;
+  const m = L.circleMarker([lat,lon],{radius:baseR,color:c.color,weight:2.5,fillColor:c.color,fillOpacity:exact?0.85:0.08});
+  const when = date ? `<br><small>${dApprox?"Vers le ":""}${fmtS(date)}${dApprox?" (jour exact non précisé)":""}</small>` : "";
+  m.bindPopup(`<b>${esc(name)}</b><br>${esc(place)}<br><span class="tag" style="background:${c.color}">${s==="o"?"Ruine OSM":c.label}</span><span class="tag loc">${TYPE[type]}</span>${locTag(exact)}${note?`<br>${esc(note)}`:""}${s==="o"?"<br>Répertorié comme ruine ou bâtiment détruit dans OpenStreetMap. Lien avec les émeutes non confirmé.":""}${when}<br><small>Source : ${esc(src)}</small>${med(name)}`);
+  const el = document.createElement("div"); el.className="item";
+  el.innerHTML = `<span class="dot${exact?"":" approx"}" style="background:${c.color};border-color:${c.color}"></span><div><b>${esc(name)}</b><small>${esc(place)} · ${TYPE[type]}</small></div>`;
+  el.onclick = ()=>{ map.setView([lat,lon],Math.max(map.getZoom(),16)); m.openPopup(); };
+  items.push({m,el,group:"s"+s,
+    vis:()=>on.status[s]&&on.type[type]&&(tday===null||(dn!==null&&dn<=tday)),
+    style:()=>{ const isNew = tday!==null&&dn===tday, old = tday!==null&&dn<tday;
+      m.setStyle({radius:isNew?baseR+4:baseR, opacity:old?0.45:1, fillOpacity:(exact?0.85:0.08)*(old?0.4:1), weight:isNew?4:2.5}); if(isNew) m.bringToFront(); }});
+});
+B.forEach(([name,place,lat,lon,h,exact,note,src,d0,d1])=>{
+  const c = HOLD[h], a = dayOf(d0), z = d1 ? dayOf(d1) : a+7;
+  const icon = L.divIcon({className:"",iconSize:[19,19],iconAnchor:[9,9],html:`<div class="bm" style="border-color:${c.color};background:${exact?c.color:"rgba(255,255,255,.75)"}"></div>`});
+  const m = L.marker([lat,lon],{icon});
+  const when = `<br><small>${d1&&d1!==d0?"Signalé du ":"Signalé le "}${fmtS(d0)}${d1&&d1!==d0?(d1==="2024-12-31"?" à début 2025":" au "+fmtS(d1)):""}${d1?"":" (fin non signalée)"}</small>`;
+  m.bindPopup(`<b>Barrage : ${esc(name)}</b><br>${esc(place)}<br><span class="tag" style="background:${c.color}">${c.label}</span>${locTag(exact)}<br>${esc(note)}${when}<br><small>Source : ${esc(src)}</small>${med(name)}`);
+  const el = document.createElement("div"); el.className="item";
+  el.innerHTML = `<span class="dia${exact?"":" approx"}" style="background:${c.color};border-color:${c.color}"></span><div><b>${esc(name)}</b><small>${esc(place)}</small></div>`;
+  el.onclick = ()=>{ map.setView([lat,lon],Math.max(map.getZoom(),15)); m.openPopup(); };
+  items.push({m,el,group:"h"+h,vis:()=>on.hold[h]&&(tday===null||(a<=tday&&tday<=z)),style:()=>{}});
+});
+on.dset = {d:1};
+const DCOL = "#00695c";
+D.forEach(([name,com,lat,lon,n1,n2,names,anon])=>{
+  const n = n1+n2, sz = Math.round(20+4.2*Math.sqrt(n));
+  const icon = L.divIcon({className:"",iconSize:[sz,sz],iconAnchor:[sz/2,sz/2],html:`<div class="dm" style="width:${sz}px;height:${sz}px;line-height:${sz-4}px">${n}</div>`});
+  const m = L.marker([lat,lon],{icon,zIndexOffset:-500});
+  m.bindPopup(`<b>${esc(name)} : ${n} ${n>1?"locaux":"local"} d’entreprise</b><br>${esc(com)}<br><span class="tag" style="background:${DCOL}">Liste officielle, par quartier</span><br>${n1} aux locaux endommagés à 75-100 %${n2?`, ${n2} à 50-75 %`:""}. Placé au centre du quartier, et non à l’emplacement des bâtiments.<div class="dnames">${names.map(esc).join(" · ")}${anon?` · et ${anon} entrepreneur${anon>1?"s":""} individuel${anon>1?"s":""} (noms de personnes omis)`:""}</div><small>Source : données ouvertes du gouvernement de la Nouvelle-Calédonie</small>`,{maxWidth:340});
+  const el = document.createElement("div"); el.className="item";
+  el.innerHTML = `<span class="dot" style="background:${DCOL};border-color:${DCOL}"></span><div><b>${esc(name)} : ${n}</b><small>${esc(com)}</small></div>`;
+  el.onclick = ()=>{ map.setView([lat,lon],Math.max(map.getZoom(),15)); m.openPopup(); };
+  items.push({m,el,group:"d",vis:()=>on.dset.d&&tday===null,style:()=>{}});
+});
+on.arr = {z:1,e:1};
+const ACOL = "#6a1b9a";
+A.forEach(([name,place,lat,lon,k,n,note,src,date])=>{
+  const z = k==="z", w = z?74:24, h = z?26:24, dn = date?dayOf(date):null;
+  const icon = L.divIcon({className:"",iconSize:[w,h],iconAnchor:[w/2,h/2],html:`<div style="width:${w}px;height:${h}px;line-height:${h-4}px;box-sizing:border-box;text-align:center;font:700 12px/${h-4}px system-ui,sans-serif;color:#fff;background:${ACOL};border:2px solid #fff;border-radius:${z?13:4}px;box-shadow:0 1px 4px rgba(0,0,0,.45)">${n}</div>`});
+  const m = L.marker([lat,lon],{icon,zIndexOffset:z?-400:300});
+  m.bindPopup(`<b>${z?"":"Interpellations : "}${esc(name)}</b><br>${esc(place)}<br><span class="tag" style="background:${ACOL}">${z?"Interpellations, total de la zone":"Interpellations en un lieu connu"}</span>${z?"":locTag(k==="e"&&(name.startsWith("Caserne")||name.startsWith("Hienghène"))?1:0)}<br>${esc(note)}${date?`<br><small>${fmtS(date)}</small>`:""}<br><small>Source : ${esc(src)}</small>`,{maxWidth:330});
+  const el = document.createElement("div"); el.className="item";
+  el.innerHTML = `<span class="dia" style="background:${ACOL};border-color:${ACOL};transform:none;border-radius:2px"></span><div><b>${esc(name)}</b><small>${esc(place)}</small></div>`;
+  el.onclick = ()=>{ map.setView([lat,lon],Math.max(map.getZoom(),z?12:15)); m.openPopup(); };
+  items.push({m,el,group:"a",vis:()=>on.arr[k]&&(tday===null||(dn!==null&&dn<=tday&&tday<=dn+3)),style:()=>{}});
+});
+on.dead = {k:1,i:1};
+K.forEach(([name,place,lat,lon,k,exact,note,src,date])=>{
+  const dn = dayOf(date), ind = k==="i", n = ind?0:(name.includes(" et ")?2:1);
+  const icon = L.divIcon({className:"",iconSize:[22,22],iconAnchor:[11,11],html:`<div style="width:22px;height:22px;box-sizing:border-box;border-radius:50%;background:${ind?"#fff":"#111"};border:${ind?"3px solid #111":"2px solid #fff"};color:#fff;text-align:center;font:700 12px/18px system-ui,sans-serif;box-shadow:0 1px 4px rgba(0,0,0,.55)">${n>1?n:""}</div>`});
+  const m = L.marker([lat,lon],{icon,zIndexOffset:600});
+  m.bindPopup(`<b>${esc(name)}</b><br>${esc(place)}<br><span class="tag" style="background:#111">${ind?"Décès indirect":n>1?"Deux personnes tuées":"Personne tuée"}</span>${locTag(exact)}<br>${esc(note)}<br><small>${fmtS(date)}</small><br><small>Source : ${esc(src)}</small>${med(name)}`,{maxWidth:330});
+  const el = document.createElement("div"); el.className="item";
+  el.innerHTML = `<span class="dot" style="background:${ind?"#fff":"#111"};border-color:#111"></span><div><b>${esc(name)}</b><small>${esc(place)} · ${fmtS(date)}</small></div>`;
+  el.onclick = ()=>{ map.setView([lat,lon],Math.max(map.getZoom(),15)); m.openPopup(); };
+  items.push({m,el,group:"k",vis:()=>on.dead[k]&&(tday===null||dn<=tday),style:()=>{}});
+});
+on.ref = {r:1};
+R.forEach(([name,place,lat,lon,exact,note,src])=>{
+  const icon = L.divIcon({className:"",iconSize:[18,18],iconAnchor:[9,9],html:`<div style="width:18px;height:18px;box-sizing:border-box;border-radius:50%;background:#fff;border:3px solid #2e7d32;box-shadow:0 1px 3px rgba(0,0,0,.4)"></div>`});
+  const m = L.marker([lat,lon],{icon});
+  m.bindPopup(`<b>${esc(name)}</b><br>${esc(place)}<br><span class="tag" style="background:#2e7d32">Aucun dégât signalé</span>${locTag(exact)}<br>${esc(note)}<br><small>Source : ${esc(src)}</small>`,{maxWidth:330});
+  const el = document.createElement("div"); el.className="item";
+  el.innerHTML = `<span class="dot" style="background:#fff;border-color:#2e7d32"></span><div><b>${esc(name)}</b><small>${esc(place)}</small></div>`;
+  el.onclick = ()=>{ map.setView([lat,lon],Math.max(map.getZoom(),16)); m.openPopup(); };
+  items.push({m,el,group:"r",vis:()=>on.ref.r,style:()=>{}});
+});
+const heads = {};
+function section(title){ const h=document.createElement("h2"); h.textContent=title; filters.appendChild(h); }
+function box(store,key,swatch,label){
+  const lab = document.createElement("label");
+  lab.innerHTML = `<input type="checkbox" checked>${swatch}${label}<span class="count"></span>`;
+  lab.querySelector("input").onchange = e=>{ store[key]=e.target.checked?1:0; refresh(); };
+  filters.appendChild(lab); return lab.querySelector(".count");
+}
+const counters = [];
+section("Dégâts aux bâtiments");
+Object.keys(CAT).forEach(s=>counters.push([box(on.status,s,`<span class="dot" style="background:${CAT[s].color};border-color:${CAT[s].color}"></span>`,CAT[s].label),()=>S.filter(r=>r[4]===s&&on.type[r[8]]).length]));
+section("Type de bâtiment");
+Object.keys(TYPE).forEach(t=>counters.push([box(on.type,t,"",TYPE[t]),()=>S.filter(r=>r[8]===t&&on.status[r[4]]).length]));
+section("Barrages et barricades");
+Object.keys(HOLD).forEach(h=>counters.push([box(on.hold,h,`<span class="dia" style="background:${HOLD[h].color};border-color:${HOLD[h].color}"></span>`,HOLD[h].label),()=>B.filter(r=>r[4]===h).length]));
+section("Liste officielle des locaux d’entreprise détruits");
+counters.push([box(on.dset,"d",`<span class="dot" style="background:${DCOL};border-color:${DCOL}"></span>`,"Nombre par quartier (sans dates)"),()=>D.reduce((t,r)=>t+r[4]+r[5],0)]);
+section("Sites de référence");
+counters.push([box(on.ref,"r",`<span class="dot" style="background:#fff;border-color:#2e7d32"></span>`,"Aucun dégât signalé"),()=>R.length]);
+section("Décès");
+counters.push([box(on.dead,"k",`<span class="dot" style="background:#111;border-color:#111"></span>`,"Personnes tuées"),()=>14]);
+counters.push([box(on.dead,"i",`<span class="dot" style="background:#fff;border-color:#111"></span>`,"Décès indirect"),()=>K.filter(r=>r[4]==="i").length]);
+section("Interpellations");
+const asw = `<span class="dia" style="background:${ACOL};border-color:${ACOL};transform:none;border-radius:2px"></span>`;
+counters.push([box(on.arr,"z",asw,"Totaux par zone (police, gendarmerie)"),()=>A.filter(r=>r[4]==="z").length]);
+counters.push([box(on.arr,"e",asw,"Interpellations en un lieu connu"),()=>A.filter(r=>r[4]==="e").length]);
+const key = document.createElement("div"); key.className="key";
+key.innerHTML = `<span><span class="dot" style="background:#555;border-color:#555"></span>emplacement exact</span><span><span class="dot approx" style="border-color:#555"></span>approximatif (quartier)</span><a href="#" id="vHome">Grand Nouméa</a><a href="#" id="vAll">Tout le territoire</a>`;
+filters.appendChild(key);
+$("vHome").onclick=e=>{e.preventDefault();map.fitBounds(HOME);};
+$("vAll").onclick=e=>{e.preventDefault();map.fitBounds(ALL);};
+[["sb",CAT.b.label],["sp",CAT.p.label],["so",CAT.o.label],["hp","Barrages : "+HOLD.p.label],["hr","Barrages : "+HOLD.r.label],["hu","Barrages : "+HOLD.u.label],["d","Liste officielle : locaux d’entreprise détruits par quartier"],["r","Sites de référence : aucun dégât signalé"],["k","Décès"],["a","Interpellations"]].forEach(([g,t])=>{
+  const head=document.createElement("div"); head.className="group"; head.textContent=t; list.appendChild(head); heads[g]=head;
+  items.filter(i=>i.group===g).forEach(i=>list.appendChild(i.el));
+});
+// ---- timeline
+const perDay = Array(NDAYS).fill(0);
+S.forEach(r=>{ const n=dayOf(r[9]); if(n!==null&&n>=0&&n<NDAYS) perDay[n]++; });
+const maxDay = Math.max(...perDay);
+$("spark").innerHTML = perDay.map(v=>`<i style="height:${v?Math.max(8,Math.sqrt(v/maxDay)*100):0}%"></i>`).join("");
+const sparkBars = [...$("spark").children];
+function refresh(){
+  const shown = {}; let nNew=0, nCum=0, nBar=0;
+  items.forEach(i=>{ const v=!!i.vis(); if(v&&showMarkers){ i.m.addTo(map); i.style(); } else map.removeLayer(i.m); if(v){ shown[i.group]=1; if(i.group[0]==="h") nBar++; else nCum++; } i.el.style.display=v?"":"none"; });
+  if(heat){ map.removeLayer(heat); heat=null; }
+  if(showHeat && L.heatLayer){ const pts=items.filter(i=>i.group[0]==="s"&&i.m.getLatLng&&i.vis()).map(i=>{ const c=i.m.getLatLng(); return [c.lat,c.lng,1]; });
+    heat=L.heatLayer(pts,{radius:30,blur:24,minOpacity:.35,max:tday===null?10:6,maxZoom:map.getZoom(),gradient:{0.25:"#fde0b2",0.5:"#fba94c",0.75:"#e8590c",1:"#8f1d0a"}}).addTo(map); }
+  Object.keys(heads).forEach(g=>heads[g].style.display=shown[g]?"":"none");
+  counters.forEach(([el,f])=>el.textContent=f());
+  sparkBars.forEach((b,n)=>b.classList.toggle("cur",n===tday));
+  if(tday===null) $("tldate").innerHTML = `<b>Toutes les dates affichées</b><small>Cochez « Jour par jour » pour parcourir la période du 13 mai au 30 septembre 2024</small>`;
+  else { nNew = S.filter(r=>dayOf(r[9])===tday&&on.status[r[4]]&&on.type[r[8]]).length;
+    $("tldate").innerHTML = `<b>${fmt(tday)}</b><small>${nNew} ${nNew>1?"nouveaux signalements":"nouveau signalement"} de dégâts · ${nCum} à ce jour · ${nBar} ${nBar>1?"zones de barrage actives":"zone de barrage active"}</small>`; }
+}
+let timer = null;
+function stop(){ clearInterval(timer); timer=null; $("tlPlay").textContent="Lecture"; }
+$("tlOn").onchange = e=>{ const v=e.target.checked; $("tlRange").disabled=$("tlPlay").disabled=!v; if(!v) stop(); tday = v ? +$("tlRange").value : null; refresh(); };
+$("tlRange").oninput = e=>{ tday=+e.target.value; refresh(); };
+$("tlPlay").onclick = ()=>{ if(timer){ stop(); return; }
+  if(+$("tlRange").value>=NDAYS-1) $("tlRange").value=0;
+  $("tlPlay").textContent="Pause";
+  timer=setInterval(()=>{ const r=$("tlRange"); if(+r.value>=NDAYS-1){ stop(); return; } r.value=+r.value+1; tday=+r.value; refresh(); },450); };
+map.on("zoomend",()=>{ if(heat) refresh(); });
+refresh();
+// ---- tabs
+function tab(t){ [["Sites","paneSites"],["Sum","paneSum"],["Src","paneSrc"]].forEach(([k,p])=>{ $(p).hidden=k!==t; $("tab"+k).classList.toggle("on",k===t); }); }
+["Sites","Sum","Src"].forEach(k=>$("tab"+k).onclick=()=>tab(k));
+/*@SRC@*/
+$("srcList").innerHTML = SRC.map(([n,d,l])=>`<div class="sec"><h2>${esc(n)} · ${l.length} ${n==="Livres"?"livre":"article"}${l.length>1?"s":""}</h2><p class="note" style="margin:0 0 6px">${esc(d)}</p><ol class="src">${l.map(([t,h])=>h?`<li><a href="${esc(h)}" target="_blank" rel="noopener">${esc(t)}</a></li>`:`<li>${esc(t)}</li>`).join("")}</ol></div>`).join("");
+// ---- summary
+const nDest = S.filter(r=>r[4]==="b").length;
+$("tiles").innerHTML = [[S.length.toLocaleString("fr-FR"),"bâtiments cartographiés, dont "+nDest.toLocaleString("fr-FR")+" incendiés ou détruits"],[B.length.toLocaleString("fr-FR"),"zones de barrage cartographiées"],["265,7 Md","F CFP de coût total (gouvernement, juin 2024), environ 2,2 Md€"]].map(([a,b])=>`<div class="tile"><b>${a}</b><small>${b}</small></div>`).join("");
+$("typeLegend").innerHTML = Object.keys(CAT).map(s=>`<span><i class="sw" style="background:${CAT[s].color}"></i>${s==="o"?"Ruine OSM, non vérifiée":CAT[s].label}</span>`).join("");
+const tc = Object.keys(TYPE).map(t=>({t,b:0,p:0,o:0})); S.forEach(r=>tc.find(x=>x.t===r[8])[r[4]]++);
+tc.forEach(x=>x.n=x.b+x.p+x.o); const other = tc.pop(); tc.sort((a,b)=>b.n-a.n); tc.push(other);
+const tmax = Math.max(...tc.map(x=>x.n));
+$("typeChart").innerHTML = tc.map(x=>`<div class="row"><span class="lab">${TYPE[x.t]}</span><span class="bar" style="width:${x.n/tmax*100}%">${["b","p","o"].filter(s=>x[s]).map(s=>`<i style="flex:${x[s]};background:${CAT[s].color}" title="${TYPE[x.t]}, ${CAT[s].label.toLowerCase().replace("openstreetmap","OpenStreetMap")} : ${x[s]}"></i>`).join("")}</span><span class="n">${x.n}</span></div>`).join("");
+const weeks = Array(Math.ceil(NDAYS/7)).fill(0); perDay.forEach((v,n)=>weeks[Math.floor(n/7)]+=v);
+const wmax = Math.max(...weeks);
+$("wk").innerHTML = weeks.map((v,i)=>`<div style="height:${v/wmax*82}%" title="Semaine du ${fmt(i*7)} : ${v} signalement${v>1?"s":""}">${v?`<span>${v}</span>`:""}</div>`).join("");
+$("wkx").innerHTML = ["13 mai","10 juin","8 juil.","5 août","2 sept.","30 sept."].map(x=>`<span>${x}</span>`).join("");
+const nAppr = S.filter(r=>r[9]&&r[10]).length;
+$("wkNote").textContent = `Sur les ${S.filter(r=>r[9]).length} bâtiments datés, ${nAppr} n’ont pas de jour précis signalé ; la plupart sont placés au 14 mai, ce qui gonfle la première semaine. Les ruines OpenStreetMap n’ont pas de date et sont exclues.`;
+/*@COST@*/
+$("costLegend").innerHTML = COST.map(c=>`<span><i class="sw" style="background:${c[2]}"></i>${c[0]} : ${c[1].toLocaleString("fr-FR")} Md</span>`).join("");
+$("costBar").innerHTML = COST.map(c=>`<i style="flex:${c[1]};background:${c[2]}" title="${c[0]} : ${c[1].toLocaleString("fr-FR")} milliards de F CFP"></i>`).join("");
+const eur = bn => { const m=bn*1e3/119.33; return m>=1000 ? (m/1000).toLocaleString("fr-FR",{minimumFractionDigits:1,maximumFractionDigits:1})+" Md€" : Math.round(m).toLocaleString("fr-FR")+" M€"; };
+const rows = (id,head,data)=>$(id).innerHTML = `<tr><th>${head[0]}</th><th>${head[1]}</th></tr>`+data.map(([amt,what,src])=>`<tr><td class="num">${typeof amt==="number"?(amt>=1?amt.toLocaleString("fr-FR")+" Md":Math.round(amt*1000)+" M")+"<small>"+eur(amt)+"</small>":amt}</td><td>${what}<small>${src}</small></td></tr>`).join("");
+{ const top = D.slice(0,14), mx = top[0][4]+top[0][5];
+  $("hoodTable").innerHTML = "<tr><th>Locaux</th><th>Quartier</th></tr>"+top.map(r=>`<tr><td>${r[4]+r[5]}</td><td>${esc(r[0])}, ${esc(r[1])}<div style="height:6px;border-radius:0 3px 3px 0;margin-top:3px;background:#00695c;width:${Math.max(2,(r[4]+r[5])/mx*100)}%"></div></td></tr>`).join("")+`<tr><td>${D.slice(14).reduce((t,r)=>t+r[4]+r[5],0)}</td><td>${D.length-14} autres quartiers</td></tr>`; }
+rows("costTable",["F CFP","Ce que le montant recouvre"],[
+ [265.7,"Coût total provisoire de la crise, public et privé","Gouvernement de la Nouvelle-Calédonie, 22 juin 2024"],
+ [110,"Coût des sinistres pour les assureurs, soit environ la moitié du total des dégâts","Comité des assureurs (Cosoda), mai 2026"],
+ [61.4,"Indemnités d’assurance versées à ce jour, dont 57 Md aux entreprises","Cosoda, mai 2026"],
+ [35,"Dégâts subis par les collectivités et organismes publics : routes, bâtiments, caméras","Gouvernement, 22 juin 2024"],
+ [21.5,"Coût pour l’ensemble des communes de six mois d’émeutes","Association des maires (AFM-NC), novembre 2024"],
+ [12.2,"Aide de l’État à la reconstruction des infrastructures publiques : 80 projets, dont 36 % de bâtiments, 24 % de routes, 21 % d’écoles","Haut-commissariat, décembre 2025"],
+ [6.339,"Dégâts évalués pour la ville de Nouméa (au moins 37 bâtiments municipaux, une centaine de véhicules) ; l’assurance a versé 5 Md, le plafond du contrat","Ville de Nouméa, décembre 2024"],
+ [1.8,"Dégâts aux biens publics à Dumbéa ; aide de l’État de 1,2 Md","DNC, mai 2025"],
+ [1,"Dégâts aux biens publics à Païta, hors ouvrages déjà démolis (environ)","DNC, mai 2025"],
+ ["3 610 sinistres","1 760 biens professionnels (95 % du coût), 280 habitations (2 %), 1 570 véhicules (3 %)","Cosoda, mai 2026"],
+ [180,"Coût total des sinistres selon la CCI, assuré à 60 % à peine ; environ 800 entreprises directement touchées","CCI Info, mi-2025"],
+ ["423 locaux","Établissements officiellement recensés dont les locaux sont endommagés à 50 % au moins (dont 351 à 75-100 %) : Nouméa 289, Dumbéa 89, Mont-Dore 31, Païta 10, ailleurs 4","Données ouvertes du gouvernement"],
+ ["2 092 entreprises","Entreprises admises au chômage partiel spécifique lié aux émeutes, 2024-2025 (la liste ne donne pas d’adresses)","Données ouvertes du gouvernement"],
+ ["15 %","Part des entreprises détruites certaines de reconstruire en février 2025, contre 70 % en juin 2024","Enquête de la CCI"],
+ [69,"Dégâts aux biens publics, compris dans 120,8 Md de coûts publics (avec 28,1 Md d’aides au chômage et 43,5 Md de pertes de recettes)","Gouvernement, 3 juillet 2024, cité par la Chambre territoriale des comptes"],
+ [0.141,"Dégâts aux biens communaux au Mont-Dore","Rapport de l’AFD sur les communes, 2025"],
+ ["25 écoles, 31 sites de santé","Bâtiments scolaires partiellement ou totalement endommagés et structures de santé touchées","Gouvernement, 3 juillet 2024, cité par la Chambre territoriale des comptes"],
+ ["750 + 1 375 entreprises","Entreprises partiellement ou totalement détruites, plus entreprises touchées indirectement ; six établissements scolaires totalement endommagés","Haut-commissariat, bilan de la délinquance 2024"],
+ ["3 702 interpellations","Interpellations du 13 mai au 31 décembre 2024 ; plus de 1 400 personnes placées en garde à vue","Haut-commissariat, bilan de la délinquance 2024"],
+ ["14 morts, 975 blessés","Morts et blessés, dont environ 700 gendarmes et policiers parmi les blessés ; environ 200 maisons et 800 entreprises détruites, 2,5 Md€ de dégâts","Rapport de l’Assemblée nationale n° 1653, juillet 2025"],
+ ["236 entreprises","Entreprises recensées comme endommagées au 21 mai 2024, dans un document officiel consulté par La 1ère","La 1ère, 21 mai 2024"],
+ ["700-900 entreprises","Entreprises incendiées, pillées ou endommagées ; 98 % dans le Grand Nouméa (66 % Nouméa, 19 % Dumbéa, 5 % Païta)","Gouvernement et assureurs, juin 2024"]
+]);
+rows("siteTable",["F CFP","Site"],[
+ [16,"Centre commercial Kenu-In, Dumbéa : dégâts évalués par l’assureur","La 1ère, 2026"],
+ [10,"Usine Le Froid, Montravel : coût de reconstruction attendu (plus de)","LNC, 2025"],
+ [3.3,"Commerces de la zone de Kenu-In : somme accordée par le tribunal à l’assureur Allianz contre l’État, annulée ensuite en appel","LNC, 2025-2026"],
+ ["1-2 Md","Centre commercial Les Deux Baies, Mont-Dore : bâtiment, locataires et pertes d’exploitation","La 1ère, 2026"],
+ ["2,2 Md","Province Sud : 12 bâtiments endommagés (surtout des collèges) et routes provinciales","LNC, 2025"],
+ ["46 Md","Écoles publiques, médiathèques, locaux techniques et bureaux (estimation du gouvernement, juillet 2024 ; 19 écoles incendiées)","LNC / AFP, 2024"],
+ ["0,25 Md","IMA NC, Normandie : locaux pillés, recours contre l’État","Tribunal administratif, 2026"],
+ [1,"Lycée Pétro-Attiti, Rivière-Salée : estimation de la reconstruction (plus de)","La 1ère, 2025"],
+ [0.7,"Collège de Rivière-Salée : estimation des réparations (plus de) ; l’établissement a finalement été fermé","La 1ère, 2025"],
+ [0.4,"Le Santal, Dumbéa : projet de centre d’appels d’urgence perdu avec le bâtiment","DNC, octobre 2024"],
+ [0.175,"École Louise-de-Greslan, Dumbéa : reconstruction (152 M de l’État, 23 M de la commune)","La 1ère, décembre 2025"],
+ [0.07,"Bowling Le Pacif'ik, Ducos : estimation de la reconstruction par le propriétaire (environ)","DNC, juin 2024"]
+]);
+</script>
+</body>
+</html>

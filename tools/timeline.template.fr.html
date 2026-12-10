@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Émeutes de 2024 en Nouvelle-Calédonie : chronologie et tendances</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<style>
+  :root { --bg:#f7f5f1; --panel:#ffffff; --ink:#1f2328; --muted:#667080; --line:#e2ded6; --accent:#0b5cad;
+          --g0:#257de0; --g1:#f47230; --g2:#00b894; --g3:#f2a600; --g4:#ee7fac; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font:15px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; }
+  main { max-width:1080px; margin:0 auto; padding:28px 20px 60px; }
+  h1 { font-size:26px; line-height:1.2; margin:0 0 6px; }
+  h2 { font-size:19px; margin:38px 0 8px; }
+  h3 { font-size:15px; margin:22px 0 4px; }
+  p { margin:0 0 12px; max-width:74ch; }
+  .lede { color:var(--muted); font-size:15px; }
+  a { color:var(--accent); }
+  .card { background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:16px; margin:14px 0; }
+  .note { font-size:13px; color:var(--muted); max-width:80ch; }
+  .phases { display:flex; flex-wrap:wrap; gap:6px; margin:0 0 10px; }
+  .phases button { font:inherit; font-size:13px; font-weight:600; padding:6px 11px; border-radius:999px; border:1px solid var(--line); background:#fff; color:var(--ink); cursor:pointer; }
+  .phases button.on { background:var(--ink); color:#fff; border-color:var(--ink); }
+  .phases button:focus-visible, .ctl button:focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
+  .mapwrap { display:grid; grid-template-columns:1fr 300px; gap:14px; }
+  #map { height:520px; border-radius:8px; border:1px solid var(--line); }
+  #side h3 { margin-top:0; }
+  #side p { font-size:13.5px; }
+  .stat { display:flex; gap:14px; flex-wrap:wrap; margin:6px 0 10px; }
+  .stat div { font-size:12px; color:var(--muted); }
+  .stat b { display:block; font-size:22px; color:var(--ink); font-weight:650; line-height:1.1; }
+  .legend { display:flex; flex-wrap:wrap; gap:4px 14px; font-size:12.5px; color:var(--ink); margin:10px 0 0; }
+  .legend span { display:inline-flex; align-items:center; gap:6px; }
+  .sw { width:11px; height:11px; border-radius:50%; display:inline-block; }
+  .sq { width:11px; height:11px; border-radius:2px; display:inline-block; }
+  .dia { width:9px; height:9px; transform:rotate(45deg); display:inline-block; border:2px solid #555; background:#fff; }
+  .ctl { display:flex; gap:10px; align-items:center; flex-wrap:wrap; margin-top:10px; font-size:13px; }
+  .ctl button { font:inherit; font-size:12.5px; padding:4px 9px; border-radius:6px; border:1px solid var(--line); background:#fff; cursor:pointer; }
+  table { border-collapse:collapse; width:100%; font-size:13px; }
+  th, td { padding:6px 8px; text-align:right; border-bottom:1px solid var(--line); font-variant-numeric:tabular-nums; }
+  th:first-child, td:first-child { text-align:left; }
+  thead th { font-size:11.5px; color:var(--muted); font-weight:600; vertical-align:bottom; }
+  td.cell { text-align:center; border:2px solid #fff; border-radius:4px; min-width:52px; }
+  td.und { color:var(--muted); }
+  .scroll { overflow-x:auto; }
+  svg text { font:12px -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; fill:var(--ink); }
+  svg .ax { fill:var(--muted); }
+  #tip { position:fixed; pointer-events:none; background:#1f2328; color:#fff; font-size:12.5px; padding:6px 9px; border-radius:6px; display:none; z-index:999; max-width:260px; }
+  .tl { border-left:3px solid var(--line); padding-left:16px; margin:0 0 6px; }
+  .tl h3 { margin-top:18px; }
+  .tl h3 span { color:var(--muted); font-weight:500; font-size:13px; margin-left:6px; }
+  .find { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+  .find .card { margin:0; }
+  .find h3 { margin-top:0; }
+  details { margin-top:10px; font-size:13px; }
+  .kmark { color:#111; font-weight:700; }
+  @media (max-width:820px){ .mapwrap,.find { grid-template-columns:1fr; } #map { height:420px; } }
+.prov{font-size:12px;line-height:1.4;margin:6px 0 0;padding:6px 8px;border-left:3px solid #888;background:rgba(128,128,128,.12);border-radius:3px}
+.when{font-size:12.5px;line-height:1.45;margin:6px 0 0}
+.lang{font-size:12px;margin:0 0 6px}.lang b{font-weight:700}
+</style>
+</head>
+<body>
+<main>
+<p class="note"><a href="nc-2024-damage-map.fr.html">← Retour à la carte des dégâts</a></p>
+<div class="lang"><a href="nc-2024-timeline.html" lang="en" hreflang="en">English</a> · <b>Français</b></div>
+<h1>Émeutes de 2024 en Nouvelle-Calédonie : chronologie et tendances</h1>
+<p class="lede">Ce que les sites cartographiés montrent sur le moment et le lieu où des bâtiments ont été touchés, sur la façon dont les violences se sont déplacées et sur ce qui a été visé. Réalisé à partir des mêmes données que la carte des dégâts : <span id="nAll"></span> bâtiments, <span id="nB"></span> zones de barrages et les décès recensés.</p>
+<p class="when"><b>Quand cela s’est produit.</b> Les émeutes ont commencé dans la soirée du 13 mai 2024, alors que le Parlement français débattait d’une modification du corps électoral pour les élections provinciales. Les destructions les plus graves ont eu lieu du 13 au 15 mai. L’état d’urgence a été en vigueur du 15 au 28 mai, et la réforme a été suspendue le 12 juin. Les violences ont repris à partir du 23 juin, après le transfert dans l’Hexagone de responsables indépendantistes interpellés, et se sont poursuivies par endroits jusqu’en septembre. Le couvre-feu nocturne a été levé le 2 décembre 2024.</p>
+<p class="prov"><b>Recherche indépendante en sources ouvertes.</b> Tout ce qui est présenté ici est compilé à partir d’informations accessibles au public : articles de presse, publications gouvernementales, OpenStreetMap et livres publiés, tous répertoriés dans l’<a href="nc-2024-damage-map.fr.html">onglet Sources de la carte</a>. Il ne s’agit pas d’un document officiel et il peut contenir des erreurs ou des lacunes.</p>
+
+<div class="card note" style="max-width:none">
+<b>À lire d’abord.</b> Seuls <span id="nDated"></span> des <span id="nAll2"></span> bâtiments cartographiés portent une date, et plus de la moitié de ces dates sont approximatives (un site signalé incendié « dans les premiers jours » est classé au 14 mai). Les sites non datés sont pour la plupart des entreprises issues de la liste du gouvernement, qui ne donne aucune date. Le tableau jour par jour repose donc sur les sites que la presse a datés, ce qui favorise les bâtiments publics, les écoles et les commerces connus. Les chiffres portent sur les sites cartographiés, non sur l’ensemble des dégâts : environ 2 500 bâtiments endommagés ont été signalés au total. Les tendances ci-dessous sont ma lecture de ces données partielles, non des conclusions établies.
+</div>
+
+<h2>Où des dégâts ont été signalés, période par période</h2>
+<div class="card">
+  <div class="phases" id="phases" role="group" aria-label="Période"></div>
+  <div class="ctl" style="margin:0 0 8px;align-items:center"><label style="font-weight:600"><input type="checkbox" id="dayOn"> Jour par jour</label><button id="dayPlay" disabled>Lecture</button><input type="range" id="dayRange" min="0" max="140" value="0" step="1" disabled aria-label="Jour" style="flex:1;min-width:160px;max-width:520px"><span id="dayLab" class="note" style="min-width:130px"></span></div>
+  <div class="ctl" style="margin:0 0 10px"><label style="font-weight:600"><input type="checkbox" id="showHeat"> Carte de chaleur : colorer les zones les plus touchées pendant la période sélectionnée</label></div>
+  <div class="mapwrap">
+    <div id="map"></div>
+    <div id="side"></div>
+  </div>
+  <div class="legend" id="legend"></div>
+  <div class="note" id="heatKey" style="display:none;margin-top:6px">Carte de chaleur : <span style="display:inline-block;vertical-align:middle;width:110px;height:10px;border-radius:5px;background:linear-gradient(90deg,#fde0b2,#fba94c,#e8590c,#8f1d0a)"></span> moins → plus de bâtiments datés proches les uns des autres pendant la période sélectionnée. Elle suit les boutons de période ou le curseur jour par jour ci-dessus (en mode jour par jour, elle est cumulative : tout ce qui est daté jusqu’à ce jour) et ne montre que les bâtiments portant une date ; elle reflète donc ce qui a été signalé et daté, non l’ensemble des dégâts.</div>
+  <div class="ctl">
+    <label><input type="checkbox" id="showUnd"> Afficher les bâtiments non datés (en gris)</label>
+    <label><input type="checkbox" id="showBar" checked> Barrages actifs pendant la période</label>
+    <button id="zNou">Grand Nouméa</button><button id="zAll">Tout le territoire</button>
+  </div>
+</div>
+
+<h2>Chronologie</h2>
+<div class="tl">
+<h3>Avant le 13 mai <span>le déclencheur</span></h3>
+<p>Les émeutes sont nées d’un projet de loi constitutionnelle visant à élargir le corps électoral pour les élections provinciales, que les partis indépendantistes considéraient comme une dilution du vote kanak. Le corps électoral était gelé dans son état de 1998. Une cellule de coordination des actions de terrain, la CCAT, a mené la campagne de protestation contre le texte. L’Assemblée nationale, à Paris, l’a débattu les 13 et 14 mai et l’a adopté dans la nuit du 14 au 15 mai par 351 voix contre 153.</p>
+
+<h3>13-14 mai <span>la première nuit et la première journée</span></h3>
+<p>Des barrages ont été dressés le 13 mai à Saint-Louis, à Rivière-Salée, à Normandie et sur la route du Mont-Dore. Cette nuit-là et tout au long du 14 mai, des incendies ont éclaté presque aussitôt dans toute la moitié nord de Nouméa et à Koutio. Parmi les bâtiments datés de la carte, 86 relèvent de ces deux journées, soit près de la moitié de tout ce qui est daté. Ils se situent dans six quartiers touchés en même temps : Ducos et Kaméré (14), Rivière-Salée (13), Montravel et Vallée-du-Tir (12), Koutio (11), Magenta (7) et Normandie (6). Le sud de la ville en compte deux.</p>
+<p>Les cibles ont été la ceinture commerciale et industrielle et les bâtiments publics des quartiers populaires : des supermarchés (Super U de Kaméré et de Rivière-Salée), les centres Plexus et Ducos Factory, des concessions automobiles, la brasserie Le Froid, l’usine Biscochoc, un grossiste pharmaceutique et une usine d’embouteillage. Dans les mêmes heures ont brûlé les postes de police de Rivière-Salée et de Magenta, trois collèges, plusieurs écoles primaires, ainsi que les salles de musique, les médiathèques et les maisons de quartier de Rivière-Salée, Kaméré, Montravel et Tuband. Le haut-commissaire a ordonné un couvre-feu à partir de 18 h le 14 mai dans les quatre communes du Grand Nouméa, et l’aéroport a fermé aux vols commerciaux le même jour ; il a rouvert le 17 juin.</p>
+
+<h3>15 mai <span>Dumbéa, Magenta et les premiers morts</span></h3>
+<p>La deuxième journée s’est déplacée vers le nord. Neuf des 19 bâtiments datés du 15 mai se trouvent à Dumbéa : l’annexe de la mairie de Dumbéa Nord, les services techniques, la caisse des écoles, un club de golf, des commerces à Apogoti. Parmi eux, le centre commercial Kenu-In, la plus lourde perte commerciale individuelle, a été pillé et incendié du 15 au 17 mai après le retrait des quelques patrouilles de gendarmerie présentes. À Nouméa, les incendies ont gagné l’est, vers Magenta et Portes-de-Fer. À Maré, des bureaux provinciaux ont été saccagés, premiers dégâts hors du sud de la Grande Terre.</p>
+<p>Les tirs ont commencé le même jour. Trois civils kanak ont été tués par balle à Ducos par des civils armés, et un gendarme a été touché par balle au Mont-Dore. L’état d’urgence a été décrété à Paris ce jour-là et est entré en vigueur à 5 h le 16 mai, heure de Nouméa. Des barrages de riverains sont apparus dans l’ensemble des quartiers sud.</p>
+
+<h3>16-17 mai <span>Païta, Nouville et le premier incendie en Brousse</span></h3>
+<p>Le front a atteint Païta, à 25 km plus loin sur la route principale. Six bâtiments du centre du village sont datés du 16 mai : la mairie, le dispensaire, une banque, un supermarché, une quincaillerie et une station-service. Un bulletin du 17 mai indiquait qu’aucun commerce n’y était resté debout. Sur la presqu’île de Nouville, les quartiers de détention de la prison ont été détruits lors de la mutinerie, et le Sénat coutumier et l’école d’infirmiers ont été incendiés. Dans la nuit du 15 au 16 mai, le convoyeur de nickel de la SLN à Kouaoua a brûlé, premier incendie des émeutes sur la côte Est. Un deuxième gendarme est mort le 16 mai, du tir accidentel d’un collègue.</p>
+
+<h3>18-31 mai <span>l’État reprend les routes ; les incendies se tournent vers les habitations</span></h3>
+<p>Des renforts sont arrivés et les forces de l’ordre ont progressé du centre vers l’extérieur. Environ 60 à 76 barrages ont été dégagés sur la route de l’aéroport le 19 mai. Nouville a été reprise les 25-26 mai, Kaméré le 26 mai après l’évacuation des habitants par la mer, Normandie dans la nuit du 26 au 27 mai, l’accès à l’hôpital du Médipôle les 27-28 mai, et Rivière-Salée le 31 mai, où 26 barrages ont été détruits. À Vallée-du-Tir, où un habitant avait compté une vingtaine de barrages le 17 mai, plus de 400 gendarmes et CRS ont dégagé la vallée en quelques heures le 29 mai ; une maison y a brûlé le lendemain soir, et des barrages plus légers ont continué de réapparaître jusqu’en août (Nebois). Le président Macron s’est rendu sur place le 23 mai, et l’état d’urgence a été levé à 5 h le 28 mai ; le couvre-feu et les interdictions de rassemblement et de vente d’alcool ont été maintenus.</p>
+<p>Peu de nouvelles entreprises sont datées de cette période : neuf sites en deux semaines. Ce qui a changé, c’est le type de cible. Huit maisons ont brûlé dans deux rues de Vallée-du-Tir vers le 20 mai, et des habitations ont été pillées et incendiées à Kaméré dans la nuit du 24 au 25 mai. Il s’agissait des quartiers encore tenus par les émeutiers, d’où les derniers habitants d’autres communautés ont été chassés. Trois autres personnes ont été tuées par balle : un homme sur un barrage à Kaala-Gomen le 18 mai, et deux hommes à Dumbéa les 24 et 29 mai.</p>
+
+<h3>Juin <span>une accalmie, puis une deuxième vague après les interpellations</span></h3>
+<p>La première quinzaine de juin a été la période la plus calme. La mairie de Dumbéa a été visée par des cocktails Molotov le 3 juin, et le 16 juin, veille du début de la reprise progressive des cours, trois écoles ont été incendiées le même jour à Vallée-du-Tir, à Tuband et à Païta. Le 12 juin, le Président a suspendu le projet de loi électorale.</p>
+<p>Le 19 juin, onze militants de la CCAT ont été interpellés, parmi lesquels le responsable de la cellule, Christian Tein, lors d’une opération centrée sur le local de l’Union calédonienne à Magenta. Neuf ont été placés en détention provisoire, et sept d’entre eux ont été transférés par avion affrété vers des prisons de l’Hexagone dans la nuit du 22 au 23 juin. Une deuxième vague a suivi en moins d’une journée, et cette fois elle n’était pas centrée sur Nouméa. Sur les 14 bâtiments datés du 23 au 28 juin, six se trouvent dans la commune de Païta (la police municipale, le bureau de poste, une école, un bâtiment de gendarmerie, une caserne de pompiers inachevée à Tontouta et le domicile d’un responsable de parti indépendantiste), deux à Dumbéa (la police municipale et le mur d’escalade de Koutio, tous deux le 24 juin) et trois en Brousse et dans les îles : la mairie de Koumac, l’aérodrome de Lifou et des locaux de la SLN à Thio. Sur les 22 bâtiments datés de juin, 18 sont des bâtiments publics, des écoles ou des sites culturels, et aucun n’est répertorié comme commerce.</p>
+
+<h3>Juillet <span>églises et mines</span></h3>
+<p>En juillet, le Grand Nouméa était en grande partie sous contrôle et les incidents datés sont dispersés et symboliques. Des sites miniers ont brûlé à Poro, près de Houaïlou, les 2 et 3 juillet. Le 10 juillet, un homme a été tué par balle par un gendarme à Saint-Louis, et la mission catholique du lieu a ensuite brûlé par étapes : le presbytère vers le 8 juillet et l’église le 16 juillet. L’église de Vao, à l’île des Pins, a suivi le 19 juillet, la maison du prêtre à Thio-Mission et une maison patrimoniale à La Foa le 20 juillet, et une salle de prière bouddhiste à Nouméa le 25 juillet. Cinq des 14 bâtiments datés de juillet sont des lieux de culte.</p>
+
+<h3>Août et septembre <span>la côte nord-est et l’anniversaire</span></h3>
+<p>Les derniers incendies datés sont pour la plupart loin de la capitale. Des églises ont brûlé à Touho (1er août), à Poindimié et à Tyé (13-14 août) et à Balade (nuit du 8 au 9 septembre), l’une des églises de mission les plus connues du territoire. La grande case de la chefferie de Wetr, à Lifou, a brûlé le 29 août, seul bâtiment coutumier de la carte touché pendant cette période. Un homme a été tué par balle par des gendarmes à Thio le 15 août. Dans le Grand Nouméa, le seul axe jamais rouvert était la route traversant Saint-Louis, où deux hommes ont été tués lors d’une opération de gendarmerie le 19 septembre. Autour du 24 septembre, anniversaire de l’annexion de 1853 par la France, le couvre-feu a été durci, de 18 h à 6 h, pendant quatre jours, et la journée elle-même a été décrite comme relativement calme ; des feux ont été allumés au lycée Jules-Garnier et à l’université, à Nouville, avec des dégâts limités. La route de Saint-Louis a entièrement rouvert le 3 février 2025.</p>
+</div>
+
+<h2>Bâtiments datés par zone et par période</h2>
+<div class="card">
+  <p class="note">Chaque cellule compte les bâtiments cartographiés dont les dégâts sont datés de cette période. Plus la teinte est foncée, plus ils sont nombreux. Les dernières colonnes indiquent combien de sites de chaque zone n’ont pas de date, ainsi que le total.</p>
+  <div class="scroll"><table id="matrix"></table></div>
+</div>
+
+<h2>Ce qui a été visé, période par période</h2>
+<div class="card">
+  <div id="chart"></div>
+  <div class="legend" id="legend2"></div>
+  <details><summary>Afficher sous forme de tableau</summary><div class="scroll"><table id="ttable"></table></div></details>
+</div>
+
+<h2>Tendances</h2>
+<div class="find">
+  <div class="card"><h3>1. Un embrasement simultané, non une foule en mouvement</h3>
+  <p>La première nuit, six quartiers distants de jusqu’à 8 km ont été touchés en même temps. Cela ne correspond pas à une foule unique traversant la ville. Cela correspond à des groupes locaux agissant dans leur propre quartier ou à proximité, chacun disposant d’une zone commerciale accessible à pied : Kaméré et Tindu à côté de Ducos, Rivière-Salée à côté du 6e Kilomètre, Montravel à côté de Montagne-Coupée, les lotissements de Koutio à côté de Kenu-In.</p></div>
+  <div class="card"><h3>2. Vers l’extérieur, le long de la route principale</h3>
+  <p>Après la première nuit, les dégâts datés progressent vers le nord-ouest le long de la voie express et de la RT1 : le nord de Nouméa le 14 mai, Dumbéa le 15 mai, Païta le 16 mai, puis la route de l’aéroport. Les forces de l’ordre ont repris ce même axe dans l’ordre inverse entre le 19 et le 31 mai. Fin juin, le centre de gravité s’était déplacé vers Païta et la Brousse, et à partir de juillet vers la côte Est et les îles.</p></div>
+  <div class="card"><h3>3. Une ligne nord-sud à travers Nouméa</h3>
+  <p>Environ 57 % de l’ensemble des bâtiments cartographiés se situent dans quatre quartiers du nord : Ducos–Kaméré, Montravel–Vallée-du-Tir, Rivière-Salée et Normandie. Les quartiers sud comptent 13 sites. Les données sur les barrages reflètent cette répartition : sept des huit zones de barrages du centre et du sud de Nouméa étaient des barrages de riverains, tandis que ceux du nord et des axes principaux étaient tenus par des militants indépendantistes. La ligne entre les deux suit la géographie sociale de la ville.</p></div>
+  <div class="card"><h3>4. Les cibles ont changé à chaque phase</h3>
+  <p>Premiers jours : les commerces, les usines et les entrepôts représentaient environ la moitié des sites datés, avec les écoles et les équipements de quartier des mêmes quartiers. Fin mai : des habitations. Juin : presque uniquement des bâtiments publics et des écoles, sans aucun commerce. De juillet à septembre : des églises, des mines et des sites symboliques. Le pillage explique la première phase mais pas les suivantes, qui ressemblent à des cibles choisies : l’État, les communes, les missions catholiques et l’industrie du nickel.</p></div>
+  <div class="card"><h3>5. Chaque escalade a suivi un événement</h3>
+  <p>Les dégâts datés se concentrent après des déclencheurs identifiables : le vote de l’Assemblée (13-15 mai), l’interpellation et le transfert des responsables de la CCAT (19-23 juin, vague du 23 au 28 juin), le décès de Saint-Louis (10 juillet, église incendiée le 16 juillet) et l’anniversaire du 24 septembre. Entre ces moments, la carte est presque vide. Les trois incendies d’écoles du 16 juin sont survenus la veille de la reprise progressive des cours.</p></div>
+  <div class="card"><h3>6. Les décès suivent les barrages, non les incendies</h3>
+  <p>Les cinq premiers décès, les 15 et 16 mai, ont eu lieu sur des barrages ou à Ducos lors des premiers affrontements entre émeutiers et riverains armés. Les décès ultérieurs se situent tous à des endroits où une route est restée disputée : les abords du Médipôle à Dumbéa, le col de la Pirogue, Kaméré, Thio et surtout Saint-Louis, qui compte pour trois des cinq derniers.</p></div>
+</div>
+
+<h2>Limites de cette analyse</h2>
+<p>L’échantillon daté est réduit et inégal. La couverture de presse a été la plus dense pendant la première semaine et à Nouméa, et les journalistes n’ont pas pu accéder à plusieurs quartiers pendant des jours ; certaines dates de la première semaine sont donc le jour où un incendie a été signalé, non celui où il a été allumé. Les 199 sites non datés sont pour la plupart des entreprises privées de Ducos, Montravel et Normandie ; si leurs dates étaient connues, elles renforceraient probablement le pic de la première semaine, mais c’est une hypothèse. Les dates des barrages sont celles du premier et du dernier signalement trouvés, non le fruit d’une observation continue. L’auteur d’un incendie donné n’est connu que lorsqu’une procédure judiciaire a désigné quelqu’un. La carte en direct que la province Sud a tenue pendant les émeutes, qui aurait permis de dater bien davantage d’incendies, a été demandée mais n’a pas été obtenue.</p>
+<p class="note">Dix-sept des dates du 14 mai reposent uniquement sur une liste de sites qui a circulé ce jour-là et qui est reproduite dans le journal d’un habitant (Nebois, <i>Vivre en cendres</i>) ; elles sont signalées comme approximatives. Deux journaux (celui de Nebois, depuis Vallée-du-Tir, et celui de Mokaddem, depuis Petite Normandie) donnent à la carte sa vue la plus rapprochée de quartiers précis ; tous deux sont des témoignages personnels.</p>
+<h2>Sources du contexte politique</h2>
+<p class="note">Les sites, les barrages et les décès sont sourcés sur la <a href="nc-2024-damage-map.fr.html">carte des dégâts</a>, sous « Sources ». Les éléments de contexte de la chronologie ont été vérifiés à partir des sources suivantes :</p>
+<ul class="note">
+<li>Vote des 14-15 mai, 351 voix contre 153 : <a href="https://lcp.fr/actualites/nouvelle-caledonie-le-projet-de-loi-constitutionnelle-sur-le-degel-du-corps-electoral">LCP</a>; <a href="https://www.vie-publique.fr/loi/292831-nouvelle-caledonie-projet-de-loi-corps-electoral-et-loi-du-15-avril-2024">Vie-publique</a></li>
+<li>Couvre-feu du 14 mai : <a href="https://nouvelle-caledonie.gouv.fr/contenu/telechargement/11465/98686/file/20240514+-+CP+du+14+mai+2024+16H30.pdf">communiqué du haut-commissariat, 14 mai 2024</a></li>
+<li>État d’urgence, entrée en vigueur et levée : <a href="https://www.info.gouv.fr/actualite/letat-durgence-decrete-en-nouvelle-caledonie">info.gouv.fr</a>; <a href="https://www.interieur.gouv.fr/actualites/actualites-du-ministere/levee-de-letat-durgence-en-nouvelle-caledonie-forces-de-securite">ministère de l’Intérieur</a>; <a href="https://nouvelle-caledonie.gouv.fr/contenu/telechargement/11532/99203/file/CP+28+mai+2024.pdf">communiqué du haut-commissariat, 28 mai 2024</a></li>
+<li>Visite présidentielle du 23 mai : <a href="https://www.info.gouv.fr/actualite/nouvelle-caledonie-le-president-de-la-republique-annonce-des-mesures-de-soutien-economique">info.gouv.fr</a></li>
+<li>Suspension du projet de loi, 12 juin : <a href="https://www.lnc.nc/article/nouvelle-caledonie/politique/emmanuel-macron-suspend-la-reforme-electorale-pour-donner-toute-sa-force-au-dialogue">LNC</a>; <a href="https://www.rnz.co.nz/international/pacific-news/519431/macron-new-caledonia-changes-suspended-not-withdrawn">RNZ</a></li>
+<li>Aéroport fermé le 14 mai, rouvert le 17 juin : <a href="https://outremers360.com/bassin-pacifique-appli/nouvelle-caledonie-laeroport-de-la-tontouta-va-rouvrir-en-journee-des-ce-lundi-17-juin-et-le-couvre-feu-sera-repousse-a-20-heures">Outremers 360</a>; <a href="https://www.air-journal.fr/2024-06-17-nouvelle-caledonie-les-aeroports-la-tontouta-et-de-magenta-sous-pont-aerien-pendant-deux-jours-5256366.html">Air Journal</a></li>
+<li>Reprise progressive des cours à partir du 17 juin : <a href="https://gouv.nc/sites/default/files/atoms/files/2024.06.07_cp_calendrier_de_la_reprise_scolaire_0.pdf">calendrier du gouvernement, 7 juin 2024</a></li>
+<li>Interpellations du 19 juin et transfert de sept détenus : <a href="https://www.rnz.co.nz/international/pacific-news/520379/new-caledonia-s-pro-independence-leaders-charged-transferred-to-mainland-france">RNZ</a>; <a href="https://www.aljazeera.com/news/2024/6/23/new-caledonia-independence-activists-sent-to-france-for-detention">Al Jazeera</a></li>
+<li>Incendies d’églises, de juillet à septembre : <a href="https://www.lnc.nc/article/nouvelle-caledonie/faits-divers/pouebo-l-eglise-de-balade-partiellement-incendiee-dans-la-nuit">LNC sur Balade</a>; <a href="https://www.lnc.nc/article/nouvelle-caledonie/societe/les-incendies-d-eglises-inquietent-et-interrogent">LNC sur la série</a></li>
+<li>24 septembre 2024 : <a href="https://www.lnc.nc/article/nouvelle-caledonie/politique/a-quoi-peut-on-s-attendre-le-24-septembre">LNC</a>; <a href="https://lepetitjournal.com/nouvelle-caledonie/actualites/la-fete-de-la-citoyennete-en-nouvelle-caledonie-fait-redouter-de-nouvelles-violences-393238">Le Petit Journal</a></li>
+</ul>
+</main>
+<div id="tip"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet.heat/0.2.0/leaflet-heat.js"></script>
+<script>
+/*DATA*/
+const {P,B,K,PH,Z}=DATA;
+const GN=["Commerces, usines et entrepôts","Bâtiments publics et écoles","Sites culturels et associatifs","Lieux de culte","Logements, bureaux et autres"];
+const GC=["#257de0","#f47230","#00b894","#f2a600","#ee7fac"];
+const ph=d=>{ if(!d) return -1; for(let i=0;i<PH.length;i++) if(d>=PH[i][1]&&d<=PH[i][2]) return i; return -1; };
+const fmt=d=>{ if(!d) return "non daté"; const [y,m,dd]=d.split("-"); return (+dd===1?"1er":+dd)+" "+["janv.","févr.","mars","avr.","mai","juin","juil.","août","sept.","oct.","nov.","déc."][m-1]+" "+y; };
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const dated=P.filter(p=>p[5]);
+document.getElementById("nAll").textContent=P.length; document.getElementById("nAll2").textContent=P.length;
+document.getElementById("nB").textContent=B.length; document.getElementById("nDated").textContent=dated.length;
+
+// ---------- map
+const map=L.map("map",{scrollWheelZoom:false}).setView([-22.225,166.46],12);
+L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}",{maxZoom:19,attribution:'Fond de carte : Esri, HERE, Garmin, &copy; contributeurs <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'}).addTo(map);
+const lay=L.layerGroup().addTo(map);
+let heat=null;
+const HG={0.25:"#fde0b2",0.5:"#fba94c",0.75:"#e8590c",1:"#8f1d0a"};
+let cur=-2; // -2 = all dated
+let day=null; // null = period mode; otherwise days since 13 May 2024
+const dstr=n=>new Date(Date.UTC(2024,4,13+n)).toISOString().slice(0,10);
+const SIDE={
+ "-2":["Tous les bâtiments datés","Tous les bâtiments cartographiés portant une date, de mai à septembre 2024. La concentration dans le nord de Nouméa et à Koutio correspond aux trois premiers jours ; les points dispersés en Brousse et dans les îles vont de juin à septembre."],
+ 0:["13-14 mai","Incendies dans six quartiers à la fois, dans le nord de Nouméa et à Koutio : commerces, usines, écoles, postes de police et équipements de quartier."],
+ 1:["15 mai","Le foyer se déplace vers Dumbéa et Magenta. Kenu-In est pillé et incendié. Premiers morts, à Ducos et au Mont-Dore. État d’urgence."],
+ 2:["16-17 mai","Le centre du village de Païta est entièrement incendié ; la prison, le Sénat coutumier et l’école d’infirmiers brûlent à Nouville ; premier incendie en Brousse, à Kouaoua."],
+ 3:["18-31 mai","Les forces de l’ordre reprennent la route de l’aéroport, Nouville, Kaméré, Normandie et Rivière-Salée. Les nouveaux incendies sont peu nombreux et touchent des habitations à Vallée-du-Tir et à Kaméré."],
+ 4:["Juin","Calme jusqu’à l’interpellation et au transfert des responsables de la CCAT (19-23 juin), puis une deuxième vague contre des bâtiments publics à Païta, en Brousse et dans les îles."],
+ 5:["Juillet","Cibles dispersées et symboliques : sites miniers à Poro, mission de Saint-Louis, églises à Vao et à Thio."],
+ 6:["Août-septembre","Églises sur la côte nord-est, grande case de Wetr à Lifou, et feux à Nouville autour de l’anniversaire du 24 septembre."]};
+function active(b,i){ if(i===-2) return true; const s=PH[i][1],e=PH[i][2],a=b[5],z=b[6]||b[5]; return a&&a<=e&&z>=s; }
+function draw(){
+  lay.clearLayers();
+  const D=day===null?null:dstr(day);
+  const und=document.getElementById("showUnd").checked, sb=document.getElementById("showBar").checked;
+  if(und) P.filter(p=>!p[5]).forEach(p=>L.circleMarker([p[2],p[3]],{radius:3.5,color:"#8a8f98",weight:1,fillColor:"#c9ccd1",fillOpacity:.6}).bindPopup("<b>"+esc(p[0])+"</b><br>"+esc(p[1])+"<br><i>non daté</i>").addTo(lay));
+  const act=b=>D?(b[5]&&b[5]<=D&&(b[6]||b[5])>=D):active(b,cur);
+  if(sb) B.filter(act).forEach(b=>L.marker([b[2],b[3]],{icon:L.divIcon({className:"",html:'<span class="dia" style="border-color:'+(b[4]==="r"?"#0b5cad":b[4]==="p"?"#333":"#888")+'"></span>',iconSize:[13,13],iconAnchor:[6,6]})}).bindPopup("<b>Barrage : "+esc(b[0])+"</b><br>"+esc(b[1])+"<br>"+(b[4]==="r"?"Riverains":b[4]==="p"?"Militants indépendantistes":"Tenu par : non précisé")+" ; premier signalement : "+fmt(b[5])+(b[6]?", dernier : "+fmt(b[6]):"")).addTo(lay));
+  const sel=D?dated.filter(p=>p[5]<=D):dated.filter(p=>cur===-2||ph(p[5])===cur);
+  const isNew=p=>!D||p[5]===D, nw=sel.filter(isNew);
+  const hot=document.getElementById("showHeat").checked&&!!L.heatLayer;
+  if(heat){ map.removeLayer(heat); heat=null; }
+  if(hot) heat=L.heatLayer(sel.map(p=>[p[2],p[3],1]),{radius:30,blur:24,minOpacity:.35,max:D?6:cur===-2?10:4,maxZoom:map.getZoom(),gradient:HG}).addTo(map);
+  document.getElementById("heatKey").style.display=hot?"":"none";
+  sel.forEach(p=>L.circleMarker([p[2],p[3]],D&&isNew(p)?{radius:7.5,color:"#111",weight:2,fillColor:GC[p[4]],fillOpacity:1}:hot?{radius:3,color:"#fff",weight:1,fillColor:"#222",fillOpacity:.8}:D?{radius:4.5,color:"#fff",weight:1,fillColor:GC[p[4]],fillOpacity:.6}:{radius:6.5,color:"#fff",weight:2,fillColor:GC[p[4]],fillOpacity:.95}).bindPopup("<b>"+esc(p[0])+"</b><br>"+esc(p[1])+"<br>"+GN[p[4]]+" · "+(p[6]?"vers le ":"")+fmt(p[5])+"<br><span style='color:#667080'>"+esc(p[9])+"</span>").addTo(lay));
+  const ks=K.filter(k=>k[4]&&(D?k[4]<=D:(cur===-2||ph(k[4])===cur)));
+  ks.forEach(k=>L.marker([k[2],k[3]],{icon:L.divIcon({className:"",html:'<span class="kmark" style="font-size:17px;text-shadow:0 0 3px #fff,0 0 3px #fff">✚</span>',iconSize:[16,16],iconAnchor:[8,10]})}).bindPopup("<b>"+esc(k[0])+"</b><br>"+esc(k[1])+" · "+fmt(k[4])+"<br><span style='color:#667080'>"+esc(k[5])+"</span>").addTo(lay));
+  const g=[0,0,0,0,0]; sel.forEach(p=>g[p[4]]++);
+  const zc={}; (D?nw:sel).forEach(p=>zc[p[8]]=(zc[p[8]]||0)+1);
+  const top=Object.entries(zc).sort((a,b)=>b[1]-a[1]).slice(0,4).map(e=>esc(e[0])+" ("+e[1]+")").join(" ; ");
+  document.getElementById("side").innerHTML="<h3>"+(D?fmt(D):SIDE[cur][0])+"</h3><div class='stat'><div><b>"+(D?nw.length:sel.length)+"</b>"+(D?(nw.length>1?"nouveaux ce jour-là":"nouveau ce jour-là"):(sel.length>1?"bâtiments datés":"bâtiment daté"))+"</div>"+(D?"<div><b>"+sel.length+"</b>à cette date</div>":"")+"<div><b>"+ks.length+"</b>"+(ks.length>1?"décès recensés":"décès recensé")+(D?" à cette date":"")+"</div><div><b>"+B.filter(act).length+"</b>"+(B.filter(act).length>1?"zones de barrages"+(D?" actives":""):"zone de barrages"+(D?" active":""))+"</div></div><p>"+(D?"Les bâtiments datés de ce jour sont dessinés en grand avec un contour sombre ; les précédents sont petits et estompés. "+(nw.length?"<b>Nouveaux :</b> "+nw.slice(0,8).map(p=>esc(p[0])).join(" ; ")+(nw.length>8?" ; et "+(nw.length-8)+(nw.length-8>1?" autres":" autre"):"")+".":"Aucun bâtiment cartographié n’est daté de ce jour."):SIDE[cur][1])+"</p><p class='note'><b>"+(D?"Zones touchées ce jour-là":"Zones les plus touchées")+" :</b> "+(top||"aucune")+"</p><p class='note'>"+g.map((n,i)=>n?'<span class="sw" style="background:'+GC[i]+'"></span> '+n+" "+GN[i].toLowerCase():"").filter(Boolean).join("<br>")+"</p>";
+  [...document.querySelectorAll("#phases button")].forEach(b=>b.classList.toggle("on",day===null&&+b.dataset.i===cur));
+  document.getElementById("dayLab").textContent=D?fmt(D):"du 13 mai au 30 sept. 2024";
+}
+const pb=document.getElementById("phases");
+[[-2,"Tous les datés"]].concat(PH.map((p,i)=>[i,p[0]])).forEach(([i,l])=>{ const b=document.createElement("button"); b.textContent=l; b.dataset.i=i; b.onclick=()=>{cur=i; dayOff(); draw(); if(i>=4) map.setView([-21.6,165.9],8); else if(map.getZoom()<11) map.setView([-22.225,166.46],12);}; pb.appendChild(b); });
+let timer=null;
+const dOn=document.getElementById("dayOn"), dR=document.getElementById("dayRange"), dP=document.getElementById("dayPlay");
+function stop(){ clearInterval(timer); timer=null; dP.textContent="Lecture"; }
+function dayOff(){ stop(); dOn.checked=false; dR.disabled=dP.disabled=true; day=null; }
+dOn.onchange=()=>{ if(dOn.checked){ dR.disabled=dP.disabled=false; day=+dR.value; } else dayOff(); draw(); };
+dR.oninput=()=>{ day=+dR.value; draw(); };
+dP.onclick=()=>{ if(timer){ stop(); return; } if(+dR.value>=+dR.max) dR.value=0; dP.textContent="Pause";
+  timer=setInterval(()=>{ if(+dR.value>=+dR.max){ stop(); return; } dR.value=+dR.value+1; day=+dR.value; draw(); },450); };
+document.getElementById("showHeat").onchange=draw; map.on("zoomend",()=>{ if(heat) draw(); });
+document.getElementById("showUnd").onchange=draw; document.getElementById("showBar").onchange=draw;
+document.getElementById("zNou").onclick=()=>map.setView([-22.225,166.46],12);
+document.getElementById("zAll").onclick=()=>map.setView([-21.4,165.9],8);
+const LG=GN.map((n,i)=>'<span><span class="sw" style="background:'+GC[i]+'"></span>'+n+'</span>').join("");
+document.getElementById("legend").innerHTML=LG+'<span><span class="kmark">✚</span>Décès</span><span><span class="dia" style="border-color:#333"></span>Barrage de militants</span><span><span class="dia" style="border-color:#0b5cad"></span>Barrage de riverains</span><span><span class="dia" style="border-color:#888"></span>Barrage, tenu par : non précisé</span>';
+document.getElementById("legend2").innerHTML=LG;
+draw();
+
+// ---------- matrix
+(function(){
+  const cols=PH.map(p=>p[0]); const m={}; Z.forEach(z=>m[z]=new Array(PH.length+1).fill(0));
+  P.forEach(p=>{ const i=ph(p[5]); m[p[8]][i<0?PH.length:i]++; });
+  const max=Math.max(...Z.flatMap(z=>m[z].slice(0,PH.length)));
+  const ramp=["#cce3fd","#9dc8f7","#6aabf1","#338ced","#2370cd","#0f4a96"];
+  let h="<thead><tr><th>Zone</th>"+cols.map(c=>"<th>"+c+"</th>").join("")+"<th>Non datés</th><th>Total</th></tr></thead><tbody>";
+  Z.forEach(z=>{ const r=m[z]; h+="<tr><td>"+esc(z)+"</td>"+r.slice(0,PH.length).map(v=>{ if(!v) return '<td class="cell" style="color:#b8bcc4">·</td>'; const k=Math.min(5,Math.floor(Math.sqrt(v/max)*5.999)); return '<td class="cell" style="background:'+ramp[k]+';color:'+(k>=3?"#fff":"#1f2328")+'">'+v+"</td>"; }).join("")+'<td class="und">'+r[PH.length]+"</td><td><b>"+r.reduce((a,b)=>a+b,0)+"</b></td></tr>"; });
+  const tot=cols.map((c,i)=>Z.reduce((a,z)=>a+m[z][i],0));
+  h+="<tr><td><b>Toutes les zones</b></td>"+tot.map(v=>"<td style='text-align:center'><b>"+v+"</b></td>").join("")+"<td class='und'>"+Z.reduce((a,z)=>a+m[z][PH.length],0)+"</td><td><b>"+P.length+"</b></td></tr></tbody>";
+  document.getElementById("matrix").innerHTML=h;
+})();
+
+// ---------- stacked bars (share of each period, with counts)
+(function(){
+  const n=PH.length, c=PH.map(()=>[0,0,0,0,0]); dated.forEach(p=>c[ph(p[5])][p[4]]++);
+  const W=980,rowH=34,left=120,right=70,H=n*rowH+34, bw=W-left-right;
+  let s='<svg viewBox="0 0 '+W+' '+H+'" width="100%" role="img" aria-label="Part des bâtiments datés par type de cible pour chaque période">';
+  [0,25,50,75,100].forEach(t=>{ const x=left+bw*t/100; s+='<line x1="'+x+'" y1="20" x2="'+x+'" y2="'+(H-6)+'" stroke="#e2ded6"/><text class="ax" x="'+x+'" y="13" text-anchor="middle">'+t+' %</text>'; });
+  c.forEach((row,i)=>{ const tot=row.reduce((a,b)=>a+b,0), y=26+i*rowH; let x=left;
+    s+='<text x="'+(left-10)+'" y="'+(y+16)+'" text-anchor="end">'+PH[i][0]+'</text>';
+    row.forEach((v,g)=>{ if(!v) return; const w=bw*v/tot; s+='<rect data-t="'+esc(PH[i][0]+" : "+v+" sur "+tot+" · "+GN[g])+'" x="'+(x+1)+'" y="'+y+'" width="'+Math.max(1,w-2)+'" height="24" rx="3" fill="'+GC[g]+'"/>'; if(w>26) s+='<text x="'+(x+w/2)+'" y="'+(y+16)+'" text-anchor="middle" style="fill:'+(g===3||g===4||g===2?"#1f2328":"#fff")+';pointer-events:none">'+v+'</text>'; x+=w; });
+    s+='<text class="ax" x="'+(left+bw+8)+'" y="'+(y+16)+'">n = '+tot+'</text>'; });
+  s+='</svg>'; document.getElementById("chart").innerHTML=s;
+  const tip=document.getElementById("tip");
+  document.querySelectorAll("#chart rect").forEach(r=>{ r.onmousemove=e=>{ tip.textContent=r.dataset.t; tip.style.display="block"; tip.style.left=Math.min(e.clientX+12,innerWidth-270)+"px"; tip.style.top=(e.clientY+12)+"px"; }; r.onmouseleave=()=>tip.style.display="none"; });
+  let h="<thead><tr><th>Période</th>"+GN.map(g=>"<th>"+g+"</th>").join("")+"<th>Total</th></tr></thead><tbody>";
+  c.forEach((row,i)=>h+="<tr><td>"+PH[i][0]+"</td>"+row.map(v=>"<td>"+v+"</td>").join("")+"<td><b>"+row.reduce((a,b)=>a+b,0)+"</b></td></tr>"); h+="</tbody>";
+  document.getElementById("ttable").innerHTML=h;
+})();
+</script>
+</body>
+</html>
