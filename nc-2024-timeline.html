@@ -75,6 +75,7 @@
 <h2>Where damage was reported, period by period</h2>
 <div class="card">
   <div class="phases" id="phases" role="group" aria-label="Period"></div>
+  <div class="ctl" style="margin:0 0 10px"><label style="font-weight:600"><input type="checkbox" id="showHeat"> Heatmap: shade the most-affected areas in the selected period</label></div>
   <div class="mapwrap">
     <div id="map"></div>
     <div id="side"></div>
@@ -82,7 +83,6 @@
   <div class="legend" id="legend"></div>
   <div class="note" id="heatKey" style="display:none;margin-top:6px">Heatmap: <span style="display:inline-block;vertical-align:middle;width:110px;height:10px;border-radius:5px;background:linear-gradient(90deg,#fde0b2,#fba94c,#e8590c,#8f1d0a)"></span> fewer → more dated buildings close together in the selected period. It follows the period buttons above and shows only buildings with a date, so it reflects what was reported and dated, not all damage.</div>
   <div class="ctl">
-    <label><input type="checkbox" id="showHeat"> Heatmap of most-affected areas</label>
     <label><input type="checkbox" id="showUnd"> Show undated buildings (grey)</label>
     <label><input type="checkbox" id="showBar" checked> Barricades active in the period</label>
     <button id="zNou">Greater Nouméa</button><button id="zAll">Whole territory</button>

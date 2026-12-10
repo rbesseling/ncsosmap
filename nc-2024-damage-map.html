@@ -8,6 +8,7 @@
 
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet.heat/0.2.0/leaflet-heat.js"></script>
 <style>
   :root { --bg:#f7f5f1; --panel:#ffffff; --ink:#1f2328; --muted:#667080; --line:#e2ded6; --accent:#0b5cad; }
   * { box-sizing:border-box; }
@@ -777,10 +778,10 @@ const street = L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services
 const osm = L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'});
 // Esri World Imagery Wayback releases; capture dates checked against Esri's metadata service for Nouméa, Dumbéa and Païta
 const wb = rel => L.tileLayer("https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/"+rel+"/{z}/{y}/{x}",{maxZoom:19,maxNativeZoom:18,attribution:'Imagery: Esri World Imagery Wayback, Maxar'});
-let showMarkers = true;
+let showMarkers = true, showHeat = false, heat = null;
 L.control.layers({"Street map":street,"Street map (OpenStreetMap)":osm,"Aerial before (Sept 2019; Païta Nov 2022)":wb(13968),"Aerial after (Aug–Sept 2024; Païta Feb 2025)":wb(48925),"Aerial later (Sept 2025)":wb(32246)},null,{collapsed:false}).addTo(map);
 const mk = L.control({position:"topright"});
-mk.onAdd = ()=>{ const d=L.DomUtil.create("div","leaflet-control-layers leaflet-control-layers-expanded"); d.innerHTML='<label style="cursor:pointer"><input type="checkbox" checked> Show markers</label>'; L.DomEvent.disableClickPropagation(d); d.querySelector("input").onchange=e=>{ showMarkers=e.target.checked; refresh(); }; return d; };
+mk.onAdd = ()=>{ const d=L.DomUtil.create("div","leaflet-control-layers leaflet-control-layers-expanded"); d.innerHTML='<label style="cursor:pointer"><input type="checkbox" checked> Show markers</label><label style="cursor:pointer" title="Shades the areas where the buildings currently shown sit closest together. Follows the filters and the day-by-day slider."><input type="checkbox" id="heatOn"> Heatmap of damaged buildings</label><div id="heatKey" style="display:none;font-size:11px;margin-top:3px">fewer <span style="display:inline-block;vertical-align:middle;width:70px;height:8px;border-radius:4px;background:linear-gradient(90deg,#fde0b2,#fba94c,#e8590c,#8f1d0a)"></span> more</div>'; L.DomEvent.disableClickPropagation(d); const [a,b]=d.querySelectorAll("input"); a.onchange=e=>{ showMarkers=e.target.checked; refresh(); }; b.onchange=e=>{ showHeat=e.target.checked; d.querySelector("#heatKey").style.display=showHeat?"":"none"; refresh(); }; return d; };
 mk.addTo(map);
 const esc = t => t.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const $ = id => document.getElementById(id);
@@ -908,6 +909,9 @@ const sparkBars = [...$("spark").children];
 function refresh(){
   const shown = {}; let nNew=0, nCum=0, nBar=0;
   items.forEach(i=>{ const v=!!i.vis(); if(v&&showMarkers){ i.m.addTo(map); i.style(); } else map.removeLayer(i.m); if(v){ shown[i.group]=1; if(i.group[0]==="h") nBar++; else nCum++; } i.el.style.display=v?"":"none"; });
+  if(heat){ map.removeLayer(heat); heat=null; }
+  if(showHeat && L.heatLayer){ const pts=items.filter(i=>i.group[0]==="s"&&i.m.getLatLng&&i.vis()).map(i=>{ const c=i.m.getLatLng(); return [c.lat,c.lng,1]; });
+    heat=L.heatLayer(pts,{radius:30,blur:24,minOpacity:.35,max:tday===null?10:6,maxZoom:map.getZoom(),gradient:{0.25:"#fde0b2",0.5:"#fba94c",0.75:"#e8590c",1:"#8f1d0a"}}).addTo(map); }
   Object.keys(heads).forEach(g=>heads[g].style.display=shown[g]?"":"none");
   counters.forEach(([el,f])=>el.textContent=f());
   sparkBars.forEach((b,n)=>b.classList.toggle("cur",n===tday));
@@ -923,6 +927,7 @@ $("tlPlay").onclick = ()=>{ if(timer){ stop(); return; }
   if(+$("tlRange").value>=NDAYS-1) $("tlRange").value=0;
   $("tlPlay").textContent="Pause";
   timer=setInterval(()=>{ const r=$("tlRange"); if(+r.value>=NDAYS-1){ stop(); return; } r.value=+r.value+1; tday=+r.value; refresh(); },450); };
+map.on("zoomend",()=>{ if(heat) refresh(); });
 refresh();
 // ---- tabs
 function tab(t){ [["Sites","paneSites"],["Sum","paneSum"],["Src","paneSrc"]].forEach(([k,p])=>{ $(p).hidden=k!==t; $("tab"+k).classList.toggle("on",k===t); }); }
