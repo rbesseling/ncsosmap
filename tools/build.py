@@ -89,6 +89,7 @@ def home_parts(data, F, lang):
     """The home page's two small charts and its example sites."""
     import html, urllib.parse, collections
     fr = lang == 'fr'; e = html.escape; S = F['S'] if fr else data['S']; IDS = datastore.read_table('S', with_ids=True)[1]
+    EXTRA = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'site_extra.json'), encoding='utf-8'))
     per = collections.Counter(r[9] for r in data['S'] if r[9]); days = ['2024-05-%02d' % d for d in range(13, 32)]; top = max(per[d] for d in days)
     tip = (lambda d, n: '%d mai : %d' % (int(d[-2:]), n)) if fr else (lambda d, n: '%d May: %d' % (int(d[-2:]), n))
     day = '<div class="daychart" role="img" aria-label="%s">%s</div><div class="dayaxis" aria-hidden="true">%s</div>' % (
@@ -107,15 +108,26 @@ def home_parts(data, F, lang):
         r = S[i]; m = data['MEDIA'][data['S'][i][0]]
         more = ''
         if note:  # the detail view opened by clicking the card
-            L = (('Ce que l’on sait', 'Sources', 'Photo', 'Lire l’article d’origine', 'Voir sur la carte', 'Identifiant de la fiche', 'emplacement exact', 'emplacement approximatif') if fr else
-                 ('What is known', 'Sources', 'Photo', 'Read the original article', 'See on the map', 'Record ID', 'exact location', 'approximate location'))
+            L = (('Ce que l’on sait', 'Sources', 'Photo', 'Lire l’article d’origine', 'Voir sur la carte', 'Identifiant de la fiche', 'emplacement exact', 'emplacement approximatif', 'Photo précédente', 'Photo suivante', 'Ce que la presse a rapporté') if fr else
+                 ('What is known', 'Sources', 'Photo', 'Read the original article', 'See on the map', 'Record ID', 'exact location', 'approximate location', 'Previous photo', 'Next photo', 'What the press reported'))
             tname = next((lf if fr else le) for k, lf, le in TYPES if k == r[8])
-            more = ('<template><img src="%s" alt="" referrerpolicy="no-referrer" onerror="this.remove()"><div class="dbody"><p class="kicker">%s</p><h2 id="dtitle">%s</h2>'
-                    '<p class="tags"><span class="st %s">%s</span><span>%s</span><span>%s</span><span>%s</span></p><h3>%s</h3><p>%s</p><h3>%s</h3><p>%s</p>'
-                    '<p class="muted">%s%s <a href="%s" target="_blank" rel="noopener">%s ↗</a></p><p class="muted">%s%s <code>%s</code></p>'
-                    '<div class="btns"><a class="btn" href="@MAP@#q=%s">%s</a><a class="btn alt" href="%s" target="_blank" rel="noopener">%s ↗</a></div></div></template>') % (
-                e(m[0]), e(r[1]), e(r[0]), r[4], STATUS[r[4]][0 if fr else 1], when(r), tname, L[6] if r[5] else L[7], L[0], e(r[6]) or '—', L[1], e(r[7]),
-                L[2], ' :' if fr else ':', e(m[3]), e(m[2]), L[5], ' :' if fr else ':', IDS[i], urllib.parse.quote(r[0]), L[4], e(m[3]), L[3])
+            x = EXTRA.get(IDS[i], {}); lg = 'fr' if fr else 'en'; col = ' :' if fr else ':'
+            def day(d):  # 2024-05-29 or 2024-05 -> 29 May 2024 / May 2024
+                p = d.split('-'); mo = MON[lg][int(p[1]) - 1] if len(p) > 1 else ''
+                return ' '.join(([('1er' if fr and int(p[2]) == 1 else str(int(p[2])))] if len(p) > 2 else []) + ([mo] if mo else []) + [p[0]])
+            fig = lambda img, cap, credit, link: ('<figure><img src="%s" alt="%s" referrerpolicy="no-referrer" onerror="this.closest(\'figure\').remove()"><figcaption>%s<a href="%s" target="_blank" rel="noopener">%s ↗</a></figcaption></figure>'
+                                                  % (e(img), e(cap), (e(cap) + ' · ') if cap else '', e(link), e(credit)))
+            figs = [fig(m[0], '', m[2], m[3])] + [fig(p['image_url'], ((day(p['published']) + col + ' ') if p.get('published') else '') + p['shows_' + lg], p['credit'], p['page_url']) for p in x.get('photos', [])]
+            car = '<div class="car"><div class="track">%s</div>%s</div>' % (''.join(figs), ('<button class="pv" aria-label="%s">‹</button><button class="nx" aria-label="%s">›</button><span class="n">1 / %d</span>' % (L[8], L[9], len(figs))) if len(figs) > 1 else '')
+            reps = sorted(x.get('reports', []), key=lambda q: q['date'])
+            rep = ('<h3>%s</h3><ul class="rep">%s</ul>' % (L[10], ''.join('<li><b>%s</b> %s <a href="%s" target="_blank" rel="noopener">%s ↗</a></li>' % (day(q['date']), e(q[lg]), e(q['url']), e(q['source'])) for q in reps))) if reps else ''
+            more = car + ('<div class="dbody"><p class="kicker">%s</p><h2 id="dtitle">%s</h2>'
+                    '<p class="tags"><span class="st %s">%s</span><span>%s</span><span>%s</span><span>%s</span></p><h3>%s</h3><p>%s</p>%s<h3>%s</h3><p>%s</p>'
+                    '<p class="muted">%s%s <code>%s</code></p>'
+                    '<div class="btns"><a class="btn" href="@MAP@#q=%s">%s</a><a class="btn alt" href="%s" target="_blank" rel="noopener">%s ↗</a></div></div>') % (
+                e(r[1]), e(r[0]), r[4], STATUS[r[4]][0 if fr else 1], when(r), tname, L[6] if r[5] else L[7], L[0], e(r[6]) or '—', rep, L[1], e(r[7]),
+                L[5], col, IDS[i], urllib.parse.quote(r[0]), L[4], e(m[3]), L[3])
+            more = '<template>' + more + '</template>'
         return ('<article class="f" data-ll="%.5f,%.5f" data-st="%s" data-type="%s"><img src="%s" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"><div><h3>%s</h3><p>%s</p><p>%s%s</p>%s'
                 '<small><a href="%s" target="_blank" rel="noopener">Photo%s %s ↗</a></small><a class="go" href="@MAP@#q=%s">%s</a></div>' + more.replace('%', '%%') + '</article>') % (
             r[2], r[3], r[4], r[8], e(m[0]), e(r[0]), e(r[1]), when(r), (' · ' + STATUS[r[4]][0 if fr else 1]) if note else '', '<p class="n">%s</p>' % e(r[6]) if note and r[6] else '',

@@ -14,7 +14,13 @@
   chips.forEach(b=>b.onclick=()=>{ chips.forEach(c=>{ c.classList.toggle("on",c===b); c.setAttribute("aria-pressed",c===b); });
     cards.forEach(c=>{ const v=!b.dataset.t||c.dataset.type===b.dataset.t; c.style.display=v?"":"none"; if(c.mk){ if(v) c.mk.addTo(lm); else lm.removeLayer(c.mk); } }); });
   // Clicking a card (anywhere but its links) opens the detail view.
-  function open(c){ box.replaceChildren(c.querySelector("template").content.cloneNode(true)); dlg.showModal(); dlg.scrollTop=0; }
+  function open(c){ box.replaceChildren(c.querySelector("template").content.cloneNode(true)); dlg.showModal(); dlg.scrollTop=0;
+    // Photo carousel: arrows, arrow keys or a swipe move between photos.
+    const tr=box.querySelector(".car .track"), n=box.querySelector(".car .n"); if(!n) return;
+    const go=d=>tr.scrollBy({left:d*tr.clientWidth,behavior:"smooth"});
+    box.querySelector(".pv").onclick=()=>go(-1); box.querySelector(".nx").onclick=()=>go(1);
+    tr.onscroll=()=>{ n.textContent=(Math.round(tr.scrollLeft/tr.clientWidth)+1)+" / "+tr.children.length; };
+    dlg.onkeydown=e=>{ if(e.key==="ArrowLeft") go(-1); if(e.key==="ArrowRight") go(1); }; }
   cards.forEach(c=>{ c.tabIndex=0; c.setAttribute("role","button");
     c.addEventListener("click",e=>{ if(!e.target.closest("a")) open(c); });
     c.addEventListener("keydown",e=>{ if((e.key==="Enter"||e.key===" ")&&e.target===c){ e.preventDefault(); open(c); } }); });

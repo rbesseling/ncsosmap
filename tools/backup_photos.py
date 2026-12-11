@@ -8,7 +8,7 @@ already saved are kept and only new or missing ones are fetched. index.csv in
 the destination records, for each photo, the record it illustrates, the page it
 was published on, the credit, the date saved and a checksum.
 """
-import csv, datetime, hashlib, json, os, re, sys, time, unicodedata, urllib.parse, urllib.request
+import csv, datetime, hashlib, json, os, plistlib, re, subprocess, sys, time, unicodedata, urllib.parse, urllib.request
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
@@ -16,7 +16,7 @@ import datastore
 
 UA = 'map-research-script/1.0'
 KINDS = {b'\xff\xd8\xff': 'jpg', b'\x89PNG': 'png', b'GIF8': 'gif', b'RIFF': 'webp'}
-COLS = ['file', 'record_ids', 'names', 'credit', 'source_page', 'image_url', 'saved_on', 'bytes', 'sha256', 'status']
+COLS = ['file', 'record_ids', 'names', 'credit', 'publisher', 'published_on', 'description', 'source_page', 'image_url', 'saved_on', 'bytes', 'sha256', 'status']
 
 
 def slug(s):
@@ -41,15 +41,21 @@ def main(dest):
     photos = {}  # image URL -> entry; one file per distinct image
     for name, (img, _cap, credit, page, _k) in media.items():
         if not img: continue
-        p = photos.setdefault(img, {'ids': [], 'names': [], 'credit': credit, 'page': page})
+        p = photos.setdefault(img, {'ids': [], 'names': [], 'credit': credit, 'page': page, 'publisher': urllib.parse.urlparse(page).netloc, 'published': '', 'desc': _cap})
         p['ids'].append(ids.get(name, '')); p['names'].append(name)
+    names = {i: n for n, i in ids.items()}
+    extra = json.load(open(os.path.join(HERE, 'site_extra.json'), encoding='utf-8'))
+    for rid, x in extra.items():  # the further photos shown in the Photos page's detail view
+        for q in x.get('photos', []):
+            p = photos.setdefault(q['image_url'], {'ids': [], 'names': [], 'credit': q['credit'], 'page': q['page_url'], 'publisher': q.get('publisher', ''), 'published': q.get('published', ''), 'desc': q.get('shows_en', '')})
+            if rid not in p['ids']: p['ids'].append(rid); p['names'].append(names.get(rid, rid))
     idx = os.path.join(dest, 'index.csv'); old = {}
     if os.path.exists(idx):
         with open(idx, encoding='utf-8-sig', newline='') as f:
             old = {r['image_url']: r for r in csv.DictReader(f)}
     today = datetime.date.today().isoformat(); out = []; got = kept = failed = 0
     for img, p in sorted(photos.items(), key=lambda kv: sorted(kv[1]['ids'])[0]):
-        row = {'record_ids': ' '.join(p['ids']), 'names': ' | '.join(p['names']), 'credit': p['credit'], 'source_page': p['page'], 'image_url': img}
+        row = {'record_ids': ' '.join(p['ids']), 'names': ' | '.join(p['names']), 'credit': p['credit'], 'publisher': p['publisher'], 'published_on': p['published'], 'description': p['desc'], 'source_page': p['page'], 'image_url': img}
         o = old.get(img)
         if o and o.get('file') and os.path.exists(os.path.join(dest, o['file'])):
             row.update({k: o[k] for k in ('file', 'saved_on', 'bytes', 'sha256')}, status='saved'); kept += 1; out.append(row); continue
@@ -65,6 +71,12 @@ def main(dest):
         except Exception as e:
             row.update(file='', saved_on='', bytes='', sha256='', status='FAILED: %s' % str(e)[:120]); failed += 1
         out.append(row); time.sleep(0.4)
+    for r in out:  # the same details on the file itself: Finder's Get Info shows "Where from" and the comment
+        if r['file'] and sys.platform == 'darwin':
+            fp = os.path.join(dest, r['file'])
+            note = '%s. %s Credit: %s. Published %s by %s. Record %s.' % (r['names'], r['description'], r['credit'], r['published_on'] or 'date not recorded', r['publisher'], r['record_ids'])
+            for key, val in (('kMDItemWhereFroms', [r['image_url'], r['source_page']]), ('kMDItemComment', note), ('kMDItemCopyright', r['credit']), ('kMDItemDescription', r['description'])):
+                subprocess.run(['xattr', '-wx', 'com.apple.metadata:' + key, plistlib.dumps(val, fmt=plistlib.FMT_BINARY).hex(), fp], check=False)
     with open(idx, 'w', encoding='utf-8-sig', newline='') as f:
         w = csv.DictWriter(f, COLS); w.writeheader(); w.writerows(out)
     with open(os.path.join(dest, 'README.txt'), 'w', encoding='utf-8') as f:
@@ -72,8 +84,10 @@ def main(dest):
                 'These photos belong to their publishers and photographers (see the credit\n'
                 'column of index.csv). They are kept here only so the record is not lost if\n'
                 'the originals go offline. Do not republish them without permission.\n\n'
-                'index.csv lists every photo: the record it illustrates, the page it was\n'
-                'published on, the credit, the date saved and a SHA-256 checksum.\n'
+                'index.csv lists every photo: the record it illustrates, the credit, the\n'
+                'publisher, the publication date where known, a description, the page it was\n'
+                'published on, the date saved and a SHA-256 checksum. On a Mac the same\n'
+                'details are also attached to each file (Finder > Get Info).\n'
                 'Last run: %s.\n' % today)
     print('photos %d | new %d | already saved %d | failed %d' % (len(out), got, kept, failed))
     for r in out:
