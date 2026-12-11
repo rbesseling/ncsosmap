@@ -31,9 +31,9 @@ def dump_line(n, v): return 'const %s = %s;' % (n, json.dumps(v, ensure_ascii=Fa
 # ---------- timeline data
 Z = [('Ducos / Kaméré', -22.237, 166.440), ('Rivière-Salée / 6e km', -22.240, 166.466), ('Normandie / Tina', -22.228, 166.483), ('Montravel / Vallée-du-Tir', -22.256, 166.450), ('Magenta / Portes-de-Fer', -22.265, 166.466), ('Central & south Nouméa', -22.285, 166.447), ('Nouville', -22.264, 166.410), ('Koutio / Auteuil (Dumbéa)', -22.213, 166.471), ('Dumbéa-sur-Mer / north Dumbéa', -22.190, 166.445), ('Païta', -22.132, 166.365), ('Mont-Dore: Yahoué / Pont-des-Français', -22.215, 166.505), ('Mont-Dore: Boulari / Saint-Louis', -22.232, 166.535), ('Mont-Dore south (La Coulée, Plum)', -22.265, 166.60)]
 ZT, ZR = 'Tontouta / La Tontouta', 'Rest of the territory (bush and islands)'
-PH = [('13–14 May', '2024-05-13', '2024-05-14'), ('15 May', '2024-05-15', '2024-05-15'), ('16–17 May', '2024-05-16', '2024-05-17'), ('18–31 May', '2024-05-18', '2024-05-31'), ('June', '2024-06-01', '2024-06-30'), ('July', '2024-07-01', '2024-07-31'), ('Aug–Sep', '2024-08-01', '2024-12-31')]
+PH = [('13–14 May', '2024-05-13', '2024-05-14'), ('15 May', '2024-05-15', '2024-05-15'), ('16–17 May', '2024-05-16', '2024-05-17'), ('18–31 May', '2024-05-18', '2024-05-31'), ('June', '2024-06-01', '2024-06-30'), ('July', '2024-07-01', '2024-07-31'), ('Aug–Oct', '2024-08-01', '2024-12-31')]
 TL_FR = {'Central & south Nouméa': 'Centre et sud de Nouméa', 'Dumbéa-sur-Mer / north Dumbéa': 'Dumbéa-sur-Mer / nord de Dumbéa', 'Mont-Dore: Yahoué / Pont-des-Français': 'Mont-Dore : Yahoué / Pont-des-Français', 'Mont-Dore: Boulari / Saint-Louis': 'Mont-Dore : Boulari / Saint-Louis', 'Mont-Dore south (La Coulée, Plum)': 'Sud du Mont-Dore (La Coulée, Plum)', ZR: 'Reste du territoire (Brousse et îles)',
-         '13–14 May': '13-14 mai', '15 May': '15 mai', '16–17 May': '16-17 mai', '18–31 May': '18-31 mai', 'June': 'Juin', 'July': 'Juillet', 'Aug–Sep': 'Août-sept.'}
+         '13–14 May': '13-14 mai', '15 May': '15 mai', '16–17 May': '16-17 mai', '18–31 May': '18-31 mai', 'June': 'Juin', 'July': 'Juillet', 'Aug–Oct': 'Août-oct.'}
 def zone(la, lo):
     best = min(Z, key=lambda z: math.hypot((la - z[1]) * 111, (lo - z[2]) * 103))
     d = math.hypot((la - best[1]) * 111, (lo - best[2]) * 103)

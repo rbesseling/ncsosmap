@@ -193,8 +193,8 @@
   <div id="tl">
     <label><input type="checkbox" id="tlOn"> Jour par jour</label>
     <button id="tlPlay" disabled>Lecture</button>
-    <div id="tlwrap"><div id="spark"></div><input type="range" id="tlRange" min="0" max="140" value="0" disabled></div>
-    <div id="tldate"><b>Toutes les dates affichées</b><small>Cochez « Jour par jour » pour parcourir la période du 13 mai au 30 septembre 2024</small></div>
+    <div id="tlwrap"><div id="spark"></div><input type="range" id="tlRange" min="0" max="154" value="0" disabled></div>
+    <div id="tldate"><b>Toutes les dates affichées</b><small>Cochez « Jour par jour » pour parcourir la période du 13 mai au 14 octobre 2024</small></div>
   </div>
 </main>
 <script>
@@ -371,7 +371,7 @@ function refresh(){
   Object.keys(heads).forEach(g=>heads[g].style.display=shown[g]?"":"none");
   counters.forEach(([el,f])=>el.textContent=f());
   sparkBars.forEach((b,n)=>b.classList.toggle("cur",n===tday));
-  if(tday===null) $("tldate").innerHTML = `<b>Toutes les dates affichées</b><small>Cochez « Jour par jour » pour parcourir la période du 13 mai au 30 septembre 2024</small>`;
+  if(tday===null) $("tldate").innerHTML = `<b>Toutes les dates affichées</b><small>Cochez « Jour par jour » pour parcourir la période du 13 mai au 14 octobre 2024</small>`;
   else { nNew = S.filter(r=>dayOf(r[9])===tday&&on.status[r[4]]&&on.type[r[8]]).length;
     $("tldate").innerHTML = `<b>${fmt(tday)}</b><small>${nNew} ${nNew>1?"nouveaux signalements":"nouveau signalement"} de dégâts · ${nCum} à ce jour · ${nBar} ${nBar>1?"zones de barrage actives":"zone de barrage active"}</small>`; }
 }

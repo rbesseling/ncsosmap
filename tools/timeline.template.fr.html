@@ -77,9 +77,9 @@
 <h2>Où des dégâts ont été signalés, période par période</h2>
 <div class="card">
   <div class="phases" id="phases" role="group" aria-label="Période"></div>
-  <div class="ctl" style="margin:0 0 8px;align-items:center"><label style="font-weight:600"><input type="checkbox" id="dayOn"> Jour par jour</label><button id="dayPlay" disabled>Lecture</button><input type="range" id="dayRange" min="0" max="140" value="0" step="1" disabled aria-label="Jour" style="flex:1;min-width:160px;max-width:520px"><span id="dayLab" class="note" style="min-width:130px"></span></div>
+  <div class="ctl" style="margin:0 0 8px;align-items:center"><label style="font-weight:600"><input type="checkbox" id="dayOn"> Jour par jour</label><button id="dayPlay" disabled>Lecture</button><input type="range" id="dayRange" min="0" max="154" value="0" step="1" disabled aria-label="Jour" style="flex:1;min-width:160px;max-width:520px"><span id="dayLab" class="note" style="min-width:130px"></span></div>
   <div class="ctl" style="margin:0 0 10px"><label style="font-weight:600"><input type="checkbox" id="showHeat"> Carte de chaleur : colorer les zones les plus touchées pendant la période sélectionnée</label></div>
-  <p class="note" style="margin:0 0 10px;max-width:760px"><b>Mode d’emploi.</b> <b>Jour par jour</b> fait défiler la période du 13 mai au 30 septembre 2024 : déplacez le curseur ou appuyez sur Lecture. Les bâtiments datés du jour sélectionné sont dessinés en grand avec un contour sombre ; les précédents restent petits et estompés. La <b>carte de chaleur</b> colore les zones où les bâtiments datés sont les plus rapprochés, de l’orange clair (peu) au rouge foncé (beaucoup). Elle suit les boutons de période, ou le curseur en mode jour par jour, où elle cumule tout ce qui est daté jusqu’à ce jour.</p>
+  <p class="note" style="margin:0 0 10px;max-width:760px"><b>Mode d’emploi.</b> <b>Jour par jour</b> fait défiler la période du 13 mai au 14 octobre 2024 : déplacez le curseur ou appuyez sur Lecture. Les bâtiments datés du jour sélectionné sont dessinés en grand avec un contour sombre ; les précédents restent petits et estompés. La <b>carte de chaleur</b> colore les zones où les bâtiments datés sont les plus rapprochés, de l’orange clair (peu) au rouge foncé (beaucoup). Elle suit les boutons de période, ou le curseur en mode jour par jour, où elle cumule tout ce qui est daté jusqu’à ce jour.</p>
   <div class="mapwrap">
     <div id="map"></div>
     <div id="side"></div>
@@ -196,14 +196,14 @@ let cur=-2; // -2 = all dated
 let day=null; // null = period mode; otherwise days since 13 May 2024
 const dstr=n=>new Date(Date.UTC(2024,4,13+n)).toISOString().slice(0,10);
 const SIDE={
- "-2":["Tous les bâtiments datés","Tous les bâtiments cartographiés portant une date, de mai à septembre 2024. La concentration dans le nord de Nouméa et à Koutio correspond aux trois premiers jours ; les points dispersés en Brousse et dans les îles vont de juin à septembre."],
+ "-2":["Tous les bâtiments datés","Tous les bâtiments cartographiés portant une date, de mai à octobre 2024. La concentration dans le nord de Nouméa et à Koutio correspond aux trois premiers jours ; les points dispersés en Brousse et dans les îles vont de juin à septembre."],
  0:["13-14 mai","Incendies dans six quartiers à la fois, dans le nord de Nouméa et à Koutio : commerces, usines, écoles, postes de police et équipements de quartier."],
  1:["15 mai","Le foyer se déplace vers Dumbéa et Magenta. Kenu-In est pillé et incendié. Premiers morts, à Ducos et au Mont-Dore. État d’urgence."],
  2:["16-17 mai","Le centre du village de Païta est entièrement incendié ; la prison, le Sénat coutumier et l’école d’infirmiers brûlent à Nouville ; premier incendie en Brousse, à Kouaoua."],
  3:["18-31 mai","Les forces de l’ordre reprennent la route de l’aéroport, Nouville, Kaméré, Normandie et Rivière-Salée. Les nouveaux incendies sont peu nombreux et touchent des habitations à Vallée-du-Tir et à Kaméré."],
  4:["Juin","Calme jusqu’à l’interpellation et au transfert des responsables de la CCAT (19-23 juin), puis une deuxième vague contre des bâtiments publics à Païta, en Brousse et dans les îles."],
  5:["Juillet","Cibles dispersées et symboliques : sites miniers à Poro, mission de Saint-Louis, églises à Vao et à Thio."],
- 6:["Août-septembre","Églises sur la côte nord-est, grande case de Wetr à Lifou, et feux à Nouville autour de l’anniversaire du 24 septembre."]};
+ 6:["Août-octobre","Églises sur la côte nord-est, grande case de Wetr à Lifou, et feux à Nouville autour de l’anniversaire du 24 septembre."]};
 function active(b,i){ if(i===-2) return true; const s=PH[i][1],e=PH[i][2],a=b[5],z=b[6]||b[5]; return a&&a<=e&&z>=s; }
 function draw(){
   lay.clearLayers();
@@ -226,7 +226,7 @@ function draw(){
   const top=Object.entries(zc).sort((a,b)=>b[1]-a[1]).slice(0,4).map(e=>esc(e[0])+" ("+e[1]+")").join(" ; ");
   document.getElementById("side").innerHTML="<h3>"+(D?fmt(D):SIDE[cur][0])+"</h3><div class='stat'><div><b>"+(D?nw.length:sel.length)+"</b>"+(D?(nw.length>1?"nouveaux ce jour-là":"nouveau ce jour-là"):(sel.length>1?"bâtiments datés":"bâtiment daté"))+"</div>"+(D?"<div><b>"+sel.length+"</b>à cette date</div>":"")+"<div><b>"+ks.length+"</b>"+(ks.length>1?"décès recensés":"décès recensé")+(D?" à cette date":"")+"</div><div><b>"+B.filter(act).length+"</b>"+(B.filter(act).length>1?"zones de barrages"+(D?" actives":""):"zone de barrages"+(D?" active":""))+"</div></div><p>"+(D?"Les bâtiments datés de ce jour sont dessinés en grand avec un contour sombre ; les précédents sont petits et estompés. "+(nw.length?"<b>Nouveaux :</b> "+nw.slice(0,8).map(p=>esc(p[0])).join(" ; ")+(nw.length>8?" ; et "+(nw.length-8)+(nw.length-8>1?" autres":" autre"):"")+".":"Aucun bâtiment cartographié n’est daté de ce jour."):SIDE[cur][1])+"</p><p class='note'><b>"+(D?"Zones touchées ce jour-là":"Zones les plus touchées")+" :</b> "+(top||"aucune")+"</p><p class='note'>"+g.map((n,i)=>n?'<span class="sw" style="background:'+GC[i]+'"></span> '+n+" "+GN[i].toLowerCase():"").filter(Boolean).join("<br>")+"</p>";
   [...document.querySelectorAll("#phases button")].forEach(b=>b.classList.toggle("on",day===null&&+b.dataset.i===cur));
-  document.getElementById("dayLab").textContent=D?fmt(D):"du 13 mai au 30 sept. 2024";
+  document.getElementById("dayLab").textContent=D?fmt(D):"du 13 mai au 14 oct. 2024";
 }
 const pb=document.getElementById("phases");
 [[-2,"Tous les datés"]].concat(PH.map((p,i)=>[i,p[0]])).forEach(([i,l])=>{ const b=document.createElement("button"); b.textContent=l; b.dataset.i=i; b.onclick=()=>{cur=i; dayOff(); draw(); if(i>=4) map.setView([-21.6,165.9],8); else if(map.getZoom()<11) map.setView([-22.225,166.46],12);}; pb.appendChild(b); });

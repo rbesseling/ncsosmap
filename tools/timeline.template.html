@@ -77,9 +77,9 @@
 <h2>Where damage was reported, period by period</h2>
 <div class="card">
   <div class="phases" id="phases" role="group" aria-label="Period"></div>
-  <div class="ctl" style="margin:0 0 8px;align-items:center"><label style="font-weight:600"><input type="checkbox" id="dayOn"> Day by day</label><button id="dayPlay" disabled>Play</button><input type="range" id="dayRange" min="0" max="140" value="0" step="1" disabled aria-label="Day" style="flex:1;min-width:160px;max-width:520px"><span id="dayLab" class="note" style="min-width:130px"></span></div>
+  <div class="ctl" style="margin:0 0 8px;align-items:center"><label style="font-weight:600"><input type="checkbox" id="dayOn"> Day by day</label><button id="dayPlay" disabled>Play</button><input type="range" id="dayRange" min="0" max="154" value="0" step="1" disabled aria-label="Day" style="flex:1;min-width:160px;max-width:520px"><span id="dayLab" class="note" style="min-width:130px"></span></div>
   <div class="ctl" style="margin:0 0 10px"><label style="font-weight:600"><input type="checkbox" id="showHeat"> Heatmap: shade the most-affected areas in the selected period</label></div>
-  <p class="note" style="margin:0 0 10px;max-width:760px"><b>How to use these.</b> <b>Day by day</b> steps through 13 May to 30 September 2024: drag the slider or press Play. Buildings dated to the selected day are drawn large with a dark outline; earlier ones stay small and faded. The <b>heatmap</b> shades the areas where dated buildings sit closest together, from light orange (few) to dark red (many). It follows the period buttons, or the slider when day by day is on, where it adds up everything dated so far.</p>
+  <p class="note" style="margin:0 0 10px;max-width:760px"><b>How to use these.</b> <b>Day by day</b> steps through 13 May to 14 October 2024: drag the slider or press Play. Buildings dated to the selected day are drawn large with a dark outline; earlier ones stay small and faded. The <b>heatmap</b> shades the areas where dated buildings sit closest together, from light orange (few) to dark red (many). It follows the period buttons, or the slider when day by day is on, where it adds up everything dated so far.</p>
   <div class="mapwrap">
     <div id="map"></div>
     <div id="side"></div>
@@ -196,14 +196,14 @@ let cur=-2; // -2 = all dated
 let day=null; // null = period mode; otherwise days since 13 May 2024
 const dstr=n=>new Date(Date.UTC(2024,4,13+n)).toISOString().slice(0,10);
 const SIDE={
- "-2":["All dated buildings","Every mapped building with a date, May to September 2024. The cluster in northern Nouméa and Koutio is the first three days; the scattered points in the bush and islands are June to September."],
+ "-2":["All dated buildings","Every mapped building with a date, May to October 2024. The cluster in northern Nouméa and Koutio is the first three days; the scattered points in the bush and islands are June to September."],
  0:["13–14 May","Fires in six districts at once across the north of Nouméa and Koutio: shops, factories, schools, police posts and community buildings."],
  1:["15 May","The focus shifts to Dumbéa and to Magenta. Kenu-In is looted and burned. First deaths, in Ducos and at Mont-Dore. State of emergency."],
  2:["16–17 May","Païta village centre is burned out; the prison, the Customary Senate and the nursing school burn at Nouville; first fire in the bush at Kouaoua."],
  3:["18–31 May","Security forces retake the airport road, Nouville, Kaméré, Normandie and Rivière-Salée. New fires are few and hit homes in Vallée-du-Tir and Kaméré."],
  4:["June","Quiet until the arrest and transfer of CCAT leaders (19–23 June), then a second wave on public buildings in Païta, the bush and the islands."],
  5:["July","Scattered, symbolic targets: mining sites at Poro, the Saint-Louis mission, churches at Vao and Thio."],
- 6:["August–September","Churches on the north-east coast, the Wetr great hut on Lifou, and fires at Nouville around the 24 September anniversary."]};
+ 6:["August–October","Churches on the north-east coast, the Wetr great hut on Lifou, and fires at Nouville around the 24 September anniversary."]};
 function active(b,i){ if(i===-2) return true; const s=PH[i][1],e=PH[i][2],a=b[5],z=b[6]||b[5]; return a&&a<=e&&z>=s; }
 function draw(){
   lay.clearLayers();
@@ -226,7 +226,7 @@ function draw(){
   const top=Object.entries(zc).sort((a,b)=>b[1]-a[1]).slice(0,4).map(e=>esc(e[0])+" ("+e[1]+")").join("; ");
   document.getElementById("side").innerHTML="<h3>"+(D?fmt(D):SIDE[cur][0])+"</h3><div class='stat'><div><b>"+(D?nw.length:sel.length)+"</b>"+(D?"new that day":"dated buildings")+"</div>"+(D?"<div><b>"+sel.length+"</b>to date</div>":"")+"<div><b>"+ks.length+"</b>death records"+(D?" to date":"")+"</div><div><b>"+B.filter(act).length+"</b>barricade areas"+(D?" active":"")+"</div></div><p>"+(D?"Buildings dated to this day are drawn large with a dark outline; earlier ones are small and faded. "+(nw.length?"<b>New:</b> "+nw.slice(0,8).map(p=>esc(p[0])).join("; ")+(nw.length>8?"; and "+(nw.length-8)+" more":"")+".":"No mapped building is dated to this day."):SIDE[cur][1])+"</p><p class='note'><b>"+(D?"Areas hit that day":"Most affected")+":</b> "+(top||"none")+"</p><p class='note'>"+g.map((n,i)=>n?'<span class="sw" style="background:'+GC[i]+'"></span> '+n+" "+GN[i].toLowerCase():"").filter(Boolean).join("<br>")+"</p>";
   [...document.querySelectorAll("#phases button")].forEach(b=>b.classList.toggle("on",day===null&&+b.dataset.i===cur));
-  document.getElementById("dayLab").textContent=D?fmt(D):"13 May – 30 Sep 2024";
+  document.getElementById("dayLab").textContent=D?fmt(D):"13 May – 14 Oct 2024";
 }
 const pb=document.getElementById("phases");
 [[-2,"All dated"]].concat(PH.map((p,i)=>[i,p[0]])).forEach(([i,l])=>{ const b=document.createElement("button"); b.textContent=l; b.dataset.i=i; b.onclick=()=>{cur=i; dayOff(); draw(); if(i>=4) map.setView([-21.6,165.9],8); else if(map.getZoom()<11) map.setView([-22.225,166.46],12);}; pb.appendChild(b); });
