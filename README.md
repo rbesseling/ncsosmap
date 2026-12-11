@@ -9,10 +9,14 @@ An interactive map and timeline of the buildings damaged, the barricades and the
 
 Each page is a single self-contained HTML file. Sources are listed in the map's Sources tab. Photos are loaded from the publishers' own sites and remain their property.
 
+## Data
+
+The dataset is in [`data/`](data/) as CSV files, with GeoJSON copies in `data/geojson/`. Every record has a permanent ID. See [`data/README.md`](data/README.md) for the columns, codes and limits.
+
 ## Editing
 
-`nc-2024-damage-map.html` is the master file and holds all the data. The other three pages are generated:
+The CSV files in `data/` are the source of truth. All four pages and the GeoJSON files are generated from them:
 
     python3 -I tools/build.py
 
-This rebuilds the English timeline and both French pages. French text for the data comes from `tools/i18n/fr.json` (English string to French); the build lists any string that has no translation yet. The French interface lives in `tools/map.shell.fr.html` and `tools/timeline.template.fr.html`, so a change to the English interface has to be repeated there. The French text is a machine translation and has not been reviewed by a native speaker.
+French text for the data comes from `tools/i18n/fr.json` (English string to French); the build lists any string that has no translation yet. The map's interface lives in `tools/map.shell.en.html` and `tools/map.shell.fr.html`, and the timeline's in `tools/timeline.template.html` and `tools/timeline.template.fr.html`, so a change to an English interface file has to be repeated in the French one. Do not edit the `nc-2024-*.html` pages directly: the build overwrites them. The French text is a machine translation and has not been reviewed by a native speaker.

@@ -1,0 +1,324 @@
+{
+"type": "FeatureCollection",
+"features": [
+{
+"type": "Feature",
+"id": "DTH-01",
+"geometry": {
+"type": "Point",
+"coordinates": [
+166.4245,
+-22.2333
+]
+},
+"properties": {
+"id": "DTH-01",
+"name": "Jybril Salo, 19",
+"name_fr": "Jybril Salo, 19 ans",
+"place": "Towards Tindu, Ducos peninsula, Nouméa",
+"place_fr": "Vers Tindu, presqu'île de Ducos, Nouméa",
+"kind": "k",
+"exact": 0,
+"note": "A student from Maré, shot in the back from a distance near a barricade on the afternoon of 15 May 2024. A man was charged and is held in pre-trial detention.",
+"note_fr": "Étudiant originaire de Maré, touché par balle dans le dos, à distance, près d'un barrage dans l'après-midi du 15 mai 2024. Un homme a été mis en examen et se trouve en détention provisoire.",
+"source": "La 1ère, 14 December 2024",
+"source_fr": "La 1ère, 14 décembre 2024",
+"date": "2024-05-15"
+}
+},
+{
+"type": "Feature",
+"id": "DTH-02",
+"geometry": {
+"type": "Point",
+"coordinates": [
+166.4475,
+-22.2405
+]
+},
+"properties": {
+"id": "DTH-02",
+"name": "Stéphanie Hnasaie Doouka, 17, and Chrétien Neregote, 36",
+"name_fr": "Stéphanie Hnasaie Doouka, 17 ans, et Chrétien Neregote, 36 ans",
+"place": "Ducos industrial zone, Nouméa",
+"place_fr": "Zone industrielle de Ducos, Nouméa",
+"kind": "k",
+"exact": 0,
+"note": "Both shot dead on 15 May 2024. A company manager was charged and placed in pre-trial detention. Wikipedia places a shooting at the impasse Ballard in Ducos; the exact spot is not confirmed.",
+"note_fr": "Tous deux tués par balle le 15 mai 2024. Un chef d'entreprise a été mis en examen et placé en détention provisoire. Wikipédia situe une fusillade impasse Ballard à Ducos ; l'endroit exact n'est pas confirmé.",
+"source": "La 1ère, 14 December 2024",
+"source_fr": "La 1ère, 14 décembre 2024",
+"date": "2024-05-15"
+}
+},
+{
+"type": "Feature",
+"id": "DTH-03",
+"geometry": {
+"type": "Point",
+"coordinates": [
+166.581,
+-22.2345
+]
+},
+"properties": {
+"id": "DTH-03",
+"name": "Nicolas Molinari, 22, gendarme",
+"name_fr": "Nicolas Molinari, 22 ans, gendarme",
+"place": "La Coulée, Mont-Dore",
+"kind": "k",
+"exact": 0,
+"note": "A mobile gendarme attached to the Plum brigade, shot in the head during an intervention on the evening of 15 May 2024; he died that night. Other reports give the place as Plum. A murder investigation was opened; at least three people have since been charged.",
+"note_fr": "Gendarme mobile rattaché à la brigade de Plum, touché par balle à la tête lors d'une intervention dans la soirée du 15 mai 2024 ; il est décédé dans la nuit. D'autres sources situent les faits à Plum. Une enquête pour meurtre a été ouverte ; au moins trois personnes ont depuis été mises en examen.",
+"source": "La 1ère, 14 December 2024",
+"source_fr": "La 1ère, 14 décembre 2024",
+"date": "2024-05-15"
+}
+},
+{
+"type": "Feature",
+"id": "DTH-04",
+"geometry": {
+"type": "Point",
+"coordinates": [
+166.5,
+-22.22256
+]
+},
+"properties": {
+"id": "DTH-04",
+"name": "Xavier Salou, 46, gendarme",
+"name_fr": "Xavier Salou, 46 ans, gendarme",
+"place": "La Conception, Mont-Dore",
+"kind": "k",
+"exact": 0,
+"note": "A chief warrant officer of the mobile gendarmerie, killed on 16 May 2024 by an accidental shot from a colleague's weapon as a unit prepared an armoured vehicle. Caledonia TV placed the accident at La Conception; Wikipedia names the Bailly barracks. The marker is at the centre of La Conception, not at the barracks. Angleviel's book also names the Bailly barracks and gives his age as 45.",
+"note_fr": "Adjudant-chef de la gendarmerie mobile, tué le 16 mai 2024 par un tir accidentel de l'arme d'un collègue alors qu'une unité préparait un blindé. Caledonia TV a situé l'accident à La Conception ; Wikipédia cite la caserne Bailly. Le repère est au centre de La Conception, et non à la caserne. Le livre d'Angleviel cite lui aussi la caserne Bailly et lui donne 45 ans.",
+"source": "La 1ère, 14 December 2024; Wikipedia; Caledonia TV news / Angleviel, Nouvelle-Calédonie 2025",
+"source_fr": "La 1ère, 14 décembre 2024 ; Wikipédia ; journal de Caledonia TV / Angleviel, Nouvelle-Calédonie 2025",
+"date": "2024-05-16"
+}
+},
+{
+"type": "Feature",
+"id": "DTH-05",
+"geometry": {
+"type": "Point",
+"coordinates": [
+164.396,
+-20.66793
+]
+},
+"properties": {
+"id": "DTH-05",
+"name": "Pierre-Yves Girold, 51",
+"name_fr": "Pierre-Yves Girold, 51 ans",
+"place": "At a barricade, Kaala-Gomen",
+"place_fr": "À un barrage, Kaala-Gomen",
+"kind": "k",
+"exact": 0,
+"note": "Killed on the afternoon of 18 May 2024 in an exchange of gunfire at a barricade, which La 1ère says he is thought to have started. His son and another man were badly wounded. The first death outside Greater Nouméa.",
+"note_fr": "Tué dans l'après-midi du 18 mai 2024 lors d'un échange de coups de feu à un barrage, échange qu'il aurait lui-même déclenché selon La 1ère. Son fils et un autre homme ont été grièvement blessés. Premier décès hors du Grand Nouméa.",
+"source": "La 1ère, 14 December 2024",
+"source_fr": "La 1ère, 14 décembre 2024",
+"date": "2024-05-18"
+}
+},
+{
+"type": "Feature",
+"id": "DTH-06",
+"geometry": {
+"type": "Point",
+"coordinates": [
+166.4545,
+-22.2098
+]
+},
+"properties": {
+"id": "DTH-06",
+"name": "Daniel Tidjite, 48",
+"name_fr": "Daniel Tidjite, 48 ans",
+"place": "Barricades near the Médipôle hospital, Dumbéa",
+"place_fr": "Barrages près de l'hôpital du Médipôle, Dumbéa",
+"kind": "k",
+"exact": 0,
+"note": "Shot in the chest on the afternoon of 24 May 2024 by an off-duty police officer who, with a colleague, had been set upon by about fifteen people. The officer was charged with fatal blows aggravated by use of a weapon.",
+"note_fr": "Touché par balle à la poitrine dans l'après-midi du 24 mai 2024 par un policier qui n'était pas en service et qui, avec un collègue, avait été pris à partie par une quinzaine de personnes. Le policier a été mis en examen pour coups mortels aggravés par l'usage d'une arme.",
+"source": "La 1ère, 14 December 2024; Wikipedia",
+"source_fr": "La 1ère, 14 décembre 2024 ; Wikipédia",
+"date": "2024-05-24"
+}
+},
+{
+"type": "Feature",
+"id": "DTH-07",
+"geometry": {
+"type": "Point",
+"coordinates": [
+166.4656,
+-22.2067
+]
+},
+"properties": {
+"id": "DTH-07",
+"name": "Joseph Poulawa, 34",
+"name_fr": "Joseph Poulawa, 34 ans",
+"place": "Koutio, Dumbéa",
+"kind": "k",
+"exact": 0,
+"note": "Shot in the chest and shoulder by a GIGN gendarme during clashes on the evening of 29 May 2024; he died at the Médipôle on 11 June.",
+"note_fr": "Touché par balle à la poitrine et à l'épaule par un gendarme du GIGN lors d'affrontements dans la soirée du 29 mai 2024 ; il est décédé au Médipôle le 11 juin.",
+"source": "La 1ère, 14 December 2024",
+"source_fr": "La 1ère, 14 décembre 2024",
+"date": "2024-05-29"
+}
+},
+{
+"type": "Feature",
+"id": "DTH-08",
+"geometry": {
+"type": "Point",
+"coordinates": [
+166.31947,
+-22.08168
+]
+},
+"properties": {
+"id": "DTH-08",
+"name": "Lionel Païta, 26",
+"name_fr": "Lionel Païta, 26 ans",
+"place": "RT1 at the Col de la Pirogue, near the Saint-Laurent tribe, Païta",
+"place_fr": "RT1 au col de la Pirogue, près de la tribu de Saint-Laurent, Païta",
+"kind": "k",
+"exact": 0,
+"note": "Wounded in the head on 3 June 2024 in an exchange of fire with gendarmes travelling in a hire car on the airport road; he died at the Médipôle on 7 June. Several versions of the events exist. Mokaddem's diary records both versions on 3–4 June: the prosecutor's, that gendarmes returned fire, and the Païta CCAT's, that men in a civilian car forced the roadblock and shot two activists.",
+"note_fr": "Blessé à la tête le 3 juin 2024 lors d'un échange de tirs avec des gendarmes circulant dans une voiture de location sur la route de l'aéroport ; il est décédé au Médipôle le 7 juin. Il existe plusieurs versions des faits. Le journal de Mokaddem consigne les deux versions les 3 et 4 juin : celle du procureur, selon laquelle les gendarmes ont riposté, et celle de la CCAT de Païta, selon laquelle des hommes à bord d'une voiture civile ont forcé le barrage et tiré sur deux militants.",
+"source": "La 1ère, 14 December 2024; Wikipedia / Mokaddem, Chroniques de Kanaky",
+"source_fr": "La 1ère, 14 décembre 2024 ; Wikipédia / Mokaddem, Chroniques de Kanaky",
+"date": "2024-06-03"
+}
+},
+{
+"type": "Feature",
+"id": "DTH-09",
+"geometry": {
+"type": "Point",
+"coordinates": [
+166.4328,
+-22.2302
+]
+},
+"properties": {
+"id": "DTH-09",
+"name": "Lilian Wade Hmaen, 23",
+"name_fr": "Lilian Wade Hmaen, 23 ans",
+"place": "Kaméré, Nouméa",
+"kind": "k",
+"exact": 0,
+"note": "Shot on the evening of 23 June 2024 by a resident whose home was being attacked by about thirty people; he died that night in hospital. The prosecutor closed the case as self-defence. Counted as the 14th death only in December 2024.",
+"note_fr": "Touché par balle dans la soirée du 23 juin 2024 par un riverain dont le domicile était attaqué par une trentaine de personnes ; il est décédé dans la nuit à l'hôpital. Le procureur a classé l'affaire, retenant la légitime défense. Compté comme le 14e décès seulement en décembre 2024.",
+"source": "La 1ère, 14 December 2024; AFP/TNTV, 13 December 2024",
+"source_fr": "La 1ère, 14 décembre 2024 ; AFP/TNTV, 13 décembre 2024",
+"date": "2024-06-23"
+}
+},
+{
+"type": "Feature",
+"id": "DTH-10",
+"geometry": {
+"type": "Point",
+"coordinates": [
+166.5447,
+-22.2272
+]
+},
+"properties": {
+"id": "DTH-10",
+"name": "Rock Victorin Wamytan",
+"place": "RP1 near the church, Saint-Louis, Mont-Dore",
+"place_fr": "RP1 près de l'église, Saint-Louis, Mont-Dore",
+"kind": "k",
+"exact": 1,
+"note": "Killed on 10 July 2024 by return fire from a GIGN gendarme during an armed confrontation on the road through Saint-Louis. Angleviel's book gives his age as 38, spells the name Roch, and says GIGN members were under fire about 650 m from the church at around 11:30.",
+"note_fr": "Tué le 10 juillet 2024 par un tir de riposte d'un gendarme du GIGN lors d'un affrontement armé sur la route traversant Saint-Louis. Le livre d'Angleviel lui donne 38 ans, orthographie son prénom Roch et indique que des membres du GIGN essuyaient des tirs à environ 650 m de l'église vers 11 h 30.",
+"source": "La 1ère, 14 December 2024 / Angleviel, Nouvelle-Calédonie 2025",
+"source_fr": "La 1ère, 14 décembre 2024 / Angleviel, Nouvelle-Calédonie 2025",
+"date": "2024-07-10"
+}
+},
+{
+"type": "Feature",
+"id": "DTH-11",
+"geometry": {
+"type": "Point",
+"coordinates": [
+166.21555,
+-21.61158
+]
+},
+"properties": {
+"id": "DTH-11",
+"name": "Marco Caco, 43",
+"name_fr": "Marco Caco, 43 ans",
+"place": "Thio",
+"kind": "k",
+"exact": 0,
+"note": "Shot in the head by a mobile gendarme on 15 August 2024 after an operation to clear a bridge; he died on the way to hospital. The gendarmerie speaks of return fire, which the CCAT disputes. Angleviel's book places the shooting on the RP4 at the Saint-Pierre tribe; another man was wounded in the neck.",
+"note_fr": "Touché par balle à la tête par un gendarme mobile le 15 août 2024 après une opération de dégagement d'un pont ; il est décédé pendant son transport à l'hôpital. La gendarmerie évoque un tir de riposte, ce que conteste la CCAT. Le livre d'Angleviel situe le tir sur la RP4 à la tribu de Saint-Pierre ; un autre homme a été blessé au cou.",
+"source": "La 1ère, 14 December 2024 / Angleviel, Nouvelle-Calédonie 2025",
+"source_fr": "La 1ère, 14 décembre 2024 / Angleviel, Nouvelle-Calédonie 2025",
+"date": "2024-08-15"
+}
+},
+{
+"type": "Feature",
+"id": "DTH-12",
+"geometry": {
+"type": "Point",
+"coordinates": [
+166.5475,
+-22.2255
+]
+},
+"properties": {
+"id": "DTH-12",
+"name": "Johan Kaidine, 29, and Samuel Moekia, 30",
+"name_fr": "Johan Kaidine, 29 ans, et Samuel Moekia, 30 ans",
+"place": "Saint-Louis tribe, Mont-Dore",
+"place_fr": "Tribu de Saint-Louis, Mont-Dore",
+"kind": "k",
+"exact": 0,
+"note": "Both shot dead by gendarmes in the night of 18–19 September 2024 during an operation in the tribe to arrest wanted men.",
+"note_fr": "Tous deux tués par balle par des gendarmes dans la nuit du 18 au 19 septembre 2024 lors d'une opération menée dans la tribu pour interpeller des hommes recherchés.",
+"source": "La 1ère, 14 December 2024; Wikipedia",
+"source_fr": "La 1ère, 14 décembre 2024 ; Wikipédia",
+"date": "2024-09-19"
+}
+},
+{
+"type": "Feature",
+"id": "DTH-13",
+"geometry": {
+"type": "Point",
+"coordinates": [
+166.4455,
+-22.2575
+]
+},
+"properties": {
+"id": "DTH-13",
+"name": "Motorcyclist (indirect death)",
+"name_fr": "Motard (décès indirect)",
+"place": "Voie de dégagement ouest, by the Vallée-du-Tir, Nouméa",
+"place_fr": "Voie de dégagement ouest, à hauteur de la Vallée-du-Tir, Nouméa",
+"kind": "i",
+"exact": 0,
+"note": "A motorcyclist died on the evening of Friday 17 May 2024 after hitting a burnt-out vehicle left on the western expressway. Not counted among the 14 people killed.",
+"note_fr": "Un motard est décédé dans la soirée du vendredi 17 mai 2024 après avoir percuté un véhicule calciné laissé sur la voie de dégagement ouest. Non compté parmi les 14 personnes tuées.",
+"source": "La 1ère, 11 May 2025; Caledonia TV news",
+"source_fr": "La 1ère, 11 mai 2025 ; journal de Caledonia TV",
+"date": "2024-05-17"
+}
+}
+]
+}

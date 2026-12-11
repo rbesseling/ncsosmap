@@ -970,7 +970,7 @@ $("wk").innerHTML = weeks.map((v,i)=>`<div style="height:${v/wmax*82}%" title="W
 $("wkx").innerHTML = ["13 May","10 Jun","8 Jul","5 Aug","2 Sep","30 Sep"].map(x=>`<span>${x}</span>`).join("");
 const nAppr = S.filter(r=>r[9]&&r[10]).length;
 $("wkNote").textContent = `${nAppr} of the ${S.filter(r=>r[9]).length} dated buildings have no reported day; most are placed on 14 May, which inflates the first week. OpenStreetMap ruins have no date and are left out.`;
-const COST = [["Private sector",145,"#1f5fa8"],["Public bodies: physical damage",35,"#5b9bd5"],["Public: lost revenue and partial unemployment",85.7,"#a9cbee"]];
+const COST = [["Private sector", 145, "#1f5fa8"], ["Public bodies: physical damage", 35, "#5b9bd5"], ["Public: lost revenue and partial unemployment", 85.7, "#a9cbee"]];
 $("costLegend").innerHTML = COST.map(c=>`<span><i class="sw" style="background:${c[2]}"></i>${c[0]}: ${c[1]} bn</span>`).join("");
 $("costBar").innerHTML = COST.map(c=>`<i style="flex:${c[1]};background:${c[2]}" title="${c[0]}: ${c[1]} billion F CFP"></i>`).join("");
 const eur = bn => { const m=bn*1e3/119.33; return m>=1000 ? "€"+(m/1000).toFixed(1)+" bn" : "€"+Math.round(m)+" m"; };

@@ -1,0 +1,49 @@
+{
+"type": "FeatureCollection",
+"features": [
+{
+"type": "Feature",
+"id": "UND-01",
+"geometry": {
+"type": "Point",
+"coordinates": [
+166.4737,
+-22.24553
+]
+},
+"properties": {
+"id": "UND-01",
+"name": "GBNC brewery (Grande Brasserie de Nouvelle-Calédonie)",
+"name_fr": "Brasserie GBNC (Grande Brasserie de Nouvelle-Calédonie)",
+"place": "6e Kilomètre, Nouméa",
+"exact": 1,
+"note": "The brewery that makes Number One beer. No report of fire or damage here was found, and it is not on the government's list of destroyed premises. The unrest hit it indirectly: the company told the administrative court that more than 30% of its customers had their premises destroyed or damaged, and sought compensation from the State for the bans on alcohol sales that followed (judgment of 30 April 2026). Shown for reference alongside the Le Froid brewery at Montravel, which was burned.",
+"note_fr": "La brasserie qui produit la bière Number One. Aucun signalement d'incendie ou de dégâts n'a été trouvé ici, et elle ne figure pas sur la liste du gouvernement des locaux détruits. Les émeutes l'ont touchée indirectement : l'entreprise a indiqué au tribunal administratif que plus de 30 % de ses clients avaient vu leurs locaux détruits ou endommagés, et a demandé à l'État une indemnisation pour les interdictions de vente d'alcool qui ont suivi (jugement du 30 avril 2026). Indiquée à titre de repère, à côté de la brasserie Le Froid à Montravel, qui a été incendiée.",
+"source": "OpenStreetMap; Tribunal administratif de Nouvelle-Calédonie",
+"source_fr": "OpenStreetMap ; Tribunal administratif de Nouvelle-Calédonie"
+}
+},
+{
+"type": "Feature",
+"id": "UND-02",
+"geometry": {
+"type": "Point",
+"coordinates": [
+166.45937,
+-22.24903
+]
+},
+"properties": {
+"id": "UND-02",
+"name": "Mont Té drinking-water plant",
+"name_fr": "Usine d'eau potable du Mont Té",
+"place": "Mont Té, Nouméa",
+"exact": 1,
+"note": "A fire broke out beside Nouméa's drinking-water plant shortly after 17:00 on Monday 27 May 2024. The city said firefighters put it out quickly, the plant was not hit and there was no water cut.",
+"note_fr": "Un incendie s'est déclaré à côté de l'usine d'eau potable de Nouméa peu après 17 h le lundi 27 mai 2024. La ville a indiqué que les pompiers l'ont rapidement éteint, que l'usine n'a pas été touchée et qu'il n'y a pas eu de coupure d'eau.",
+"source": "Ville de Nouméa statement relayed by Radio Cocotier (Facebook)",
+"source_fr": "Communiqué de la Ville de Nouméa relayé par Radio Cocotier (Facebook)"
+}
+}
+]
+}

@@ -1,0 +1,1337 @@
+{
+"type": "FeatureCollection",
+"features": [
+{
+"type": "Feature",
+"id": "NBH-01",
+"geometry": {
+"type": "Point",
+"coordinates": [
+166.4462,
+-22.2392
+]
+},
+"properties": {
+"id": "NBH-01",
+"neighbourhood": "Ducos",
+"commune": "Nouméa",
+"n_75_100": 85,
+"n_50_75": 10,
+"establishments": [
+"A D S L (ANNE DE SOPHIE LEFEVRE)",
+"AGESCCAL",
+"ALHENA",
+"ALOHA",
+"ASSUR PLANET / MONCEAU",
+"ATECO SARL",
+"ATELIER CULASSE PLUS",
+"ATLAS GITEM",
+"AVIS BUDGET",
+"BISCOCHOC NC",
+"BOWLING LE PACIF'IK",
+"BUREAU VALLEE",
+"CABINET DENTAIRE ISABELLE DELAUNAY",
+"CABINET DENTAIRE KAMERE SELARL",
+"CARREFOUR EXPRESS DUCOS",
+"CARREFOUR MARKET DUCOS",
+"CARROSSERIE NOBEL",
+"CASH CONVERTERS",
+"CASTROL - AUTOFASHION",
+"CENTRE D'INITIATION A L'ENVIRONNEMENT DE NOUVELLE-CALEDONIE",
+"CLPI",
+"CLPI SYSTEMS",
+"CONNECT",
+"COURTOT NICOLAS ARCHITECTURE",
+"DECORAMA",
+"DOCTEUR MICRO",
+"ECHOLYN",
+"EDITA",
+"ENOVA - FIX AND GO",
+"ETUDE REALISATION PILOTAGE BTP",
+"FCC",
+"FENUA PECHE",
+"FIDEC SOCIAL",
+"GALINA COIFFURE",
+"GAUTIER NOUMEA",
+"GELITEX",
+"GOODMAN FIELDER NOUVELLE-CALEDONIE SAS",
+"GREEN ENERGY NC - GREEN LIGHT",
+"GUN SHOP",
+"HIDDEKEL",
+"HYDROCLEAN",
+"IZI RENT",
+"JLB GARAGE",
+"L'AGACHON",
+"L'EXPRESSO",
+"L'INSTITUT DE LA FORMATION",
+"LA MAISON DE L'OUTILLAGE SARL",
+"LA MAISON DU GARDE-CORPS",
+"LAGOON",
+"LES VILLAS NAUTICA",
+"LOGINORD",
+"LOMA",
+"MAINTCAR",
+"MALOLA",
+"MICROMEDIA",
+"MON AMI",
+"MR BRICOLAGE",
+"N.S.I.",
+"NICOLAS RICHETTE",
+"NORD SUD POWER",
+"NPS NC",
+"PACIFIC GOODS AND RETAIL",
+"PANO BOUTIQUE",
+"PAUL WEISS",
+"POLYTECH / MCNC",
+"ROYAL MOTORS",
+"S. 3.",
+"S.E.M.",
+"SAGE FEMME ECHOGRAPHISTE ESCRIVA",
+"SAGES FEMMES ECHOGRAPHISTES LEFEBVRE ESCRIVA",
+"SAUVAN",
+"SCI ABELO",
+"SCI ARDISTATION",
+"SCI FACTORY I",
+"SCI FACTORY II",
+"SCI PLATINIUM",
+"SHAMBHALA",
+"SIDAPS",
+"SOCAPOR",
+"SOCIETE CIVILE IMMOBILIERE BOB",
+"SOLAR CENTER N.C.",
+"SOLFERINO",
+"SOPROTEC EQUIPEMENTS VEHICULES",
+"SOPROTEC SAV",
+"STIM",
+"STIMEX",
+"STONE CHIPS",
+"TACTICAL EQUIPEMENT & SPORT",
+"TOTEM SIGNS",
+"V.S.I.C",
+"VALAURAMBRE",
+"VISA LOCATION / RENAULT DACIA",
+"WASABI",
+"YATOO !"
+],
+"n_sole_traders": 1
+}
+},
+{
+"type": "Feature",
+"id": "NBH-02",
+"geometry": {
+"type": "Point",
+"coordinates": [
+166.48132,
+-22.22342
+]
+},
+"properties": {
+"id": "NBH-02",
+"neighbourhood": "Normandie",
+"commune": "Nouméa / Mont-Dore",
+"n_75_100": 38,
+"n_50_75": 5,
+"establishments": [
+"ACCESS.NC",
+"AIR TECHNIQUE PACIFIQUE",
+"AKLT",
+"ALD ELECTRO MENAGER",
+"AZUR-EXPRESS",
+"CABINET DENTAIRE DU DOCTEUR TOUCHARD",
+"CABINET MEDICAL DU DOCTEUR MARGIS FREDERIC",
+"CASHPOS",
+"CIENC",
+"CONCEPT PAIN",
+"COTE D'ASIE",
+"CQMD",
+"CTC",
+"ELECTR'EAU",
+"GPNC",
+"GRAPHOPRINT",
+"HAIR DESIGN",
+"HEAVENLY",
+"IMA NC",
+"KILLING INSECTS",
+"KINGTAZ PRODUCTION",
+"KUBY KOLOR",
+"KULTURE NC",
+"LABO CONCEPT CREATION",
+"LE BARBIER NC",
+"LE PETIT GRILLARDIN",
+"Licorne Sports",
+"MARTRI",
+"MINUTE BEAUTE",
+"NOUMEA EXPRESS",
+"PLUMES & POILS",
+"PRIMO PIZZA",
+"PRO GESTION",
+"RAOULL HERVE",
+"SATCAR",
+"SCI 4US",
+"SCI YAHOUÉ STOCKAGE",
+"SENS SESSION SARL",
+"SOCIETE CIVILE DU CENTRE MEDICAL NORMANDIE",
+"SOCIETE CIVILE IMMOBILIERE LAS HOLAS",
+"STAGE SARL"
+],
+"n_sole_traders": 2
+}
+},
+{
+"type": "Feature",
+"id": "NBH-03",
+"geometry": {
+"type": "Point",
+"coordinates": [
+166.46561,
+-22.20666
+]
+},
+"properties": {
+"id": "NBH-03",
+"neighbourhood": "Koutio",
+"commune": "Dumbéa",
+"n_75_100": 36,
+"n_50_75": 2,
+"establishments": [
+"AH L'ENCRIER",
+"American Car Wash",
+"ANIM'ALL",
+"BOARDRIDERS",
+"BOULANGERIE ET PATISSERIE CHANTILLY",
+"CARREFOUR",
+"CHAMPAKA",
+"CONFORAMA",
+"CONNECT MULTIMEDIA",
+"CPH SERVICES",
+"DIAM'S KENU",
+"ECLIPSE & STORES NC",
+"ERAM",
+"ESPACE DISTRIBUTION KMA",
+"FENUA SHOPPING",
+"FLOWER SHOP",
+"HOLD-RADIO",
+"INGLOT",
+"JPC RESTAURATION",
+"LA GENERALE AUDIO",
+"LA GENERALE D'OPTIQUE",
+"LAVERIE KENU-IN",
+"LE RICK'S",
+"LE STUDIO",
+"LILO BEBE",
+"LONGITUDE BAGAGE",
+"LONGITUDE MAROQUINERIE",
+"MARLENE",
+"MC DONALD'S",
+"MOBIL KOUTIO",
+"NINO BIJOUX",
+"PHARMACIE DE KOUTIO",
+"PHOTO SPEED",
+"SELARL KENU-IM",
+"SERVICES PLUS KENU-IN",
+"SUD OPTIQUE",
+"TROPICAL.NC",
+"ZAIA"
+],
+"n_sole_traders": 0
+}
+},
+{
+"type": "Feature",
+"id": "NBH-04",
+"geometry": {
+"type": "Point",
+"coordinates": [
+166.43955,
+-22.25441
+]
+},
+"properties": {
+"id": "NBH-04",
+"neighbourhood": "Doniambo",
+"commune": "Nouméa",
+"n_75_100": 23,
+"n_50_75": 4,
+"establishments": [
+"ACTIV'BAT",
+"BATIMAN-PRESTIGE VILLAS",
+"C.M.B.P.",
+"CLIMATECH",
+"CONSEILS ETUDES EXPERTISES AUDITS",
+"DBS - DRAFT BEER SYSTEM",
+"DIGITAL COMPUTERS",
+"DNA NC",
+"ECOBLAST",
+"EXCELSOUND",
+"HELI",
+"IMPEC NC",
+"INTELECT",
+"KALY",
+"MOANA SERVICES",
+"NOUMEA TUNING",
+"OFFICE STORE",
+"OUTSPORT",
+"PROFIL IMMOBILIER - PROFIL IMMO",
+"PROSYSTEMS",
+"SAFETY FIRST NC",
+"SARL VINID'OC",
+"SUD BAT DECO",
+"SUPER U MAGECO",
+"TINI"
+],
+"n_sole_traders": 2
+}
+},
+{
+"type": "Feature",
+"id": "NBH-05",
+"geometry": {
+"type": "Point",
+"coordinates": [
+166.44613,
+-22.26116
+]
+},
+"properties": {
+"id": "NBH-05",
+"neighbourhood": "Vallée-du-Tir",
+"commune": "Nouméa",
+"n_75_100": 21,
+"n_50_75": 3,
+"establishments": [
+"ARES CONSEIL",
+"CG IMMOBILIER",
+"COIFFURE ASSISTANCE",
+"CONTI",
+"FANAO",
+"GINGER LBTPNC",
+"GINGER SOPRONER",
+"HAERE MAI",
+"ITCE",
+"K'DRIVE",
+"KAVASUTRA",
+"KAVE DU CAILLOU",
+"LE PETIT SAÏGON",
+"LIAROK",
+"MAGASIN TOTO",
+"MEETING INTERIM",
+"PHARMACIE DE LA VALLEE DU TIR",
+"SCI MERIGEST",
+"SELARL DU DOCTEUR LAFFONT",
+"SELARL DU DR MARIE JOSE VANGHELUWE",
+"SIGNALTEXT",
+"SNACK RENAISSANCE",
+"SOCIETE CIVILE IMMOBILIERE OCEANIA SUD",
+"SOCIETE CIVILE IMMOBILIERE TIEN-HUONG"
+],
+"n_sole_traders": 0
+}
+},
+{
+"type": "Feature",
+"id": "NBH-06",
+"geometry": {
+"type": "Point",
+"coordinates": [
+166.46424,
+-22.27213
+]
+},
+"properties": {
+"id": "NBH-06",
+"neighbourhood": "Magenta",
+"commune": "Nouméa",
+"n_75_100": 17,
+"n_50_75": 2,
+"establishments": [
+"AZUR-MIDINTER",
+"COMITE REGIONAL DE LA NOUVELLE-CALEDONIE DE LA MONTAGNE ET DE L'ESCALADE",
+"CONFORINTER",
+"COURTOT REVET'SOL",
+"DIMINU'TIFF",
+"ELEPHANT BLEU",
+"FURUSATO",
+"HGJ",
+"IPC",
+"L'EXCELLENCE",
+"LES VILLAGES DE MAGENTA",
+"PRESTO",
+"PTB",
+"SCI DU CHEMIN",
+"SCI FLORE",
+"SIAM MASSAGES",
+"SOCIETE D'IMPORTATION AUTOMOBILE",
+"SODAUTO",
+"TOP CHRONO SERVICE"
+],
+"n_sole_traders": 0
+}
+},
+{
+"type": "Feature",
+"id": "NBH-07",
+"geometry": {
+"type": "Point",
+"coordinates": [
+166.4475,
+-22.2005
+]
+},
+"properties": {
+"id": "NBH-07",
+"neighbourhood": "Dumbéa-sur-Mer",
+"commune": "Dumbéa",
+"n_75_100": 10,
+"n_50_75": 8,
+"establishments": [
+"ARCNET.NC",
+"CALINFO 400",
+"CALINFO IT",
+"Etude de Maître SITRITA",
+"FITNESS BOUTIQUE",
+"FITNESS PARK",
+"INSTITUT DE BEAUTE DU MEDIPOLE",
+"LABORATOIRE DE DUMBEA SUR MER",
+"LUCILLE JOUBERT",
+"MUTUELLE DU NICKEL",
+"OLETI.AM",
+"S.D.E.",
+"SELARL FREDERIC OXFORD-GEOMETRE EXPERT",
+"SOCIETE CIVILE PLAJ",
+"SOCIETE D'IMPORTATION MEDICALE",
+"UNION POUR LE HANDICAP",
+"VISION NETTE",
+"VIVI MARKET"
+],
+"n_sole_traders": 0
+}
+},
+{
+"type": "Feature",
+"id": "NBH-08",
+"geometry": {
+"type": "Point",
+"coordinates": [
+166.4945,
+-22.2209
+]
+},
+"properties": {
+"id": "NBH-08",
+"neighbourhood": "Pont-des-Français",
+"commune": "Mont-Dore / Nouméa",
+"n_75_100": 16,
+"n_50_75": 1,
+"establishments": [
+"AU COEUR DE LA SANTE - CARDIOLOGIE",
+"BON APPETIT",
+"CHEZ CANAILLE",
+"Dock SAV",
+"KERPAN",
+"KORAIL P.D.F",
+"L'EDIFICE",
+"LA PRINTANIERE",
+"LE PAIN QUOTIDIEN",
+"MIMOSA GROS PONT DES FRANCAIS",
+"PHARMACIE DES 2 BAIES",
+"PRESTATIONS INFIRMIERES",
+"SCI PONT DES FRANCAIS",
+"SELARL DR GERBER ORTHODONTIE",
+"SOCIETE CIVILE IMMOBILIERE LE TIGRE",
+"VETODOM"
+],
+"n_sole_traders": 1
+}
+},
+{
+"type": "Feature",
+"id": "NBH-09",
+"geometry": {
+"type": "Point",
+"coordinates": [
+166.43283,
+-22.23017
+]
+},
+"properties": {
+"id": "NBH-09",
+"neighbourhood": "Kaméré",
+"commune": "Nouméa",
+"n_75_100": 15,
+"n_50_75": 0,
+"establishments": [
+"ATELIERS FRAÎCHEURS",
+"BOURRE MASSEUR KINESITHERAPEUTE",
+"CABINET MEDICAL DU DOCTEUR NICOLAS ETORÉ",
+"CRK",
+"FRANCK'ILE",
+"HELI ENERGIES",
+"LE FOURNIL DE KAMERE",
+"PHARMACIE DE DUCOS",
+"SCI H ET H",
+"SCM DE LA BAIE DES DAMES",
+"SOCIETE CIVILE IMMOBILIERE VEILLAS-LERAYER",
+"SUPER U KAMERE"
+],
+"n_sole_traders": 3
+}
+},
+{
+"type": "Feature",
+"id": "NBH-10",
+"geometry": {
+"type": "Point",
+"coordinates": [
+166.444,
+-22.1967
+]
+},
+"properties": {
+"id": "NBH-10",
+"neighbourhood": "Apogoti",
+"commune": "Dumbéa",
+"n_75_100": 10,
+"n_50_75": 4,
+"establishments": [
+"BAMBOO - BAR & LOCAL FOOD",
+"BORN FREE",
+"CLINIQUE VETERINAIRE DES DOCTEURS VIVIER FARGIER ET CAMPOS",
+"CORACINA",
+"CRAZY BILL",
+"CYBER MEDIA",
+"FAVICA",
+"KORAIL APOGOTI",
+"LE CHIEN CHIC ET CHOC",
+"LE FOOD COURT APOGOTI",
+"LE LAB",
+"OLA",
+"Ostéopathes Apogoti",
+"VETAPOGOTI"
+],
+"n_sole_traders": 0
+}
+},
+{
+"type": "Feature",
+"id": "NBH-11",
+"geometry": {
+"type": "Point",
+"coordinates": [
+166.52057,
+-22.22849
+]
+},
+"properties": {
+"id": "NBH-11",
+"neighbourhood": "Boulari",
+"commune": "Mont-Dore",
+"n_75_100": 8,
+"n_50_75": 4,
+"establishments": [
+"AMBIANCES",
+"AUTO ECOLE BOULARI",
+"AXAIDE",
+"CAMILLE ALBANE",
+"GTCO MINE",
+"INNOV'IMMO",
+"INNOV'IMMO GESTION",
+"LE SOURIRE DU SUD",
+"LE VAPOTEUR NC",
+"MC DONALD'S",
+"MONT DORE ASSURANCE",
+"SARL OPTIQUE BOULARI"
+],
+"n_sole_traders": 0
+}
+},
+{
+"type": "Feature",
+"id": "NBH-12",
+"geometry": {
+"type": "Point",
+"coordinates": [
+166.46671,
+-22.23387
+]
+},
+"properties": {
+"id": "NBH-12",
+"neighbourhood": "Rivière-Salée",
+"commune": "Nouméa",
+"n_75_100": 7,
+"n_50_75": 5,
+"establishments": [
+"BOUCHERIE DE LA RIVIERE SALEE",
+"Centre médico-social de Rivière Salée",
+"CESIBON",
+"CHEZ CARO",
+"CHEZ GIGI",
+"CHLOROPHYL",
+"CROCKY",
+"GIRAUD X",
+"JACQUES GUILLON",
+"MOBIL RIVIERE SALEE",
+"O BLÉ D'ART",
+"SUPER U RIVIERE-SALEE"
+],
+"n_sole_traders": 0
+}
+},
+{
+"type": "Feature",
+"id": "NBH-13",
+"geometry": {
+"type": "Point",
+"coordinates": [
+166.47803,
+-22.20641
+]
+},
+"properties": {
+"id": "NBH-13",
+"neighbourhood": "Auteuil",
+"commune": "Dumbéa",
+"n_75_100": 10,
+"n_50_75": 1,
+"establishments": [
+"B.P.A.",
+"BOUCHERIE D'AUTEUIL",
+"DOUCEUR DE COTON",
+"HAIR CREATION",
+"KIM ALIMENTATION",
+"LA PLANCHE À PIZZA",
+"MATERIEL MEDICAL NC",
+"SELVI SAS",
+"SHELL AUTEUIL",
+"SIRIUS CONSTRUCTIONS"
+],
+"n_sole_traders": 1
+}
+},
+{
+"type": "Feature",
+"id": "NBH-14",
+"geometry": {
+"type": "Point",
+"coordinates": [
+166.47512,
+-22.2211
+]
+},
+"properties": {
+"id": "NBH-14",
+"neighbourhood": "Kenu-In",
+"commune": "Dumbéa",
+"n_75_100": 9,
+"n_50_75": 1,
+"establishments": [
+"BALLANDE",
+"CTS",
+"K-I.COM",
+"K.I. SERVICES",
+"KUBERA",
+"KUBERA MEN",
+"LES ATELIERS DU PIROGUIER",
+"OFFICE NOTARIAL DE DUMBEA Me ROUVRAY PHILIPPE  NOTEA - LEXINOTEA",
+"OUARAIL",
+"REMAX KENU IN"
+],
+"n_sole_traders": 0
+}
+},
+{
+"type": "Feature",
+"id": "NBH-15",
+"geometry": {
+"type": "Point",
+"coordinates": [
+166.36786,
+-22.13115
+]
+},
+"properties": {
+"id": "NBH-15",
+"neighbourhood": "Païta village",
+"commune": "Païta",
+"n_75_100": 5,
+"n_50_75": 3,
+"establishments": [
+"AUTO-ECOLE DOMINIQUE",
+"BOUCHERIE DU CHEF",
+"KORAIL PAITA",
+"MAGASIN ORAMA",
+"O CONVIVIAL",
+"QUINCAILLERIE DE PAITA",
+"SISTERS FOOD",
+"TONTON ALIMENTATION"
+],
+"n_sole_traders": 0
+}
+},
+{
+"type": "Feature",
+"id": "NBH-16",
+"geometry": {
+"type": "Point",
+"coordinates": [
+166.46416,
+-22.24796
+]
+},
+"properties": {
+"id": "NBH-16",
+"neighbourhood": "4e Kilomètre (PK4)",
+"commune": "Nouméa",
+"n_75_100": 6,
+"n_50_75": 2,
+"establishments": [
+"ALEA",
+"AUTO EVOLUTION",
+"CONFORT DU LOGIS / IDEA CONFORT",
+"HORTICAL / PROJARDIN",
+"M.T TERRASSEMENT",
+"MENARD AUTOMOBILES",
+"RIVIERA SERVICES",
+"US Automobiles"
+],
+"n_sole_traders": 0
+}
+},
+{
+"type": "Feature",
+"id": "NBH-17",
+"geometry": {
+"type": "Point",
+"coordinates": [
+166.41602,
+-22.23795
+]
+},
+"properties": {
+"id": "NBH-17",
+"neighbourhood": "Numbo",
+"commune": "Nouméa",
+"n_75_100": 5,
+"n_50_75": 0,
+"establishments": [
+"AUTOCHOC",
+"NUMBO FOUR",
+"NUMBO THREE",
+"NUMBO TWO",
+"PVC CALEDONIE"
+],
+"n_sole_traders": 0
+}
+},
+{
+"type": "Feature",
+"id": "NBH-18",
+"geometry": {
+"type": "Point",
+"coordinates": [
+166.453,
+-22.2882
+]
+},
+"properties": {
+"id": "NBH-18",
+"neighbourhood": "Tuband",
+"commune": "Nouméa",
+"n_75_100": 3,
+"n_50_75": 0,
+"establishments": [
+"ALIMENTATION DE TUBAND",
+"AUTO ECOLE CHRONO 64",
+"CABINET MEDICAL DE TUBAND"
+],
+"n_sole_traders": 0
+}
+},
+{
+"type": "Feature",
+"id": "NBH-19",
+"geometry": {
+"type": "Point",
+"coordinates": [
+166.5,
+-22.22256
+]
+},
+"properties": {
+"id": "NBH-19",
+"neighbourhood": "La Conception",
+"commune": "Mont-Dore",
+"n_75_100": 2,
+"n_50_75": 1,
+"establishments": [
+"ALIZES ENERGIE - A.E.",
+"NEW HONG KONG",
+"QUALITY BOATS"
+],
+"n_sole_traders": 0
+}
+},
+{
+"type": "Feature",
+"id": "NBH-20",
+"geometry": {
+"type": "Point",
+"coordinates": [
+166.47304,
+-22.23898
+]
+},
+"properties": {
+"id": "NBH-20",
+"neighbourhood": "6e Kilomètre (PK6)",
+"commune": "Nouméa",
+"n_75_100": 3,
+"n_50_75": 0,
+"establishments": [
+"ALMAMETO OCCASIONS",
+"LEADER VET HIPPOCAMPE",
+"SCI BOURGELAT III"
+],
+"n_sole_traders": 0
+}
+},
+{
+"type": "Feature",
+"id": "NBH-21",
+"geometry": {
+"type": "Point",
+"coordinates": [
+166.45304,
+-22.27083
+]
+},
+"properties": {
+"id": "NBH-21",
+"neighbourhood": "Vallée-des-Colons",
+"commune": "Nouméa",
+"n_75_100": 2,
+"n_50_75": 1,
+"establishments": [
+"KORAIL VALLEE DES COLONS",
+"LBN",
+"THEOPHILE"
+],
+"n_sole_traders": 0
+}
+},
+{
+"type": "Feature",
+"id": "NBH-22",
+"geometry": {
+"type": "Point",
+"coordinates": [
+166.40433,
+-22.2633
+]
+},
+"properties": {
+"id": "NBH-22",
+"neighbourhood": "Nouville",
+"commune": "Nouméa",
+"n_75_100": 1,
+"n_50_75": 2,
+"establishments": [
+"CFA",
+"ECHENEIS",
+"O'PTI SNACK DE NOUVILLE"
+],
+"n_sole_traders": 0
+}
+},
+{
+"type": "Feature",
+"id": "NBH-23",
+"geometry": {
+"type": "Point",
+"coordinates": [
+166.48458,
+-22.23864
+]
+},
+"properties": {
+"id": "NBH-23",
+"neighbourhood": "Tina",
+"commune": "Nouméa",
+"n_75_100": 3,
+"n_50_75": 0,
+"establishments": [
+"MARIO",
+"STATION TINA SUR MER",
+"TINA BIKES"
+],
+"n_sole_traders": 0
+}
+},
+{
+"type": "Feature",
+"id": "NBH-24",
+"geometry": {
+"type": "Point",
+"coordinates": [
+166.45403,
+-22.25111
+]
+},
+"properties": {
+"id": "NBH-24",
+"neighbourhood": "Montravel",
+"commune": "Nouméa",
+"n_75_100": 1,
+"n_50_75": 1,
+"establishments": [
+"ACTIVE",
+"LE FROID"
+],
+"n_sole_traders": 0
+}
+},
+{
+"type": "Feature",
+"id": "NBH-25",
+"geometry": {
+"type": "Point",
+"coordinates": [
+166.44056,
+-22.27032
+]
+},
+"properties": {
+"id": "NBH-25",
+"neighbourhood": "Centre-ville",
+"commune": "Nouméa",
+"n_75_100": 1,
+"n_50_75": 1,
+"establishments": [
+"CANAL + CALEDONIE",
+"SP Logistique"
+],
+"n_sole_traders": 0
+}
+},
+{
+"type": "Feature",
+"id": "NBH-26",
+"geometry": {
+"type": "Point",
+"coordinates": [
+166.45801,
+-22.16767
+]
+},
+"properties": {
+"id": "NBH-26",
+"neighbourhood": "Dumbéa (no neighbourhood given)",
+"commune": "Dumbéa",
+"n_75_100": 1,
+"n_50_75": 1,
+"establishments": [
+"LA BOITE A PIZZA - DUMBEA",
+"O'SALON DES PETITES PATTES"
+],
+"n_sole_traders": 0
+}
+},
+{
+"type": "Feature",
+"id": "NBH-27",
+"geometry": {
+"type": "Point",
+"coordinates": [
+166.44445,
+-22.30021
+]
+},
+"properties": {
+"id": "NBH-27",
+"neighbourhood": "Anse-Vata",
+"commune": "Nouméa",
+"n_75_100": 0,
+"n_50_75": 2,
+"establishments": [
+"ECPC VILLAS",
+"RH PLATRE"
+],
+"n_sole_traders": 0
+}
+},
+{
+"type": "Feature",
+"id": "NBH-28",
+"geometry": {
+"type": "Point",
+"coordinates": [
+166.46307,
+-22.25937
+]
+},
+"properties": {
+"id": "NBH-28",
+"neighbourhood": "Portes-de-Fer",
+"commune": "Nouméa",
+"n_75_100": 2,
+"n_50_75": 0,
+"establishments": [
+"SCI NEPENTHES",
+"XL PROG / XL NET / COMPTA XL / STOCK XL / PAIE XL"
+],
+"n_sole_traders": 0
+}
+},
+{
+"type": "Feature",
+"id": "NBH-29",
+"geometry": {
+"type": "Point",
+"coordinates": [
+166.44545,
+-22.2868
+]
+},
+"properties": {
+"id": "NBH-29",
+"neighbourhood": "Orphelinat",
+"commune": "Nouméa",
+"n_75_100": 2,
+"n_50_75": 0,
+"establishments": [
+"NOUMEA DISCOVERY TRAVEL COMPANY",
+"SMART NC"
+],
+"n_sole_traders": 0
+}
+},
+{
+"type": "Feature",
+"id": "NBH-30",
+"geometry": {
+"type": "Point",
+"coordinates": [
+166.21555,
+-21.61158
+]
+},
+"properties": {
+"id": "NBH-30",
+"neighbourhood": "Thio village",
+"commune": "Thio",
+"n_75_100": 1,
+"n_50_75": 1,
+"establishments": [
+"LA FERME DE THIO - CALEDONIE SECRETARIAT",
+"SLN"
+],
+"n_sole_traders": 0
+}
+},
+{
+"type": "Feature",
+"id": "NBH-31",
+"geometry": {
+"type": "Point",
+"coordinates": [
+166.47937,
+-22.23286
+]
+},
+"properties": {
+"id": "NBH-31",
+"neighbourhood": "7e Kilomètre (PK7)",
+"commune": "Nouméa",
+"n_75_100": 1,
+"n_50_75": 0,
+"establishments": [
+"ALTISSIMMO"
+],
+"n_sole_traders": 0
+}
+},
+{
+"type": "Feature",
+"id": "NBH-32",
+"geometry": {
+"type": "Point",
+"coordinates": [
+166.57935,
+-22.23341
+]
+},
+"properties": {
+"id": "NBH-32",
+"neighbourhood": "La Coulée",
+"commune": "Mont-Dore",
+"n_75_100": 1,
+"n_50_75": 0,
+"establishments": [
+"AOW"
+],
+"n_sole_traders": 0
+}
+},
+{
+"type": "Feature",
+"id": "NBH-33",
+"geometry": {
+"type": "Point",
+"coordinates": [
+166.05,
+-21.865
+]
+},
+"properties": {
+"id": "NBH-33",
+"neighbourhood": "Oua Ya",
+"commune": "Boulouparis",
+"n_75_100": 0,
+"n_50_75": 1,
+"establishments": [],
+"n_sole_traders": 1
+}
+},
+{
+"type": "Feature",
+"id": "NBH-34",
+"geometry": {
+"type": "Point",
+"coordinates": [
+166.45039,
+-22.25575
+]
+},
+"properties": {
+"id": "NBH-34",
+"neighbourhood": "Montagne-Coupée",
+"commune": "Nouméa",
+"n_75_100": 0,
+"n_50_75": 1,
+"establishments": [
+"BROUSSE SERVICE EXPERSS / BSE"
+],
+"n_sole_traders": 0
+}
+},
+{
+"type": "Feature",
+"id": "NBH-35",
+"geometry": {
+"type": "Point",
+"coordinates": [
+165.627,
+-21.28
+]
+},
+"properties": {
+"id": "NBH-35",
+"neighbourhood": "Houaïlou village",
+"commune": "Houaïlou",
+"n_75_100": 1,
+"n_50_75": 0,
+"establishments": [
+"EBISU"
+],
+"n_sole_traders": 0
+}
+},
+{
+"type": "Feature",
+"id": "NBH-36",
+"geometry": {
+"type": "Point",
+"coordinates": [
+166.46942,
+-22.24485
+]
+},
+"properties": {
+"id": "NBH-36",
+"neighbourhood": "Belle-Vie",
+"commune": "Nouméa",
+"n_75_100": 1,
+"n_50_75": 0,
+"establishments": [
+"GOURMAND"
+],
+"n_sole_traders": 0
+}
+},
+{
+"type": "Feature",
+"id": "NBH-37",
+"geometry": {
+"type": "Point",
+"coordinates": [
+166.44865,
+-22.28301
+]
+},
+"properties": {
+"id": "NBH-37",
+"neighbourhood": "Trianon",
+"commune": "Nouméa",
+"n_75_100": 1,
+"n_50_75": 0,
+"establishments": [],
+"n_sole_traders": 1
+}
+},
+{
+"type": "Feature",
+"id": "NBH-38",
+"geometry": {
+"type": "Point",
+"coordinates": [
+166.48585,
+-22.21013
+]
+},
+"properties": {
+"id": "NBH-38",
+"neighbourhood": "Yahoué",
+"commune": "Dumbéa",
+"n_75_100": 0,
+"n_50_75": 1,
+"establishments": [
+"TABAC KOUTIO"
+],
+"n_sole_traders": 0
+}
+},
+{
+"type": "Feature",
+"id": "NBH-39",
+"geometry": {
+"type": "Point",
+"coordinates": [
+166.48352,
+-22.21907
+]
+},
+"properties": {
+"id": "NBH-39",
+"neighbourhood": "Saint-Quentin",
+"commune": "Nouméa",
+"n_75_100": 1,
+"n_50_75": 0,
+"establishments": [
+"NÉARTHOPHONIE"
+],
+"n_sole_traders": 0
+}
+},
+{
+"type": "Feature",
+"id": "NBH-40",
+"geometry": {
+"type": "Point",
+"coordinates": [
+166.45429,
+-22.30089
+]
+},
+"properties": {
+"id": "NBH-40",
+"neighbourhood": "Val-Plaisance",
+"commune": "Nouméa",
+"n_75_100": 0,
+"n_50_75": 1,
+"establishments": [
+"SCS GROUP"
+],
+"n_sole_traders": 0
+}
+},
+{
+"type": "Feature",
+"id": "NBH-41",
+"geometry": {
+"type": "Point",
+"coordinates": [
+166.52933,
+-22.23002
+]
+},
+"properties": {
+"id": "NBH-41",
+"neighbourhood": "Saint-Michel",
+"commune": "Mont-Dore",
+"n_75_100": 1,
+"n_50_75": 0,
+"establishments": [
+"LIBRE SERVICE ST MICHEL"
+],
+"n_sole_traders": 0
+}
+},
+{
+"type": "Feature",
+"id": "NBH-42",
+"geometry": {
+"type": "Point",
+"coordinates": [
+166.44526,
+-22.27574
+]
+},
+"properties": {
+"id": "NBH-42",
+"neighbourhood": "Quartier-Latin",
+"commune": "Nouméa",
+"n_75_100": 0,
+"n_50_75": 1,
+"establishments": [
+"SIC"
+],
+"n_sole_traders": 0
+}
+},
+{
+"type": "Feature",
+"id": "NBH-43",
+"geometry": {
+"type": "Point",
+"coordinates": [
+166.32082,
+-22.10569
+]
+},
+"properties": {
+"id": "NBH-43",
+"neighbourhood": "Port-Laguerre",
+"commune": "Païta",
+"n_75_100": 1,
+"n_50_75": 0,
+"establishments": [
+"SUD FORET"
+],
+"n_sole_traders": 0
+}
+},
+{
+"type": "Feature",
+"id": "NBH-44",
+"geometry": {
+"type": "Point",
+"coordinates": [
+166.36449,
+-22.09341
+]
+},
+"properties": {
+"id": "NBH-44",
+"neighbourhood": "Mont-Mou",
+"commune": "Païta",
+"n_75_100": 0,
+"n_50_75": 1,
+"establishments": [
+"DRUM AND MIX"
+],
+"n_sole_traders": 0
+}
+}
+]
+}

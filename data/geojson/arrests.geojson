@@ -1,0 +1,222 @@
+{
+"type": "FeatureCollection",
+"features": [
+{
+"type": "Feature",
+"id": "ARR-01",
+"geometry": {
+"type": "Point",
+"coordinates": [
+166.452,
+-22.262
+]
+},
+"properties": {
+"id": "ARR-01",
+"name": "Police zone: 1,415 arrests",
+"name_fr": "Zone police : 1 415 interpellations",
+"place": "City of Nouméa",
+"place_fr": "Ville de Nouméa",
+"kind": "z",
+"count": "1,415",
+"note": "Arrests counted in the national police zone, essentially the city of Nouméa, from 13 May to 26 August 2024. Earlier counts: 711 on 13 June, 1,252 on 2 August, 1,331 on 14 August. This is a total for the whole zone; the State has published no breakdown by neighbourhood.",
+"note_fr": "Interpellations recensées en zone police nationale, soit pour l'essentiel la ville de Nouméa, du 13 mai au 26 août 2024. Décomptes antérieurs : 711 au 13 juin, 1 252 au 2 août, 1 331 au 14 août. Il s'agit d'un total pour l'ensemble de la zone ; l'État n'a publié aucune répartition par quartier.",
+"source": "Haut-commissariat situation updates",
+"source_fr": "Points de situation du Haut-commissariat",
+"date": null
+}
+},
+{
+"type": "Feature",
+"id": "ARR-02",
+"geometry": {
+"type": "Point",
+"coordinates": [
+166.49,
+-22.2
+]
+},
+"properties": {
+"id": "ARR-02",
+"name": "Gendarmerie zone: 1,210 arrests",
+"name_fr": "Zone gendarmerie : 1 210 interpellations",
+"place": "Everywhere outside Nouméa (Dumbéa, Mont-Dore, Païta, the bush and the islands)",
+"place_fr": "Partout hors de Nouméa (Dumbéa, Mont-Dore, Païta, la Brousse et les îles)",
+"kind": "z",
+"count": "1,210",
+"note": "Arrests counted in the gendarmerie zone, which is everything outside the city of Nouméa, from 13 May to 26 August 2024. Earlier counts: 428 on 13 June, 983 on 2 August, 1,128 on 14 August. This is a total for the whole zone, placed at Dumbéa only for display; no breakdown by commune has been published.",
+"note_fr": "Interpellations recensées en zone gendarmerie, soit tout ce qui se trouve hors de la ville de Nouméa, du 13 mai au 26 août 2024. Décomptes antérieurs : 428 au 13 juin, 983 au 2 août, 1 128 au 14 août. Il s'agit d'un total pour l'ensemble de la zone, placé à Dumbéa uniquement pour l'affichage ; aucune répartition par commune n'a été publiée.",
+"source": "Haut-commissariat situation updates",
+"source_fr": "Points de situation du Haut-commissariat",
+"date": null
+}
+},
+{
+"type": "Feature",
+"id": "ARR-03",
+"geometry": {
+"type": "Point",
+"coordinates": [
+166.4702,
+-22.2648
+]
+},
+"properties": {
+"id": "ARR-03",
+"name": "Union calédonienne headquarters",
+"name_fr": "Siège de l'Union calédonienne",
+"place": "Rue de la Gazelle, Magenta, Nouméa",
+"kind": "e",
+"count": "8",
+"note": "Police and gendarmes sealed off the area from about 9.50 am as CCAT leader Christian Tein was about to give a press conference. The prosecutor reported 8 arrests that morning and 11 people in custody by evening, in an operation led by the GIGN and RAID; the offices were searched. Accounts differ on Tein: the party said he was stopped near Thabor in Mont-Dore, and Radio Cocotier that he had phoned the gendarmerie to hand himself in.",
+"note_fr": "Policiers et gendarmes ont bouclé le secteur à partir de 9 h 50 environ, alors que le responsable de la CCAT, Christian Tein, s'apprêtait à donner une conférence de presse. Le procureur a fait état de 8 interpellations ce matin-là et de 11 personnes en garde à vue dans la soirée, dans le cadre d'une opération menée par le GIGN et le RAID ; les locaux ont été perquisitionnés. Les récits divergent au sujet de Tein : le parti a indiqué qu'il avait été arrêté près de Thabor, au Mont-Dore, et Radio Cocotier qu'il avait téléphoné à la gendarmerie pour se rendre.",
+"source": "Les Nouvelles Calédoniennes, 19 June 2024; Radio Cocotier, 19 June 2024",
+"source_fr": "Les Nouvelles Calédoniennes, 19 juin 2024 ; Radio Cocotier, 19 juin 2024",
+"date": "2024-06-19"
+}
+},
+{
+"type": "Feature",
+"id": "ARR-04",
+"geometry": {
+"type": "Point",
+"coordinates": [
+166.4745,
+-22.2745
+]
+},
+"properties": {
+"id": "ARR-04",
+"name": "Entrance to the Ouémo peninsula",
+"name_fr": "Entrée de la presqu'île de Ouémo",
+"place": "Nouméa",
+"kind": "e",
+"count": "?",
+"note": "Barricades at the entrance to Ouémo and around the party headquarters were dismantled the same morning and several CCAT officials were arrested there; no number was given.",
+"note_fr": "Les barrages à l'entrée de Ouémo et autour du siège du parti ont été démontés le matin même et plusieurs responsables de la CCAT y ont été interpellés ; aucun chiffre n'a été communiqué.",
+"source": "Les Nouvelles Calédoniennes, 19 June 2024",
+"source_fr": "Les Nouvelles Calédoniennes, 19 juin 2024",
+"date": "2024-06-19"
+}
+},
+{
+"type": "Feature",
+"id": "ARR-05",
+"geometry": {
+"type": "Point",
+"coordinates": [
+166.445,
+-22.27365
+]
+},
+"properties": {
+"id": "ARR-05",
+"name": "Caserne Meunier",
+"place": "Gendarmerie barracks, Nouméa",
+"place_fr": "Caserne de gendarmerie, Nouméa",
+"kind": "e",
+"count": "1",
+"note": "One of the people sought in the CCAT investigation came to the barracks of their own accord at about 7 pm and was placed in custody.",
+"note_fr": "L'une des personnes recherchées dans l'enquête sur la CCAT s'est présentée d'elle-même à la caserne vers 19 h et a été placée en garde à vue.",
+"source": "Radio Cocotier, 19 June 2024",
+"source_fr": "Radio Cocotier, 19 juin 2024",
+"date": "2024-06-19"
+}
+},
+{
+"type": "Feature",
+"id": "ARR-06",
+"geometry": {
+"type": "Point",
+"coordinates": [
+164.94759,
+-20.68873
+]
+},
+"properties": {
+"id": "ARR-06",
+"name": "Hienghène gendarmerie brigade",
+"name_fr": "Brigade de gendarmerie de Hienghène",
+"place": "Hienghène",
+"kind": "e",
+"count": "1",
+"note": "One of the people sought in the CCAT investigation reported to the brigade in the afternoon, was placed in custody and transferred to Nouméa.",
+"note_fr": "L'une des personnes recherchées dans l'enquête sur la CCAT s'est présentée à la brigade dans l'après-midi, a été placée en garde à vue et transférée à Nouméa.",
+"source": "Radio Cocotier, 19 June 2024",
+"source_fr": "Radio Cocotier, 19 juin 2024",
+"date": "2024-06-19"
+}
+},
+{
+"type": "Feature",
+"id": "ARR-07",
+"geometry": {
+"type": "Point",
+"coordinates": [
+166.4462,
+-22.2392
+]
+},
+"properties": {
+"id": "ARR-07",
+"name": "Ducos industrial zone",
+"name_fr": "Zone industrielle de Ducos",
+"place": "Ducos, Nouméa",
+"kind": "e",
+"count": "3",
+"note": "Three people were placed in custody after a 36-year-old man was shot dead in the industrial zone on 15 May 2024, the prosecutor said on 17 May.",
+"note_fr": "Trois personnes ont été placées en garde à vue après qu'un homme de 36 ans a été tué par balle dans la zone industrielle le 15 mai 2024, a indiqué le procureur le 17 mai.",
+"source": "La 1ère, 17 May 2024",
+"source_fr": "La 1ère, 17 mai 2024",
+"date": "2024-05-15"
+}
+},
+{
+"type": "Feature",
+"id": "ARR-08",
+"geometry": {
+"type": "Point",
+"coordinates": [
+166.4672,
+-22.2352
+]
+},
+"properties": {
+"id": "ARR-08",
+"name": "Rivière-Salée",
+"place": "Nouméa",
+"kind": "e",
+"count": "3",
+"note": "Three people were arrested over shots fired at police officers in Rivière-Salée on 16 May 2024; the two main suspects were charged with attempted murder. The arrests came some weeks after the shooting.",
+"note_fr": "Trois personnes ont été interpellées pour des tirs sur des policiers à Rivière-Salée le 16 mai 2024 ; les deux principaux suspects ont été mis en examen pour tentative de meurtre. Les interpellations ont eu lieu quelques semaines après les tirs.",
+"source": "La 1ère, June 2024",
+"source_fr": "La 1ère, juin 2024",
+"date": "2024-05-16"
+}
+},
+{
+"type": "Feature",
+"id": "ARR-09",
+"geometry": {
+"type": "Point",
+"coordinates": [
+166.535,
+-22.2265
+]
+},
+"properties": {
+"id": "ARR-09",
+"name": "Saint-Louis, northern checkpoint",
+"name_fr": "Saint-Louis, verrou nord",
+"place": "RP1, Mont-Dore",
+"kind": "e",
+"count": "5",
+"note": "Five people wanted for attempted murder of gendarmes, armed robbery and arson gave themselves up to gendarmes at the northern checkpoint on 30 September 2024. On 5 September the prosecutor had said twelve suspects from Saint-Louis were still being sought, after some fifty carjackings on this road.",
+"note_fr": "Cinq personnes recherchées pour tentative de meurtre sur des gendarmes, vol à main armée et incendie volontaire se sont rendues aux gendarmes au verrou nord le 30 septembre 2024. Le 5 septembre, le procureur avait indiqué que douze suspects de Saint-Louis étaient toujours recherchés, après une cinquantaine de car-jackings sur cette route.",
+"source": "La 1ère and Gendarmerie nationale, September–October 2024",
+"source_fr": "La 1ère et Gendarmerie nationale, septembre-octobre 2024",
+"date": "2024-09-30"
+}
+}
+]
+}

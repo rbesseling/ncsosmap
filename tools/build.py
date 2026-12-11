@@ -1,30 +1,34 @@
-"""Rebuild the generated pages from the English map (the master file).
+"""Build the four pages and the GeoJSON files from the dataset in data/.
 
     python3 -I tools/build.py
 
 Inputs
-  nc-2024-damage-map.html          English map, edited by hand; holds all the data
-  tools/map.shell.fr.html          French interface of the map, data replaced by /*@NAME@*/ placeholders
-  tools/map.shell.en.html          English interface at the time the French one was made (drift check only)
+  data/*.csv                       the dataset (see data/README.md); edit these
+  tools/media.json                 photo index for the map (site only, not part of the dataset)
+  tools/map.shell.en.html          English interface of the map, data replaced by /*@NAME@*/ placeholders
+  tools/map.shell.fr.html          French interface of the map; repeat any change made to the English one
   tools/timeline.template.html     English timeline template
   tools/timeline.template.fr.html  French timeline template
   tools/i18n/fr.json               English data string -> French
 
 Outputs
-  nc-2024-timeline.html, nc-2024-damage-map.fr.html, nc-2024-timeline.fr.html
+  nc-2024-damage-map.html, nc-2024-timeline.html, nc-2024-damage-map.fr.html, nc-2024-timeline.fr.html
+  data/geojson/*.geojson           one file per layer, with English and French text
 """
 import re, json, math, os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from extract_strings import ROOT, COLS, arr, line, strings
+from extract_strings import ROOT, COLS, strings
+import datastore
 
 def rd(p): return open(os.path.join(ROOT, p), encoding='utf-8').read()
 def wr(p, t): open(os.path.join(ROOT, p), 'w', encoding='utf-8').write(t)
 BLOCKS = ['S', 'D', 'A', 'K', 'R', 'B']; LINES = ['MEDIA', 'SRC', 'COST']
 
-def shell_of(s):
-    for n in BLOCKS: s = re.sub(r'const %s = \[\n.*?\n\];' % n, lambda m: '/*@%s@*/' % n, s, count=1, flags=re.S)
-    for n in LINES: s = re.sub(r'const %s = .*?;\n' % n, lambda m: '/*@%s@*/\n' % n, s, count=1)
-    return s
+def fill(shell, d):
+    for n in BLOCKS + LINES:
+        ph = '/*@%s@*/' % n; assert shell.count(ph) == 1, ph
+        shell = shell.replace(ph, dump_block(n, d[n]) if n in BLOCKS else dump_line(n, d[n]))
+    return shell
 def dump_block(n, rows): return 'const %s = [\n%s\n];' % (n, ',\n'.join(' ' + json.dumps(r, ensure_ascii=False) for r in rows))
 def dump_line(n, v): return 'const %s = %s;' % (n, json.dumps(v, ensure_ascii=False))
 
@@ -50,9 +54,25 @@ def timeline(template, S, B, K, zt=lambda x: x):
     assert template.count('/*DATA*/') == 1
     return template.replace('/*DATA*/', 'const DATA=' + json.dumps(data, ensure_ascii=False).replace('</', '<\\/') + ';')
 
+def geojson(data, F):
+    """One FeatureCollection per layer. Properties carry the CSV columns plus French text as <column>_fr."""
+    os.makedirs(os.path.join(ROOT, 'data', 'geojson'), exist_ok=True)
+    for key, (fn, pre, dig, cols) in datastore.T.items():
+        rows, ids = datastore.read_table(key, with_ids=True)
+        names = [c for c, _ in cols]; feats = []
+        for i, r, f in zip(ids, rows, F[key]):
+            p = {'id': i}
+            for j, c in enumerate(names):
+                if c in ('lat', 'lon'): continue
+                p[c] = r[j]
+                if j in COLS.get(key, []) and f[j] != r[j]: p[c + '_fr'] = f[j]
+            feats.append({'type': 'Feature', 'id': i, 'geometry': {'type': 'Point', 'coordinates': [r[names.index('lon')], r[names.index('lat')]]}, 'properties': p})
+        wr('data/geojson/' + fn.replace('.csv', '.geojson'), json.dumps({'type': 'FeatureCollection', 'features': feats}, ensure_ascii=False, indent=0) + '\n')
+
 def main():
-    en = rd('nc-2024-damage-map.html')
-    data = {n: arr(en, n) for n in BLOCKS}; data.update({n: line(en, n) for n in LINES})
+    data = datastore.load()
+    en = fill(rd('tools/map.shell.en.html'), data)
+    wr('nc-2024-damage-map.html', en)
     wr('nc-2024-timeline.html', timeline(rd('tools/timeline.template.html'), data['S'], data['B'], data['K']))
 
     fr = json.loads(rd('tools/i18n/fr.json'))
@@ -68,20 +88,13 @@ def main():
     F['MEDIA'] = {t(k): [v[0], v[1], MEDIA_FR.get(v[2], v[2])] + v[3:] for k, v in data['MEDIA'].items()}
     for r in F['A']: r[5] = r[5].replace(',', '\u202f') if isinstance(r[5], str) else r[5]
     assert len(F['MEDIA']) == len(data['MEDIA'])
-    sh = rd('tools/map.shell.fr.html')
-    for n in BLOCKS + LINES:
-        ph = '/*@%s@*/' % n; assert sh.count(ph) == 1, ph
-        sh = sh.replace(ph, dump_block(n, F[n]) if n in BLOCKS else dump_line(n, F[n]))
-    wr('nc-2024-damage-map.fr.html', sh)
+    wr('nc-2024-damage-map.fr.html', fill(rd('tools/map.shell.fr.html'), F))
+    geojson(data, F)
     wr('nc-2024-timeline.fr.html', timeline(rd('tools/timeline.template.fr.html'), F['S'], F['B'], F['K'], lambda x: TL_FR.get(x, x)))
 
     print('buildings', len(data['S']), 'dated', sum(1 for r in data['S'] if r[9]), '| barricades', len(data['B']), '| deaths', len(data['K']))
     if missing:
         print('NOT TRANSLATED (%d strings, shown in English on the French pages): add them to tools/i18n/fr.json' % len(missing))
         for x in missing[:40]: print('  -', x[:110])
-    if shell_of(en) != rd('tools/map.shell.en.html'):
-        print('WARNING: the English map interface changed since the French shell was made.')
-        print('         Apply the same change to tools/map.shell.fr.html, then refresh tools/map.shell.en.html with: python3 -I tools/build.py --accept-shell')
-    if '--accept-shell' in sys.argv: wr('tools/map.shell.en.html', shell_of(en)); print('English shell snapshot refreshed.')
 
 if __name__ == '__main__': main()

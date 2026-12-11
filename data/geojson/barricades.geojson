@@ -1,0 +1,2224 @@
+{
+"type": "FeatureCollection",
+"features": [
+{
+"type": "Feature",
+"id": "BAR-001",
+"geometry": {
+"type": "Point",
+"coordinates": [
+166.468,
+-22.2345
+]
+},
+"properties": {
+"id": "BAR-001",
+"name": "Rivière-Salée (avenue Kœnig)",
+"place": "Nouméa",
+"holder": "p",
+"exact": 0,
+"note": "Neighbourhood held by CCAT activists, with barricades near the Mobil station and the lycée; 26 destroyed by police on 31 May 2024. Haut-commissariat: RAID, GIGN and four gendarmerie units cleared the neighbourhood on 31 May; obstructions again on 21–24 September. Info Route NC group (Facebook, residents' reports): the area near the stadium was still blocked on 17–21 May, and families could not have food brought in. Between July and September a post reported fires, barricades and gunfire again in the part of Rivière-Salée known as Bagdad.",
+"note_fr": "Quartier tenu par des militants de la CCAT, avec des barrages près de la station Mobil et du lycée ; 26 détruits par la police le 31 mai 2024. Haut-commissariat : le RAID, le GIGN et quatre unités de gendarmerie ont dégagé le quartier le 31 mai ; de nouvelles entraves du 21 au 24 septembre. Groupe Info Route NC (Facebook, signalements d'habitants) : le secteur proche du stade était encore bloqué du 17 au 21 mai, et des familles ne pouvaient pas se faire apporter de nourriture. Entre juillet et septembre, une publication a de nouveau signalé des incendies, des barrages et des coups de feu dans la partie de Rivière-Salée appelée Bagdad.",
+"source": "La 1ère / LNC / AFP",
+"first_reported": "2024-05-13",
+"last_reported": "2024-05-31"
+}
+},
+{
+"type": "Feature",
+"id": "BAR-002",
+"geometry": {
+"type": "Point",
+"coordinates": [
+166.4615,
+-22.269
+]
+},
+"properties": {
+"id": "BAR-002",
+"name": "Magenta, near the Union calédonienne headquarters",
+"name_fr": "Magenta, près du siège de l'Union calédonienne",
+"place": "Nouméa",
+"holder": "p",
+"exact": 0,
+"note": "Barricades from mid-May; cleared 3 June and 19 June, a CCAT barricade was back in place on 3 August 2024. Around 21 August a barricade with Kanaky flags stood at the entrance of rue de la Gazelle, where the party office is.",
+"note_fr": "Barrages à partir de la mi-mai ; dégagés le 3 juin et le 19 juin, un barrage de la CCAT était de nouveau en place le 3 août 2024. Vers le 21 août, un barrage orné de drapeaux de Kanaky se dressait à l'entrée de la rue de la Gazelle, où se trouve le local du parti.",
+"source": "La 1ère / LNC / AFP",
+"first_reported": "2024-05-14",
+"last_reported": "2024-08-21"
+}
+},
+{
+"type": "Feature",
+"id": "BAR-003",
+"geometry": {
+"type": "Point",
+"coordinates": [
+166.48101,
+-22.22444
+]
+},
+"properties": {
+"id": "BAR-003",
+"name": "Pont de Normandie",
+"place": "Normandie, Nouméa",
+"holder": "p",
+"exact": 1,
+"note": "Road blocked by CCAT activists with a burned truck, 14 May 2024. Haut-commissariat: security operation in Normandie on 22 May, barricades cleared in the night of 26–27 May.",
+"note_fr": "Route bloquée par des militants de la CCAT avec un camion incendié, 14 mai 2024. Haut-commissariat : opération de sécurisation à Normandie le 22 mai, barrages dégagés dans la nuit du 26 au 27 mai.",
+"source": "La 1ère",
+"first_reported": "2024-05-14",
+"last_reported": "2024-05-27"
+}
+},
+{
+"type": "Feature",
+"id": "BAR-004",
+"geometry": {
+"type": "Point",
+"coordinates": [
+166.4812,
+-22.2178
+]
+},
+"properties": {
+"id": "BAR-004",
+"name": "RT1 at Auteuil / Saint-Quentin",
+"name_fr": "RT1 à Auteuil / Saint-Quentin",
+"place": "Dumbéa",
+"holder": "p",
+"exact": 0,
+"note": "Blocked for nearly three weeks; cleared by gendarmes on 1 June 2024; barricades present again in late July. A resident's blog reports new blockades at Auteuil on the morning of 22 July. Info Route NC group (Facebook, residents' reports): in the second half of June the road by Auchan at Auteuil was passable despite trees across it. Between July and September it was reported blocked in both directions at Leader Price Auteuil and at the Shell station, where branches were being put back across the road. A physiotherapist reported being carjacked at 13:00 on 20 May at the Dumez roundabout, between the Auchan gallery and Leader Price. A later post (July–September) said the road passed again at the Shell station with only a few branches left.",
+"note_fr": "Bloquée pendant près de trois semaines ; dégagée par les gendarmes le 1er juin 2024 ; barrages de nouveau présents fin juillet. Le blog d'un habitant signale de nouveaux blocages à Auteuil le matin du 22 juillet. Groupe Info Route NC (Facebook, signalements d'habitants) : dans la seconde quinzaine de juin, la route au niveau d'Auchan à Auteuil était praticable malgré des arbres en travers. Entre juillet et septembre, elle a été signalée bloquée dans les deux sens au niveau de Leader Price Auteuil et de la station Shell, où des branches étaient remises en travers de la route. Un kinésithérapeute a dit avoir été victime d'un car-jacking à 13 h le 20 mai au rond-point Dumez, entre la galerie Auchan et Leader Price. Une publication ultérieure (juillet-septembre) indiquait que la route passait de nouveau au niveau de la station Shell, où il ne restait que quelques branches.",
+"source": "La 1ère / LNC",
+"first_reported": "2024-05-13",
+"last_reported": "2024-06-01"
+}
+},
+{
+"type": "Feature",
+"id": "BAR-005",
+"geometry": {
+"type": "Point",
+"coordinates": [
+166.544,
+-22.2283
+]
+},
+"properties": {
+"id": "BAR-005",
+"name": "RP1 through Saint-Louis",
+"name_fr": "RP1 dans la traversée de Saint-Louis",
+"place": "Mont-Dore",
+"holder": "p",
+"exact": 0,
+"note": "Filtering roadblocks from 13 May 2024; the road stayed closed or restricted for over eight months, fully reopened 3 February 2025. Haut-commissariat: blocked from 13 May; more than 400 wrecks cleared by late June; from mid-July the gendarmerie itself closed the road with two checkpoints after 65 carjackings and daily gunfire, and a court refused to reopen it on 26 August. Info route du Mont-Dore group: on 20 May the road was reported freed but strewn with debris; on 22 May a driver said the main Saint-Louis roadblock searched his car for weapons; in July drivers queued for two hours at Thabor before being told the road was closed for the day. In the first days a driver crossed at 04:10 between the wrecks while gendarmes blocked at Thabor, and police turned drivers back at La Rizière; on 23 June the road was blocked by wrecks; in late June Thabor opened at 10:00 after identity and vehicle checks; in July it was reported open but with carjackings under way. Angleviel's book: at least eight aimed shots at gendarmes on the first night, and 53 of the 88 shots counted across the territory on 25 June came from here. A text in Mokaddem's book describes the tribe as shut in by two concrete walls, north and south, after August.",
+"note_fr": "Barrages filtrants à partir du 13 mai 2024 ; la route est restée fermée ou soumise à restrictions pendant plus de huit mois, avant une réouverture complète le 3 février 2025. Haut-commissariat : bloquée à partir du 13 mai ; plus de 400 carcasses enlevées à la fin juin ; à partir de la mi-juillet, la gendarmerie a elle-même fermé la route par deux points de contrôle après 65 car-jackings et des coups de feu quotidiens, et un tribunal a refusé de la rouvrir le 26 août. Groupe Info route du Mont-Dore : le 20 mai, la route a été signalée libérée mais jonchée de débris ; le 22 mai, un automobiliste a dit que le principal barrage de Saint-Louis avait fouillé sa voiture à la recherche d'armes ; en juillet, des automobilistes ont fait la queue pendant deux heures au Thabor avant de s'entendre dire que la route était fermée pour la journée. Les premiers jours, un automobiliste est passé à 4 h 10 entre les carcasses alors que des gendarmes bloquaient au Thabor, et la police a fait faire demi-tour aux automobilistes à La Rizière ; le 23 juin, la route était bloquée par des carcasses ; fin juin, le Thabor ouvrait à 10 h après des contrôles d'identité et des véhicules ; en juillet, elle a été signalée ouverte mais avec des car-jackings en cours. Livre d'Angleviel : au moins huit tirs ajustés sur des gendarmes la première nuit, et 53 des 88 tirs recensés sur l'ensemble du territoire le 25 juin provenaient d'ici. Un texte du livre de Mokaddem décrit la tribu comme enfermée entre deux murs de béton, au nord et au sud, après août.",
+"source": "La 1ère / Angleviel, Nouvelle-Calédonie 2025 / Mokaddem, Chroniques de Kanaky",
+"first_reported": "2024-05-13",
+"last_reported": "2024-12-31"
+}
+},
+{
+"type": "Feature",
+"id": "BAR-006",
+"geometry": {
+"type": "Point",
+"coordinates": [
+166.555,
+-22.232
+]
+},
+"properties": {
+"id": "BAR-006",
+"name": "RP1 between Saint-Michel and La Coulée",
+"name_fr": "RP1 entre Saint-Michel et La Coulée",
+"place": "Mont-Dore",
+"holder": "p",
+"exact": 0,
+"note": "Activists filtering traffic at several points, late May 2024. Info route du Mont-Dore group: the security forces blocked the road at Saint-Michel at 12:30 one day in the week of 22–28 May, and again in the week of 6–14 June, when drivers were turned back at the Milkshake roundabout. Info Route NC group (Facebook, residents' reports): at 06:25 on 13 May the road was completely blocked just after the lycée du Mont-Dore, towards Mont-Dore. A diary notes the people running the Saint-Michel roadblock visiting Petite Normandie on 25 June, so it was still active then.",
+"note_fr": "Des militants filtrant la circulation en plusieurs points, fin mai 2024. Groupe Info route du Mont-Dore : les forces de l'ordre ont bloqué la route à Saint-Michel à 12 h 30 un jour de la semaine du 22 au 28 mai, puis de nouveau dans la semaine du 6 au 14 juin, lorsque les automobilistes ont dû faire demi-tour au rond-point du Milkshake. Groupe Info Route NC (Facebook, signalements d'habitants) : à 6 h 25 le 13 mai, la route était totalement bloquée juste après le lycée du Mont-Dore, en direction du Mont-Dore. Un journal note que les personnes tenant le barrage de Saint-Michel se sont rendues à Petite Normandie le 25 juin ; il était donc encore actif à cette date.",
+"source": "La 1ère / Mokaddem, Chroniques de Kanaky",
+"first_reported": "2024-05-13",
+"last_reported": "2024-06-25"
+}
+},
+{
+"type": "Feature",
+"id": "BAR-007",
+"geometry": {
+"type": "Point",
+"coordinates": [
+166.5821,
+-22.23559
+]
+},
+"properties": {
+"id": "BAR-007",
+"name": "Pont de la Coulée",
+"place": "Mont-Dore",
+"holder": "p",
+"exact": 1,
+"note": "Young people filtering traffic from 13 May 2024. Residents in the Info route du Mont-Dore group reported the roadblock being lifted in the week of 22–28 May. In the second half of June the security forces themselves closed the road at the Casino roundabout and ran a checkpoint on the bridge with set passage hours. Info route du Mont-Dore group: in the first days the road was reported blocked at the bridge by the La Coulée park, and the gendarmerie closed it around 05:00 one morning. On 23 June the Casino roundabout was opened for 15 minutes each hour; in the last week of June residents of the Schohn subdivision said they had been cut off for three days while the security forces held the bridge; on 2 July the roundabout was again closed by the security forces.",
+"note_fr": "Des jeunes filtrant la circulation à partir du 13 mai 2024. Des habitants du groupe Info route du Mont-Dore ont signalé la levée du barrage dans la semaine du 22 au 28 mai. Dans la seconde quinzaine de juin, les forces de l'ordre ont elles-mêmes fermé la route au rond-point du Casino et tenu un point de contrôle sur le pont avec des horaires de passage fixes. Groupe Info route du Mont-Dore : les premiers jours, la route a été signalée bloquée au niveau du pont près du parc de La Coulée, et la gendarmerie l'a fermée vers 5 h un matin. Le 23 juin, le rond-point du Casino était ouvert 15 minutes par heure ; la dernière semaine de juin, des habitants du lotissement Schohn ont dit être coupés de tout depuis trois jours pendant que les forces de l'ordre tenaient le pont ; le 2 juillet, le rond-point a de nouveau été fermé par les forces de l'ordre.",
+"source": "La 1ère",
+"first_reported": "2024-05-13",
+"last_reported": "2024-07-02"
+}
+},
+{
+"type": "Feature",
+"id": "BAR-008",
+"geometry": {
+"type": "Point",
+"coordinates": [
+166.31947,
+-22.08168
+]
+},
+"properties": {
+"id": "BAR-008",
+"name": "Col de la Pirogue",
+"place": "Païta",
+"holder": "p",
+"exact": 0,
+"note": "Lifted and rebuilt repeatedly (31 May); cleared again 19 June 2024. A resident's blog reports the RT1 cut here again on 6 July and debris on the road on 16 July. Info Route NC group (Facebook, residents' reports): in the second half of June the pass was blocked towards Nouméa by a felled tree while the other lane was being closed; between July and September branches were again put across the road at the top. A driver in the second half of June found branches, debris and two burned car wrecks at the pass, but could get through. A diary reports the Païta CCAT saying on about 3 June that it would reinforce this roadblock to cut the airport road, after two activists were shot near the Saint-Laurent tribe.",
+"note_fr": "Levé et reconstruit à plusieurs reprises (31 mai) ; de nouveau dégagé le 19 juin 2024. Le blog d'un habitant signale que la RT1 était de nouveau coupée ici le 6 juillet et qu'il y avait des débris sur la route le 16 juillet. Groupe Info Route NC (Facebook, signalements d'habitants) : dans la seconde quinzaine de juin, le col était bloqué en direction de Nouméa par un arbre abattu tandis que l'autre voie était en train d'être fermée ; entre juillet et septembre, des branches ont de nouveau été mises en travers de la route au sommet. Dans la seconde quinzaine de juin, un automobiliste a trouvé au col des branches, des débris et deux carcasses de voitures incendiées, mais a pu passer. Un journal rapporte que la CCAT de Païta a déclaré vers le 3 juin qu'elle renforcerait ce barrage pour couper la route de l'aéroport, après que deux militants ont été blessés par balle près de la tribu de Saint-Laurent.",
+"source": "AFP / LNC / Mokaddem, Chroniques de Kanaky",
+"first_reported": "2024-05-14",
+"last_reported": "2024-07-16"
+}
+},
+{
+"type": "Feature",
+"id": "BAR-009",
+"geometry": {
+"type": "Point",
+"coordinates": [
+166.29643,
+-22.06559
+]
+},
+"properties": {
+"id": "BAR-009",
+"name": "La Tamoa",
+"place": "Païta",
+"holder": "p",
+"exact": 0,
+"note": "On the airport road; destroyed four times by 31 May 2024 and rebuilt each time. Info Route NC group (Facebook, residents' reports): between 29 May and 5 June a clearing operation left vehicles stuck in both directions, and a post gave fixed closing times for the roadblock (09:00, 11:00, 13:00, 15:00, 17:00); a family returning from the Médipôle said an elderly Kanak driver talked their way through.",
+"note_fr": "Sur la route de l'aéroport ; détruit quatre fois au 31 mai 2024 et reconstruit à chaque fois. Groupe Info Route NC (Facebook, signalements d'habitants) : entre le 29 mai et le 5 juin, une opération de dégagement a laissé des véhicules bloqués dans les deux sens, et une publication donnait des heures fixes de fermeture du barrage (9 h, 11 h, 13 h, 15 h, 17 h) ; une famille revenant du Médipôle a dit qu'un conducteur kanak âgé avait obtenu leur passage en parlementant.",
+"source": "AFP",
+"first_reported": "2024-05-14",
+"last_reported": "2024-06-05"
+}
+},
+{
+"type": "Feature",
+"id": "BAR-010",
+"geometry": {
+"type": "Point",
+"coordinates": [
+166.372,
+-22.133
+]
+},
+"properties": {
+"id": "BAR-010",
+"name": "RT1 Nouméa–Tontouta airport road",
+"name_fr": "RT1, route de l'aéroport Nouméa-Tontouta",
+"place": "Païta",
+"holder": "p",
+"exact": 0,
+"note": "About 60–76 barricades cleared along the 60 km road on 19 May 2024; some rebuilt on 21 May. A resident's diary describes the road in late June as strewn with barricade debris, with vehicles regularly stoned, while an air shuttle ran between Magenta and La Tontouta.",
+"note_fr": "Environ 60 à 76 barrages dégagés le long des 60 km de route le 19 mai 2024 ; certains reconstruits le 21 mai. Le journal d'un habitant décrit la route, fin juin, comme jonchée de débris de barrages, avec des véhicules régulièrement caillassés, tandis qu'une navette aérienne circulait entre Magenta et La Tontouta.",
+"source": "Al Jazeera / La 1ère / Nebois, Vivre en cendres",
+"first_reported": "2024-05-14",
+"last_reported": "2024-05-21"
+}
+},
+{
+"type": "Feature",
+"id": "BAR-011",
+"geometry": {
+"type": "Point",
+"coordinates": [
+165.15906,
+-21.34633
+]
+},
+"properties": {
+"id": "BAR-011",
+"name": "Poya",
+"place": "Province Nord",
+"holder": "p",
+"exact": 0,
+"note": "Independence roadblock, 31 May; alternating two-hour blockage on 3 July 2024. Haut-commissariat: blocking barricades still recorded in this commune on 24 June. A resident's blog reports gendarmes spending about a week clearing the Poya barricades around 20 July. Info Route NC group (Facebook, residents' reports): a traveller on 17–21 May already found a filtering roadblock with a weapons check at Poya. In mid-June the road was blocked both ways at the entrance to the Gohapin tribe; in the second half of June the security forces closed it at Basse-Poya; later it alternated two hours in each direction. One post in the second half of June says the road was closed every 30 minutes. The main RT1 roadblock was known as Nekö. Traffic alternated every two hours on 19 June. Gendarmes cleared it for good on the morning of 22 July, after weeks in which it was rebuilt the same day.",
+"note_fr": "Barrage indépendantiste, 31 mai ; blocage alterné par tranches de deux heures le 3 juillet 2024. Haut-commissariat : des barrages bloquants encore recensés dans cette commune le 24 juin. Le blog d'un habitant rapporte que les gendarmes ont passé environ une semaine à dégager les barrages de Poya vers le 20 juillet. Groupe Info Route NC (Facebook, signalements d'habitants) : un voyageur, du 17 au 21 mai, trouvait déjà à Poya un barrage filtrant avec contrôle des armes. À la mi-juin, la route était bloquée dans les deux sens à l'entrée de la tribu de Gohapin ; dans la seconde quinzaine de juin, les forces de l'ordre l'ont fermée à Basse-Poya ; par la suite, la circulation a été alternée, deux heures dans chaque sens. Une publication de la seconde quinzaine de juin indique que la route était fermée toutes les 30 minutes. Le principal barrage de la RT1 était connu sous le nom de Nekö. La circulation y était alternée toutes les deux heures le 19 juin. Les gendarmes l'ont dégagé définitivement le matin du 22 juillet, après des semaines durant lesquelles il était reconstruit le jour même.",
+"source": "AFP / La 1ère",
+"first_reported": "2024-05-18",
+"last_reported": "2024-07-22"
+}
+},
+{
+"type": "Feature",
+"id": "BAR-012",
+"geometry": {
+"type": "Point",
+"coordinates": [
+165.62705,
+-21.2787
+]
+},
+"properties": {
+"id": "BAR-012",
+"name": "Houaïlou (Néouyo and other districts)",
+"name_fr": "Houaïlou (Néouyo et autres quartiers)",
+"place": "Province Nord",
+"holder": "p",
+"exact": 0,
+"note": "Filtering roadblocks, early July 2024. Haut-commissariat: on 30 June access to the town hall was blocked, so the commune’s 3,766 voters could not vote. On 1 July AFP saw a last roadblock before Houaïlou on the road from Bourail, made of burned cars with Kanaky flags and held by young people, and burned cars and felled trees on the mountain road, where the security forces said they were not clearing roadblocks. The gendarmerie entrance had been rammed on 30 June with a stolen mine vehicle, which still blocked it the next day. On 3 July the Néouyo district and the CCAT agreed to let the second round of voting go ahead.",
+"note_fr": "Barrages filtrants, début juillet 2024. Haut-commissariat : le 30 juin, l'accès à la mairie était bloqué, de sorte que les 3 766 électeurs de la commune n'ont pas pu voter. Le 1er juillet, l'AFP a vu un dernier barrage avant Houaïlou sur la route venant de Bourail, fait de voitures incendiées avec des drapeaux de Kanaky et tenu par des jeunes, ainsi que des voitures incendiées et des arbres abattus sur la route de montagne, où les forces de l'ordre ont indiqué ne pas dégager les barrages. L'entrée de la gendarmerie avait été enfoncée le 30 juin avec un engin minier volé, qui la bloquait encore le lendemain. Le 3 juillet, le quartier de Néouyo et la CCAT ont accepté de laisser se tenir le second tour du scrutin.",
+"source": "La 1ère",
+"first_reported": "2024-06-30",
+"last_reported": null
+}
+},
+{
+"type": "Feature",
+"id": "BAR-013",
+"geometry": {
+"type": "Point",
+"coordinates": [
+164.689,
+-20.957
+]
+},
+"properties": {
+"id": "BAR-013",
+"name": "Voh",
+"place": "Province Nord",
+"holder": "p",
+"exact": 0,
+"note": "Main road fully blocked 2–4 July 2024 in support of detained CCAT activists. Info Route NC group (Facebook, residents' reports): a roadblock at Voh is mentioned as passable on 17–21 May and as blocking in the week of 6–14 June. On 22 July La 1ère named Voh and Kaala-Gomen as the last west-coast roadblocks still to be dismantled.",
+"note_fr": "Route principale entièrement bloquée du 2 au 4 juillet 2024 en soutien aux militants de la CCAT détenus. Groupe Info Route NC (Facebook, signalements d'habitants) : un barrage à Voh est mentionné comme franchissable du 17 au 21 mai et comme bloquant dans la semaine du 6 au 14 juin. Le 22 juillet, La 1ère a cité Voh et Kaala-Gomen comme les derniers barrages de la côte Ouest restant à démanteler.",
+"source": "La 1ère",
+"first_reported": "2024-05-18",
+"last_reported": "2024-07-22"
+}
+},
+{
+"type": "Feature",
+"id": "BAR-014",
+"geometry": {
+"type": "Point",
+"coordinates": [
+164.396,
+-20.66793
+]
+},
+"properties": {
+"id": "BAR-014",
+"name": "Kaala-Gomen",
+"place": "Province Nord",
+"holder": "p",
+"exact": 0,
+"note": "Roadblock where a fatal shooting occurred on 18 May; main road fully blocked 2–4 July 2024. On 22 July La 1ère named Voh and Kaala-Gomen as the last west-coast roadblocks still to be dismantled.",
+"note_fr": "Barrage où une fusillade mortelle s'est produite le 18 mai ; route principale entièrement bloquée du 2 au 4 juillet 2024. Le 22 juillet, La 1ère a cité Voh et Kaala-Gomen comme les derniers barrages de la côte Ouest restant à démanteler.",
+"source": "Al Jazeera / La 1ère",
+"first_reported": "2024-05-18",
+"last_reported": "2024-07-22"
+}
+},
+{
+"type": "Feature",
+"id": "BAR-015",
+"geometry": {
+"type": "Point",
+"coordinates": [
+164.283,
+-20.563
+]
+},
+"properties": {
+"id": "BAR-015",
+"name": "Koumac",
+"place": "Province Nord",
+"holder": "p",
+"exact": 0,
+"note": "Main road fully blocked 2–4 July 2024. A resident's blog still reports barricades here on 9 July. Info Route NC group (Facebook, residents' reports): a roadblock at Koumac is mentioned as passable on 17–21 May.",
+"note_fr": "Route principale entièrement bloquée du 2 au 4 juillet 2024. Le blog d'un habitant y signale encore des barrages le 9 juillet. Groupe Info Route NC (Facebook, signalements d'habitants) : un barrage à Koumac est mentionné comme franchissable du 17 au 21 mai.",
+"source": "La 1ère",
+"first_reported": "2024-05-18",
+"last_reported": "2024-07-09"
+}
+},
+{
+"type": "Feature",
+"id": "BAR-016",
+"geometry": {
+"type": "Point",
+"coordinates": [
+164.43881,
+-20.34496
+]
+},
+"properties": {
+"id": "BAR-016",
+"name": "Ouégoa",
+"place": "Province Nord",
+"holder": "p",
+"exact": 0,
+"note": "Main road fully blocked 2–4 July 2024. Info Route NC group (Facebook, residents' reports): a roadblock at Bondé is mentioned as passable on 17–21 May.",
+"note_fr": "Route principale entièrement bloquée du 2 au 4 juillet 2024. Groupe Info Route NC (Facebook, signalements d'habitants) : un barrage à Bondé est mentionné comme franchissable du 17 au 21 mai.",
+"source": "La 1ère",
+"first_reported": "2024-05-18",
+"last_reported": "2024-07-04"
+}
+},
+{
+"type": "Feature",
+"id": "BAR-017",
+"geometry": {
+"type": "Point",
+"coordinates": [
+164.57785,
+-20.39076
+]
+},
+"properties": {
+"id": "BAR-017",
+"name": "North of Pouébo",
+"name_fr": "Nord de Pouébo",
+"place": "Province Nord",
+"holder": "p",
+"exact": 0,
+"note": "Roadblock on 3 July 2024.",
+"note_fr": "Barrage le 3 juillet 2024.",
+"source": "La 1ère",
+"first_reported": "2024-07-03",
+"last_reported": "2024-07-03"
+}
+},
+{
+"type": "Feature",
+"id": "BAR-018",
+"geometry": {
+"type": "Point",
+"coordinates": [
+166.4745,
+-22.2745
+]
+},
+"properties": {
+"id": "BAR-018",
+"name": "Entrance to the Ouémo peninsula",
+"name_fr": "Entrée de la presqu'île de Ouémo",
+"place": "Nouméa",
+"holder": "r",
+"exact": 0,
+"note": "Residents' filtering barricade from 14 May; dismantled 19 June, guard post back day and night in August 2024. A resident's blog describes it as staffed day and night, with a marquee and people directing traffic.",
+"note_fr": "Barrage filtrant de riverains à partir du 14 mai ; démantelé le 19 juin, poste de garde de retour jour et nuit en août 2024. Le blog d'un habitant le décrit comme tenu jour et nuit, avec un chapiteau et des personnes réglant la circulation.",
+"source": "La 1ère / LNC",
+"first_reported": "2024-05-14",
+"last_reported": "2024-08-04"
+}
+},
+{
+"type": "Feature",
+"id": "BAR-019",
+"geometry": {
+"type": "Point",
+"coordinates": [
+166.452,
+-22.2885
+]
+},
+"properties": {
+"id": "BAR-019",
+"name": "Rue Louis Boucher, Tuband",
+"place": "Nouméa",
+"holder": "r",
+"exact": 0,
+"note": "Residents' barricade at the top of the street from mid-May 2024, after violent clashes with local youths gathered at the roundabout below. Neighbourhood mediators agreed a truce in late May: residents would not come down, youths would not come up. Still in place on 30 May. A resident's blog photographed a first barrier of two fences and barbed wire at the Tuband roundabout on 14–15 May, with a burned car wreck below it, later built up with pallets.",
+"note_fr": "Barrage de riverains en haut de la rue à partir de la mi-mai 2024, après de violents affrontements avec des jeunes du quartier rassemblés au rond-point en contrebas. Des médiateurs de quartier ont conclu une trêve fin mai : les riverains ne descendraient pas, les jeunes ne monteraient pas. Toujours en place le 30 mai. Le blog d'un habitant a photographié, les 14-15 mai, une première barrière faite de deux grilles et de fil barbelé au rond-point de Tuband, avec une carcasse de voiture incendiée en contrebas, renforcée par la suite avec des palettes.",
+"source": "La Voix du Caillou / La 1ère",
+"first_reported": "2024-05-14",
+"last_reported": "2024-05-30"
+}
+},
+{
+"type": "Feature",
+"id": "BAR-020",
+"geometry": {
+"type": "Point",
+"coordinates": [
+166.44445,
+-22.30021
+]
+},
+"properties": {
+"id": "BAR-020",
+"name": "Anse-Vata",
+"place": "Nouméa",
+"holder": "r",
+"exact": 0,
+"note": "Several streets fully closed with pallets and site materials, still up in August 2024.",
+"note_fr": "Plusieurs rues entièrement fermées avec des palettes et des matériaux de chantier, toujours en place en août 2024.",
+"source": "La 1ère",
+"first_reported": "2024-05-16",
+"last_reported": "2024-08-04"
+}
+},
+{
+"type": "Feature",
+"id": "BAR-021",
+"geometry": {
+"type": "Point",
+"coordinates": [
+166.4712,
+-22.26
+]
+},
+"properties": {
+"id": "BAR-021",
+"name": "Magenta / Aérodrome (incl. rue Milliard)",
+"name_fr": "Magenta / Aérodrome (y compris rue Milliard)",
+"place": "Nouméa",
+"holder": "r",
+"exact": 0,
+"note": "Residents' barricades; streets closed in August, partly reopened by day in late September 2024. Haut-commissariat: cleared on 25, 27 and 28 May and again on 6 June; more unrest in the night of 19–20 June.",
+"note_fr": "Barrages de riverains ; rues fermées en août, partiellement rouvertes en journée fin septembre 2024. Haut-commissariat : dégagés les 25, 27 et 28 mai, puis de nouveau le 6 juin ; nouveaux troubles dans la nuit du 19 au 20 juin.",
+"source": "La 1ère",
+"first_reported": "2024-05-16",
+"last_reported": "2024-09-23"
+}
+},
+{
+"type": "Feature",
+"id": "BAR-022",
+"geometry": {
+"type": "Point",
+"coordinates": [
+166.46347,
+-22.26233
+]
+},
+"properties": {
+"id": "BAR-022",
+"name": "Portes-de-Fer, in front of the Ford dealership",
+"name_fr": "Portes-de-Fer, devant la concession Ford",
+"place": "Nouméa",
+"holder": "r",
+"exact": 1,
+"note": "Several barricades with a car-sticker pass for residents, August 2024. Still standing on 25 July; residents disagreed on whether to lift it, and it was sometimes open only in the morning. Haut-commissariat: 12 barricades cleared here in the night of 30–31 May, more dismantled on 6 June.",
+"note_fr": "Plusieurs barrages avec un laissez-passer sous forme d'autocollant de voiture pour les riverains, août 2024. Toujours en place le 25 juillet ; les riverains étaient en désaccord sur sa levée, et il n'était parfois ouvert que le matin. Haut-commissariat : 12 barrages dégagés ici dans la nuit du 30 au 31 mai, d'autres démantelés le 6 juin.",
+"source": "La 1ère / La Voix du Caillou",
+"first_reported": "2024-05-16",
+"last_reported": "2024-08-04"
+}
+},
+{
+"type": "Feature",
+"id": "BAR-023",
+"geometry": {
+"type": "Point",
+"coordinates": [
+166.4545,
+-22.2722
+]
+},
+"properties": {
+"id": "BAR-023",
+"name": "Vallée-des-Colons",
+"place": "Nouméa",
+"holder": "r",
+"exact": 0,
+"note": "A barricade still in place on one road in late September 2024.",
+"note_fr": "Un barrage toujours en place sur une rue fin septembre 2024.",
+"source": "La 1ère",
+"first_reported": "2024-05-16",
+"last_reported": "2024-09-23"
+}
+},
+{
+"type": "Feature",
+"id": "BAR-024",
+"geometry": {
+"type": "Point",
+"coordinates": [
+166.47304,
+-22.23898
+]
+},
+"properties": {
+"id": "BAR-024",
+"name": "6e Kilomètre",
+"place": "Nouméa",
+"holder": "r",
+"exact": 0,
+"note": "Residents' roadblock, May 2024. A text in Mokaddem's book describes residents' barricades still marking off the neighbourhood on 6 August 2024.",
+"note_fr": "Barrage de riverains, mai 2024. Un texte du livre de Mokaddem décrit des barrages de riverains délimitant encore le quartier le 6 août 2024.",
+"source": "AFP photo / Mokaddem, Chroniques de Kanaky",
+"source_fr": "Photo AFP / Mokaddem, Chroniques de Kanaky",
+"first_reported": "2024-05-15",
+"last_reported": "2024-08-06"
+}
+},
+{
+"type": "Feature",
+"id": "BAR-025",
+"geometry": {
+"type": "Point",
+"coordinates": [
+166.459,
+-22.169
+]
+},
+"properties": {
+"id": "BAR-025",
+"name": "Dumbéa Nord",
+"place": "Dumbéa",
+"holder": "r",
+"exact": 0,
+"note": "Residents checking cars at night, August 2024.",
+"note_fr": "Des riverains contrôlant les voitures la nuit, août 2024.",
+"source": "La 1ère",
+"first_reported": "2024-08-01",
+"last_reported": null
+}
+},
+{
+"type": "Feature",
+"id": "BAR-026",
+"geometry": {
+"type": "Point",
+"coordinates": [
+166.58126,
+-22.24021
+]
+},
+"properties": {
+"id": "BAR-026",
+"name": "Porte-Dore, La Coulée",
+"place": "Mont-Dore",
+"holder": "r",
+"exact": 0,
+"note": "About 50 residents decided to barricade their subdivision, 11 June 2024.",
+"note_fr": "Environ 50 riverains ont décidé de barricader leur lotissement, 11 juin 2024.",
+"source": "La 1ère",
+"first_reported": "2024-06-11",
+"last_reported": null
+}
+},
+{
+"type": "Feature",
+"id": "BAR-027",
+"geometry": {
+"type": "Point",
+"coordinates": [
+166.4475,
+-22.2575
+]
+},
+"properties": {
+"id": "BAR-027",
+"name": "Entrance to Vallée-du-Tir",
+"name_fr": "Entrée de la Vallée-du-Tir",
+"place": "Nouméa",
+"holder": "u",
+"exact": 0,
+"note": "Car body used as a barricade; a motorcyclist died after hitting it, 18 May 2024. Info Route NC group (Facebook, residents' reports): the Mageco junction was blocked again with fires in the first days (13–16 May), with people running in from Vallée-du-Tir and cars turning back; the expressway was still reported blocked at the Mageco roundabout in the week of 22–28 May.",
+"note_fr": "Carcasse de voiture utilisée comme barricade ; un motard est mort après l'avoir percutée, 18 mai 2024. Groupe Info Route NC (Facebook, signalements d'habitants) : le carrefour Mageco a de nouveau été bloqué par des feux dans les premiers jours (13-16 mai), avec des personnes accourant depuis la Vallée-du-Tir et des voitures faisant demi-tour ; la voie express était encore signalée bloquée au rond-point Mageco dans la semaine du 22 au 28 mai.",
+"source": "Wikipedia (not checked against original report)",
+"source_fr": "Wikipédia (non vérifié par rapport à l'article d'origine)",
+"first_reported": "2024-05-14",
+"last_reported": "2024-05-28"
+}
+},
+{
+"type": "Feature",
+"id": "BAR-028",
+"geometry": {
+"type": "Point",
+"coordinates": [
+166.49446,
+-22.23611
+]
+},
+"properties": {
+"id": "BAR-028",
+"name": "Tina-sur-Mer",
+"place": "Nouméa",
+"holder": "r",
+"exact": 0,
+"note": "Civilians checking vehicles, August 2024. Haut-commissariat: barricades at Tina cleared and secured on 25 May. Info Route NC group (Facebook, residents' reports): in the first days (13–16 May) the road to Vallée de Tina and the Boucles de Tina was completely blocked opposite the skate park by barricades of vegetation that were catching fire, with stone-throwing. A diary describes residents' barricades here on 21 and 28 May: a first one at the first villas and a filtering checkpoint about 50 m further in, made of furniture, car wrecks and nail-studded planks, with white flags; still up on 18–19 June.",
+"note_fr": "Des civils contrôlant les véhicules, août 2024. Haut-commissariat : barrages de Tina dégagés et secteur sécurisé le 25 mai. Groupe Info Route NC (Facebook, signalements d'habitants) : dans les premiers jours (13-16 mai), la route menant à la Vallée de Tina et aux Boucles de Tina était complètement bloquée en face du skate park par des barricades de végétaux qui prenaient feu, avec des jets de pierres. Un journal décrit des barrages de riverains ici les 21 et 28 mai : un premier au niveau des premières villas et un point de contrôle filtrant environ 50 m plus loin, faits de meubles, de carcasses de voitures et de planches cloutées, avec des drapeaux blancs ; toujours en place les 18-19 juin.",
+"source": "La 1ère / Mokaddem, Chroniques de Kanaky",
+"first_reported": "2024-05-14",
+"last_reported": null
+}
+},
+{
+"type": "Feature",
+"id": "BAR-029",
+"geometry": {
+"type": "Point",
+"coordinates": [
+166.44889,
+-22.20558
+]
+},
+"properties": {
+"id": "BAR-029",
+"name": "Koutio-Kouéta",
+"place": "Dumbéa",
+"holder": "u",
+"exact": 0,
+"note": "Barricade photographed on 14 May 2024.",
+"note_fr": "Barricade photographiée le 14 mai 2024.",
+"source": "Wikipedia photo",
+"source_fr": "Photo Wikipédia",
+"first_reported": "2024-05-14",
+"last_reported": null
+}
+},
+{
+"type": "Feature",
+"id": "BAR-030",
+"geometry": {
+"type": "Point",
+"coordinates": [
+166.45219,
+-22.20501
+]
+},
+"properties": {
+"id": "BAR-030",
+"name": "Échangeur des Érudits (Dumbéa Mall interchange)",
+"name_fr": "Échangeur des Érudits (échangeur de Dumbéa Mall)",
+"place": "Dumbéa",
+"holder": "p",
+"exact": 1,
+"note": "Held by activists, blocking access to the Médipôle, until cleared 25–26 May; barricades dismantled again 3 June 2024. Haut-commissariat: 141 car wrecks removed here in 24 hours (29 May); the bridge was damaged again on 24 June. On 17 August gendarme pickups were posted by the bridge and a camp with Kanaky flags stood at the entrance of the Dumbéa Mall car park. Info Route NC group (Facebook, residents' reports): between 29 May and 5 June the Next Stop roundabout and the Koutio swimming-pool junction were blocked one morning and reopened within the hour; in the week of 6–14 June the expressway was blocked just before the Dumbéa Mall bridge, along with the side streets to Koutio. Angleviel's book counts three successive roadblocks on the road from the roundabout to the Médipôle on 24 May.",
+"note_fr": "Tenu par des militants, bloquant l'accès au Médipôle, jusqu'à son dégagement les 25-26 mai ; barrages de nouveau démantelés le 3 juin 2024. Haut-commissariat : 141 carcasses de voitures enlevées ici en 24 heures (29 mai) ; le pont a de nouveau été endommagé le 24 juin. Le 17 août, des pick-up de la gendarmerie étaient postés près du pont et un campement avec des drapeaux de Kanaky se tenait à l'entrée du parking de Dumbéa Mall. Groupe Info Route NC (Facebook, signalements d'habitants) : entre le 29 mai et le 5 juin, le rond-point Next Stop et le carrefour de la piscine de Koutio ont été bloqués un matin et rouverts dans l'heure ; dans la semaine du 6 au 14 juin, la voie express était bloquée juste avant le pont de Dumbéa Mall, de même que les rues adjacentes menant à Koutio. Le livre d'Angleviel compte trois barrages successifs sur la route allant du rond-point au Médipôle le 24 mai.",
+"source": "LNC / La 1ère / Angleviel, Nouvelle-Calédonie 2025",
+"first_reported": "2024-05-14",
+"last_reported": "2024-06-24"
+}
+},
+{
+"type": "Feature",
+"id": "BAR-031",
+"geometry": {
+"type": "Point",
+"coordinates": [
+166.457,
+-22.2112
+]
+},
+"properties": {
+"id": "BAR-031",
+"name": "Voie express near the Médipôle and Kenu-In",
+"name_fr": "Voie express près du Médipôle et de Kenu-In",
+"place": "Dumbéa",
+"holder": "u",
+"exact": 0,
+"note": "Blocked by fires and barricades on 3 June; cleared again 24 June 2024. Haut-commissariat: access to the Médipôle retaken on 27–28 May. On 24 June clashes at the Caillou Bleu squat again blocked the expressway for a time. On 15 July a motorist was stoned from the Caillou Bleu squat at about 7 am. Info Route NC group (Facebook, residents' reports): in the first days the expressway from Kenu-In towards town was blocked, and a filtering roadblock of trees and a burning car stood opposite the Caillou Bleu. Between 29 May and 5 June a driver reported being stuck before the Médipôle bridge with shots being fired.",
+"note_fr": "Bloquée par des feux et des barricades le 3 juin ; de nouveau dégagée le 24 juin 2024. Haut-commissariat : accès au Médipôle repris les 27-28 mai. Le 24 juin, des affrontements au squat du Caillou Bleu ont de nouveau bloqué la voie express pendant un temps. Le 15 juillet, un automobiliste a été caillassé depuis le squat du Caillou Bleu vers 7 h. Groupe Info Route NC (Facebook, signalements d'habitants) : dans les premiers jours, la voie express de Kenu-In en direction de la ville était bloquée, et un barrage filtrant fait d'arbres et d'une voiture en feu se tenait en face du Caillou Bleu. Entre le 29 mai et le 5 juin, un conducteur a signalé être resté bloqué avant le pont du Médipôle alors que des coups de feu étaient tirés.",
+"source": "La 1ère",
+"first_reported": "2024-05-14",
+"last_reported": "2024-06-24"
+}
+},
+{
+"type": "Feature",
+"id": "BAR-032",
+"geometry": {
+"type": "Point",
+"coordinates": [
+166.4751,
+-22.20933
+]
+},
+"properties": {
+"id": "BAR-032",
+"name": "Avenue de Tonghoué",
+"place": "Dumbéa",
+"holder": "u",
+"exact": 1,
+"note": "Barricades put back on through-roads, around 17–21 June 2024.",
+"note_fr": "Barrages remis en place sur des axes de transit, vers le 17-21 juin 2024.",
+"source": "La 1ère",
+"first_reported": "2024-06-17",
+"last_reported": "2024-06-22"
+}
+},
+{
+"type": "Feature",
+"id": "BAR-033",
+"geometry": {
+"type": "Point",
+"coordinates": [
+166.47292,
+-22.20285
+]
+},
+"properties": {
+"id": "BAR-033",
+"name": "Jacarandas",
+"place": "Dumbéa",
+"holder": "u",
+"exact": 0,
+"note": "Barricades put back, around 17–21 June 2024.",
+"note_fr": "Barrages remis en place, vers le 17-21 juin 2024.",
+"source": "La 1ère",
+"first_reported": "2024-06-17",
+"last_reported": "2024-06-22"
+}
+},
+{
+"type": "Feature",
+"id": "BAR-034",
+"geometry": {
+"type": "Point",
+"coordinates": [
+166.447,
+-22.201
+]
+},
+"properties": {
+"id": "BAR-034",
+"name": "Dumbéa-sur-Mer",
+"place": "Dumbéa",
+"holder": "u",
+"exact": 0,
+"note": "Barricades put back, around 17–21 June 2024.",
+"note_fr": "Barrages remis en place, vers le 17-21 juin 2024.",
+"source": "La 1ère",
+"first_reported": "2024-06-17",
+"last_reported": "2024-06-22"
+}
+},
+{
+"type": "Feature",
+"id": "BAR-035",
+"geometry": {
+"type": "Point",
+"coordinates": [
+166.5,
+-22.22256
+]
+},
+"properties": {
+"id": "BAR-035",
+"name": "La Conception",
+"place": "Mont-Dore",
+"holder": "u",
+"exact": 0,
+"note": "Provincial road blocked by debris and branches, 3 June 2024. Haut-commissariat: road blocked here on 13 May, the first day. On 9 July youths from the tribe blocked the road outside the lycée Saint-Pierre-Chanel and clashed with police all day. Info route du Mont-Dore group: in July the road was again reported blocked between Boulari and La Conception with no car passing; in August–September a police filtering checkpoint stood at the La Conception roundabout after a fire there. In the first days (13–16 May) a post warned that La Conception and Robinson were both blocked and dangerous; another said the southern road was blocked at the tribal cemetery towards Robinson, with armoured vehicles closing the other side around a burned car. Info Route NC group (Facebook, residents' reports): a resident wrote in mid-June that for a month life there had alternated between barricades and clearings, with fewer clashes than at the start; the road was reported blocked again at 12:43 on 20 June.",
+"note_fr": "Route provinciale bloquée par des débris et des branches, 3 juin 2024. Haut-commissariat : route bloquée ici le 13 mai, le premier jour. Le 9 juillet, des jeunes de la tribu ont bloqué la route devant le lycée Saint-Pierre-Chanel et ont affronté la police toute la journée. Groupe Info route du Mont-Dore : en juillet, la route était de nouveau signalée bloquée entre Boulari et La Conception, sans qu'aucune voiture ne passe ; en août-septembre, un point de contrôle filtrant de la police se tenait au rond-point de La Conception après un incendie à cet endroit. Dans les premiers jours (13-16 mai), une publication avertissait que La Conception et Robinson étaient toutes deux bloquées et dangereuses ; une autre indiquait que la route du Sud était bloquée au niveau du cimetière de la tribu en direction de Robinson, des blindés fermant l'autre côté autour d'une voiture incendiée. Groupe Info Route NC (Facebook, signalements d'habitants) : un habitant écrivait à la mi-juin que, depuis un mois, la vie y alternait entre barrages et dégagements, avec moins d'affrontements qu'au début ; la route était de nouveau signalée bloquée à 12 h 43 le 20 juin.",
+"source": "La 1ère",
+"first_reported": "2024-06-03",
+"last_reported": "2024-07-09"
+}
+},
+{
+"type": "Feature",
+"id": "BAR-036",
+"geometry": {
+"type": "Point",
+"coordinates": [
+166.56415,
+-22.26741
+]
+},
+"properties": {
+"id": "BAR-036",
+"name": "RP1, Mont-Dore Sud",
+"place": "Mont-Dore",
+"holder": "u",
+"exact": 0,
+"note": "Filtering roadblocks, chicanes and obstacles in early June 2024.",
+"note_fr": "Barrages filtrants, chicanes et obstacles début juin 2024.",
+"source": "La 1ère",
+"first_reported": "2024-05-20",
+"last_reported": "2024-06-11"
+}
+},
+{
+"type": "Feature",
+"id": "BAR-037",
+"geometry": {
+"type": "Point",
+"coordinates": [
+166.1403,
+-21.9568
+]
+},
+"properties": {
+"id": "BAR-037",
+"name": "Tomo",
+"place": "Boulouparis",
+"holder": "u",
+"exact": 0,
+"note": "Barricades built overnight between La Foa and Tomo, removed 23 June 2024. Haut-commissariat: blocking barricades still recorded in this commune on 24 June. On 27 June at 05:32 the road was passable at Ouitchambo and Boulouparis Nord, with a lot of debris.",
+"note_fr": "Barrages érigés pendant la nuit entre La Foa et Tomo, enlevés le 23 juin 2024. Haut-commissariat : des barrages bloquants encore recensés dans cette commune le 24 juin. Le 27 juin à 5 h 32, la route était praticable à Ouitchambo et à Boulouparis Nord, avec beaucoup de débris.",
+"source": "La 1ère",
+"first_reported": "2024-06-22",
+"last_reported": "2024-06-27"
+}
+},
+{
+"type": "Feature",
+"id": "BAR-038",
+"geometry": {
+"type": "Point",
+"coordinates": [
+165.79106,
+-21.6942
+]
+},
+"properties": {
+"id": "BAR-038",
+"name": "Fonwhary",
+"place": "La Foa",
+"holder": "u",
+"exact": 0,
+"note": "Cleared by gendarmes and firefighters, 24 June 2024. Haut-commissariat: blocking barricades still recorded in this commune on 24 June. La 1ère: the roadblock at the Fonwhary junction went up in the night of 22–23 June and gendarmes cleared it at about 14:00 on 23 June.",
+"note_fr": "Dégagé par les gendarmes et les pompiers, 24 juin 2024. Haut-commissariat : des barrages bloquants encore recensés dans cette commune le 24 juin. La 1ère : le barrage du carrefour de Fonwhary a été érigé dans la nuit du 22 au 23 juin et les gendarmes l'ont dégagé vers 14 h le 23 juin.",
+"source": "La 1ère",
+"first_reported": "2024-06-22",
+"last_reported": "2024-06-24"
+}
+},
+{
+"type": "Feature",
+"id": "BAR-039",
+"geometry": {
+"type": "Point",
+"coordinates": [
+165.495,
+-21.56
+]
+},
+"properties": {
+"id": "BAR-039",
+"name": "RT1, north exit of Bourail",
+"name_fr": "RT1, sortie nord de Bourail",
+"place": "Bourail",
+"holder": "p",
+"exact": 0,
+"note": "Blocking roadblock, 24 June 2024. Haut-commissariat: blocking barricades still recorded in this commune on 24 June. Info Route NC group (Facebook, residents' reports): in the first days (13–16 May) the roadblock north of Bourail was described as filtering and peaceful, with free traffic to the south. LNC places it at the junction with the road to Houaïlou, in the Nandaï area: independence militants, joined by several dozen vehicles from Houaïlou, up to 300 people. Clashes from 22–23 June resumed on 24 June; that night two warehouses in the Nandaï industrial zone and two houses were burned and shots were exchanged. Traffic was restored late in the morning of 25 June.",
+"note_fr": "Barrage bloquant, 24 juin 2024. Haut-commissariat : des barrages bloquants encore recensés dans cette commune le 24 juin. Groupe Info Route NC (Facebook, signalements d'habitants) : dans les premiers jours (13-16 mai), le barrage au nord de Bourail était décrit comme filtrant et pacifique, avec une circulation libre vers le sud. LNC le situe au carrefour de la route de Houaïlou, dans le secteur de Nandaï : des militants indépendantistes, rejoints par plusieurs dizaines de véhicules venus de Houaïlou, jusqu'à 300 personnes. Les affrontements des 22-23 juin ont repris le 24 juin ; cette nuit-là, deux entrepôts de la zone industrielle de Nandaï et deux maisons ont été incendiés et des coups de feu ont été échangés. La circulation a été rétablie en fin de matinée le 25 juin.",
+"source": "La 1ère",
+"first_reported": "2024-05-14",
+"last_reported": "2024-06-25"
+}
+},
+{
+"type": "Feature",
+"id": "BAR-040",
+"geometry": {
+"type": "Point",
+"coordinates": [
+166.464,
+-22.2362
+]
+},
+"properties": {
+"id": "BAR-040",
+"name": "Avenue Bonaparte, entrance to Rivière-Salée",
+"name_fr": "Avenue Bonaparte, entrée de Rivière-Salée",
+"place": "Nouméa",
+"holder": "p",
+"exact": 0,
+"note": "Barricades lifted and controlled by gendarmes from 29 May 2024.",
+"note_fr": "Barrages levés et secteur contrôlé par les gendarmes à partir du 29 mai 2024.",
+"source": "LNC",
+"first_reported": "2024-05-14",
+"last_reported": "2024-05-29"
+}
+},
+{
+"type": "Feature",
+"id": "BAR-041",
+"geometry": {
+"type": "Point",
+"coordinates": [
+166.4648,
+-22.2702
+]
+},
+"properties": {
+"id": "BAR-041",
+"name": "Rue du 18-Juin, in front of the Tours de Magenta",
+"name_fr": "Rue du 18-Juin, devant les Tours de Magenta",
+"place": "Nouméa",
+"holder": "p",
+"exact": 0,
+"note": "Road freed on 20 May at the elders' request; filtering barricades re-formed 21 May 2024. A resident's blog saw the barricades at the Tours de Magenta put back on 22 May, a day after white flags and a clean-up. Info Route NC group (Facebook, residents' reports): on 17–21 May the street was blocked from the Magenta towers to Leader Price.",
+"note_fr": "Route libérée le 20 mai à la demande des anciens ; barrages filtrants reformés le 21 mai 2024. Le blog d'un habitant a vu les barrages des Tours de Magenta remis en place le 22 mai, un jour après des drapeaux blancs et un nettoyage. Groupe Info Route NC (Facebook, signalements d'habitants) : du 17 au 21 mai, la rue était bloquée des tours de Magenta jusqu'à Leader Price.",
+"source": "LNC",
+"first_reported": "2024-05-14",
+"last_reported": "2024-05-27"
+}
+},
+{
+"type": "Feature",
+"id": "BAR-042",
+"geometry": {
+"type": "Point",
+"coordinates": [
+166.429,
+-22.2318
+]
+},
+"properties": {
+"id": "BAR-042",
+"name": "Kaméré and Tindu, Ducos peninsula",
+"name_fr": "Kaméré et Tindu, presqu'île de Ducos",
+"place": "Nouméa",
+"holder": "p",
+"exact": 0,
+"note": "Kaméré retaken by security forces on 26 May 2024 after residents were evacuated by sea; Tindu still contested the next day. Haut-commissariat: security operation in the night of 24–25 May; obstructions and fires again on 21–24 September. A resident's blog describes Kaméré, Tindu and Logicoop as cut off for 12 days by 24 May. La 1ère (25 May): residents said the people on the Kaméré barricade, opponents of the electoral reform, were trying to calm things and were not those burning houses.",
+"note_fr": "Kaméré repris par les forces de l'ordre le 26 mai 2024 après l'évacuation d'habitants par la mer ; Tindu encore disputé le lendemain. Haut-commissariat : opération de sécurisation dans la nuit du 24 au 25 mai ; nouvelles entraves et nouveaux incendies du 21 au 24 septembre. Le blog d'un habitant décrit Kaméré, Tindu et Logicoop comme coupés du reste depuis 12 jours au 24 mai. La 1ère (25 mai) : des habitants ont déclaré que les personnes présentes sur le barrage de Kaméré, opposées à la réforme électorale, cherchaient à calmer la situation et n'étaient pas celles qui incendiaient des maisons.",
+"source": "LNC",
+"first_reported": "2024-05-14",
+"last_reported": "2024-05-27"
+}
+},
+{
+"type": "Feature",
+"id": "BAR-043",
+"geometry": {
+"type": "Point",
+"coordinates": [
+166.415,
+-22.265
+]
+},
+"properties": {
+"id": "BAR-043",
+"name": "Nouville",
+"place": "Nouméa",
+"holder": "p",
+"exact": 0,
+"note": "Centre of mobilisation, retaken by security forces on 25–26 May 2024. Haut-commissariat: access to the peninsula declared secured on 25 May. A resident's blog still described access to the clinic and the CHS as difficult on 23 May. Around 2 June squatters again blocked access to the clinique Magnin. Info Route NC group (Facebook, residents' reports): between July and September debris lay on the road opposite the CFA and the road was blocked at the Théâtre de l'Île by a large branch and bricks, then cleared. In the second half of June the Magenta–Nouville road was passable, with broken glass and rubbish at the Sénat/clinic junction and the security forces present. Angleviel's book has private firms' staff with tractors and trucks clearing the Nouville roadblock under escort on 24 May, with its occupants saying they would rebuild it.",
+"note_fr": "Foyer de mobilisation, repris par les forces de l'ordre les 25-26 mai 2024. Haut-commissariat : accès à la presqu'île déclaré sécurisé le 25 mai. Le blog d'un habitant décrivait encore l'accès à la clinique et au CHS comme difficile le 23 mai. Vers le 2 juin, des squatteurs ont de nouveau bloqué l'accès à la clinique Magnin. Groupe Info Route NC (Facebook, signalements d'habitants) : entre juillet et septembre, des débris jonchaient la route en face du CFA et la route a été bloquée au niveau du Théâtre de l'Île par une grosse branche et des briques, puis dégagée. Dans la seconde quinzaine de juin, la route Magenta-Nouville était praticable, avec du verre brisé et des détritus au carrefour Sénat/clinique et la présence des forces de l'ordre. Selon le livre d'Angleviel, le personnel d'entreprises privées, avec des tracteurs et des camions, a dégagé sous escorte le barrage de Nouville le 24 mai, ses occupants affirmant qu'ils le reconstruiraient.",
+"source": "LNC / Angleviel, Nouvelle-Calédonie 2025",
+"first_reported": "2024-05-14",
+"last_reported": "2024-06-02"
+}
+},
+{
+"type": "Feature",
+"id": "BAR-044",
+"geometry": {
+"type": "Point",
+"coordinates": [
+166.442,
+-22.1995
+]
+},
+"properties": {
+"id": "BAR-044",
+"name": "Apogoti",
+"place": "Dumbéa",
+"holder": "p",
+"exact": 0,
+"note": "Roadblocks from 14 May; still listed as a sensitive point on 17 and 31 May 2024. Still blocked on 24 May according to a resident's blog. Info Route NC group (Facebook, residents' reports): the Apogoti bridge and the northbound exit ramp were blocked in the first days. Between 29 May and 5 June the expressway was repeatedly blocked at the bridge in one or both directions, by activists and at times by the security forces; in mid-June debris and iron bars lay on the road opposite the vet clinic; in the second half of June a barricade and fire were again reported on the expressway.",
+"note_fr": "Barrages à partir du 14 mai ; toujours répertorié comme point sensible les 17 et 31 mai 2024. Toujours bloqué le 24 mai selon le blog d'un habitant. Groupe Info Route NC (Facebook, signalements d'habitants) : le pont d'Apogoti et la bretelle de sortie en direction du nord étaient bloqués dans les premiers jours. Entre le 29 mai et le 5 juin, la voie express a été bloquée à plusieurs reprises au niveau du pont, dans un sens ou dans les deux, par des militants et parfois par les forces de l'ordre ; à la mi-juin, des débris et des barres de fer jonchaient la route en face de la clinique vétérinaire ; dans la seconde quinzaine de juin, une barricade et un feu ont de nouveau été signalés sur la voie express.",
+"source": "LNC",
+"first_reported": "2024-05-14",
+"last_reported": "2024-06-30"
+}
+},
+{
+"type": "Feature",
+"id": "BAR-045",
+"geometry": {
+"type": "Point",
+"coordinates": [
+166.5662,
+-22.2626
+]
+},
+"properties": {
+"id": "BAR-045",
+"name": "RP1 at La Briqueterie",
+"name_fr": "RP1 à La Briqueterie",
+"place": "Mont-Dore",
+"holder": "p",
+"exact": 0,
+"note": "About a kilometre of road blocked by independence activists. Residents in the Info route du Mont-Dore group reported it tenser in the week of 6–14 June and, in the following week, a barricade running from La Briqueterie to the Col-Barrau roundabout. In the week of 15–23 June it was said to alternate one hour blocked and one hour filtering, and one post said both entrances were blocked and nobody passed.",
+"note_fr": "Environ un kilomètre de route bloqué par des militants indépendantistes. Des habitants du groupe Info route du Mont-Dore l'ont signalé comme plus tendu dans la semaine du 6 au 14 juin et, la semaine suivante, ont signalé un barrage s'étendant de La Briqueterie au rond-point du Col-Barrau. Dans la semaine du 15 au 23 juin, il aurait alterné une heure de blocage et une heure de filtrage, et une publication indiquait que les deux entrées étaient bloquées et que personne ne passait.",
+"source": "LNC",
+"first_reported": "2024-05-14",
+"last_reported": "2024-06-23"
+}
+},
+{
+"type": "Feature",
+"id": "BAR-046",
+"geometry": {
+"type": "Point",
+"coordinates": [
+166.2227,
+-22.0128
+]
+},
+"properties": {
+"id": "BAR-046",
+"name": "Tontouta roundabout and Païta village entrances",
+"name_fr": "Rond-point de Tontouta et entrées du village de Païta",
+"place": "Païta",
+"holder": "p",
+"exact": 0,
+"note": "Roadblocks held by activists from 14 May 2024.",
+"note_fr": "Barrages tenus par des militants à partir du 14 mai 2024.",
+"source": "LNC",
+"first_reported": "2024-05-14",
+"last_reported": "2024-05-19"
+}
+},
+{
+"type": "Feature",
+"id": "BAR-047",
+"geometry": {
+"type": "Point",
+"coordinates": [
+166.4452,
+-22.2625
+]
+},
+"properties": {
+"id": "BAR-047",
+"name": "Vallée-du-Tir",
+"place": "Nouméa",
+"holder": "r",
+"exact": 0,
+"note": "Neighbourhood watch barricades, July 2024. Haut-commissariat: security operation on 22 May, barricades cleared in the night of 26–27 May. A resident's diary disagrees for May–August: it says the valley's barricades were held by protesters and that residents put up none.",
+"note_fr": "Barrages de voisins vigilants, juillet 2024. Haut-commissariat : opération de sécurisation le 22 mai, barrages dégagés dans la nuit du 26 au 27 mai. Le journal d'un habitant dit le contraire pour la période de mai à août : il indique que les barrages de la vallée étaient tenus par des militants indépendantistes et que les riverains n'en ont érigé aucun.",
+"source": "LNC / Nebois, Vivre en cendres",
+"first_reported": "2024-07-15",
+"last_reported": "2024-07-25"
+}
+},
+{
+"type": "Feature",
+"id": "BAR-048",
+"geometry": {
+"type": "Point",
+"coordinates": [
+166.4565,
+-22.25
+]
+},
+"properties": {
+"id": "BAR-048",
+"name": "Montravel",
+"place": "Nouméa",
+"holder": "u",
+"exact": 0,
+"note": "Among the sectors where about 25 barricades were cleared overnight 26–27 May 2024. Haut-commissariat: barricades cleared in the night of 26–27 May; obstructions again on 21–22 September. Info Route NC group (Facebook, residents' reports): in the first days a filtering roadblock stood on rue Pierre-Lenquette and Montravel was described as firmly blocked; in the week of 22–28 May the security forces closed the Rivière-Salée and Montravel roundabouts to clear them.",
+"note_fr": "Parmi les secteurs où environ 25 barrages ont été dégagés dans la nuit du 26 au 27 mai 2024. Haut-commissariat : barrages dégagés dans la nuit du 26 au 27 mai ; nouvelles entraves les 21-22 septembre. Groupe Info Route NC (Facebook, signalements d'habitants) : dans les premiers jours, un barrage filtrant se tenait rue Pierre-Lenquette et Montravel était décrit comme solidement bloqué ; dans la semaine du 22 au 28 mai, les forces de l'ordre ont fermé les ronds-points de Rivière-Salée et de Montravel pour les dégager.",
+"source": "LNC",
+"first_reported": "2024-05-14",
+"last_reported": "2024-05-28"
+}
+},
+{
+"type": "Feature",
+"id": "BAR-049",
+"geometry": {
+"type": "Point",
+"coordinates": [
+166.4722,
+-22.2412
+]
+},
+"properties": {
+"id": "BAR-049",
+"name": "PK6 on the RT1",
+"name_fr": "PK6 sur la RT1",
+"place": "Nouméa",
+"holder": "u",
+"exact": 0,
+"note": "Barricades still up on 19 May 2024, with white flags and peace messages. Haut-commissariat: obstructions again in the night of 21–22 September.",
+"note_fr": "Barrages toujours en place le 19 mai 2024, avec des drapeaux blancs et des messages de paix. Haut-commissariat : nouvelles entraves dans la nuit du 21 au 22 septembre.",
+"source": "LNC",
+"first_reported": "2024-05-15",
+"last_reported": "2024-05-19"
+}
+},
+{
+"type": "Feature",
+"id": "BAR-050",
+"geometry": {
+"type": "Point",
+"coordinates": [
+166.447,
+-22.2375
+]
+},
+"properties": {
+"id": "BAR-050",
+"name": "Ducos business and residential streets",
+"name_fr": "Rues commerçantes et résidentielles de Ducos",
+"place": "Nouméa",
+"holder": "r",
+"exact": 0,
+"note": "Residents and employees barricaded the entrance of each street and kept day and night watches, coordinated through a Facebook group (reported 23 May 2024). Info Route NC group (Facebook, residents' reports): in the first days (13–16 May) residents called for help at the Col de Numbo, where armed men had forced their roadblock.",
+"note_fr": "Des riverains et des salariés ont barricadé l'entrée de chaque rue et assuré des gardes jour et nuit, coordonnées par un groupe Facebook (rapporté le 23 mai 2024). Groupe Info Route NC (Facebook, signalements d'habitants) : dans les premiers jours (13-16 mai), des riverains ont appelé à l'aide au Col de Numbo, où des hommes armés avaient forcé leur barrage.",
+"source": "La Voix du Caillou",
+"first_reported": "2024-05-20",
+"last_reported": "2024-05-30"
+}
+},
+{
+"type": "Feature",
+"id": "BAR-051",
+"geometry": {
+"type": "Point",
+"coordinates": [
+166.44896,
+-22.24672
+]
+},
+"properties": {
+"id": "BAR-051",
+"name": "Plexus, entrance of Ducos",
+"name_fr": "Plexus, entrée de Ducos",
+"place": "Nouméa",
+"holder": "u",
+"exact": 0,
+"note": "Barricades cleared by security forces on 22 May 2024. Info Route NC group (Facebook, residents' reports): on the afternoon before the state of emergency was lifted (27 May) every roundabout in Ducos was reported blocked.",
+"note_fr": "Barrages dégagés par les forces de l'ordre le 22 mai 2024. Groupe Info Route NC (Facebook, signalements d'habitants) : l'après-midi précédant la levée de l'état d'urgence (27 mai), tous les ronds-points de Ducos étaient signalés bloqués.",
+"source": "DNC",
+"first_reported": "2024-05-14",
+"last_reported": "2024-05-27"
+}
+},
+{
+"type": "Feature",
+"id": "BAR-052",
+"geometry": {
+"type": "Point",
+"coordinates": [
+166.337,
+-22.1298
+]
+},
+"properties": {
+"id": "BAR-052",
+"name": "Échangeur nord de Païta",
+"place": "Païta",
+"holder": "u",
+"exact": 0,
+"note": "Cleared almost daily and rebuilt from late May to early June; a hotspot again in late June. Location assumed to be the Littoral–Ondémia interchange. Info Route NC group (Facebook, residents' reports): between 29 May and 5 June the Païta-village roundabout, the north expressway exit and the road at Jean-XXIII were reported blocked; in mid-June the north exit was closed with the security forces present; in the second half of June Païta was described as closed on all sides, with activists holding the bridge at the north exit. In the week of 6–14 June one post said traffic passed under the bridge at 10:15, with the road still dirty and many people standing at the coastal-road roundabout.",
+"note_fr": "Dégagé presque quotidiennement et reconstruit de fin mai à début juin ; de nouveau un point chaud fin juin. Emplacement supposé être l'échangeur Littoral-Ondémia. Groupe Info Route NC (Facebook, signalements d'habitants) : entre le 29 mai et le 5 juin, le rond-point du village de Païta, la sortie nord de la voie express et la route au niveau de Jean-XXIII étaient signalés bloqués ; à la mi-juin, la sortie nord était fermée, en présence des forces de l'ordre ; dans la seconde quinzaine de juin, Païta était décrite comme fermée de tous côtés, des militants tenant le pont à la sortie nord. Dans la semaine du 6 au 14 juin, une publication indiquait que la circulation passait sous le pont à 10 h 15, la route étant encore sale et de nombreuses personnes se tenant au rond-point de la route du littoral.",
+"source": "La Voix du Caillou / DNC",
+"first_reported": "2024-05-23",
+"last_reported": "2024-06-28"
+}
+},
+{
+"type": "Feature",
+"id": "BAR-053",
+"geometry": {
+"type": "Point",
+"coordinates": [
+166.3205,
+-22.1504
+]
+},
+"properties": {
+"id": "BAR-053",
+"name": "Route du littoral at N'Dé",
+"name_fr": "Route du littoral à N'Dé",
+"place": "Païta",
+"holder": "u",
+"exact": 0,
+"note": "Filtering barriers; a rioter was hit by birdshot in a clash at a barrier on the night of 1–2 June 2024.",
+"note_fr": "Barrières filtrantes ; un émeutier a été touché par de la grenaille lors d'un affrontement à une barrière dans la nuit du 1er au 2 juin 2024.",
+"source": "La Voix du Caillou",
+"first_reported": "2024-06-01",
+"last_reported": "2024-06-03"
+}
+},
+{
+"type": "Feature",
+"id": "BAR-054",
+"geometry": {
+"type": "Point",
+"coordinates": [
+166.36041,
+-22.12605
+]
+},
+"properties": {
+"id": "BAR-054",
+"name": "Rond-point de Karikouié",
+"place": "Païta",
+"holder": "u",
+"exact": 0,
+"note": "Described as one of the more violent points in late June 2024.",
+"note_fr": "Décrit comme l'un des points les plus violents fin juin 2024.",
+"source": "DNC",
+"first_reported": "2024-06-22",
+"last_reported": "2024-06-28"
+}
+},
+{
+"type": "Feature",
+"id": "BAR-055",
+"geometry": {
+"type": "Point",
+"coordinates": [
+166.38408,
+-22.13234
+]
+},
+"properties": {
+"id": "BAR-055",
+"name": "Rond-point de Nogouta",
+"place": "Païta",
+"holder": "u",
+"exact": 0,
+"note": "Active from 22 June 2024.",
+"note_fr": "Actif à partir du 22 juin 2024.",
+"source": "DNC",
+"first_reported": "2024-06-22",
+"last_reported": "2024-06-28"
+}
+},
+{
+"type": "Feature",
+"id": "BAR-056",
+"geometry": {
+"type": "Point",
+"coordinates": [
+166.3722,
+-22.1225
+]
+},
+"properties": {
+"id": "BAR-056",
+"name": "Scheffleras, route du Mont-Mou",
+"place": "Païta",
+"holder": "u",
+"exact": 0,
+"note": "Hotspot in late June 2024.",
+"note_fr": "Point chaud fin juin 2024.",
+"source": "DNC",
+"first_reported": "2024-06-22",
+"last_reported": "2024-06-28"
+}
+},
+{
+"type": "Feature",
+"id": "BAR-057",
+"geometry": {
+"type": "Point",
+"coordinates": [
+166.3495,
+-22.1297
+]
+},
+"properties": {
+"id": "BAR-057",
+"name": "Ligne droite d'Ondémia",
+"place": "Païta",
+"holder": "r",
+"exact": 0,
+"note": "Watched by local residents from 22 June 2024.",
+"note_fr": "Surveillée par des riverains à partir du 22 juin 2024.",
+"source": "DNC",
+"first_reported": "2024-06-22",
+"last_reported": "2024-06-28"
+}
+},
+{
+"type": "Feature",
+"id": "BAR-058",
+"geometry": {
+"type": "Point",
+"coordinates": [
+166.38661,
+-22.16319
+]
+},
+"properties": {
+"id": "BAR-058",
+"name": "Entrance to Savannah-sur-Mer",
+"name_fr": "Entrée de Savannah-sur-Mer",
+"place": "Païta",
+"holder": "r",
+"exact": 0,
+"note": "Entrance watched by residents wearing badges in late June 2024. Other Païta estates (Arboréa, Nouré, Niaouli, Beauvallon, Val Boisé) were watched in the same way.",
+"note_fr": "Entrée surveillée par des riverains portant des badges fin juin 2024. D'autres lotissements de Païta (Arboréa, Nouré, Niaouli, Beauvallon, Val Boisé) étaient surveillés de la même manière.",
+"source": "DNC",
+"first_reported": "2024-06-22",
+"last_reported": "2024-06-28"
+}
+},
+{
+"type": "Feature",
+"id": "BAR-059",
+"geometry": {
+"type": "Point",
+"coordinates": [
+166.2613,
+-22.0635
+]
+},
+"properties": {
+"id": "BAR-059",
+"name": "Bangou and Saint-Laurent",
+"name_fr": "Bangou et Saint-Laurent",
+"place": "Païta",
+"holder": "u",
+"exact": 0,
+"note": "Road blocked in late June 2024, north of the Col de la Pirogue.",
+"note_fr": "Route bloquée fin juin 2024, au nord du Col de la Pirogue.",
+"source": "DNC",
+"first_reported": "2024-06-22",
+"last_reported": "2024-06-28"
+}
+},
+{
+"type": "Feature",
+"id": "BAR-060",
+"geometry": {
+"type": "Point",
+"coordinates": [
+166.48867,
+-22.22769
+]
+},
+"properties": {
+"id": "BAR-060",
+"name": "Rond-point de la Petite Normandie",
+"place": "Parc d'activité de la Yahoué, Normandie, Nouméa",
+"holder": "p",
+"exact": 1,
+"note": "From late morning on 13 May a crowd, some with FLNKS flags, blocked the roundabout and road with pallets, tyres and car wrecks (court judgment). Normandie barricades were cleared in the night of 26–27 May. Info route du Mont-Dore group (Facebook): between 13 and 16 May 2024 residents reported men at the roundabout by the Collège de Normandie blocking the way to Robinson, with fires, burning trees laid across the road and insults, while other directions still passed. Info Route NC group (Facebook, residents' reports): in the week of 6–14 June the road was reported blocked at the Normandie roundabout beside the burned laboratory. Hamid Mokaddem's diary follows this roadblock from inside: from about 20 May neighbourhood elders with CCAT, USTKE and party activists ran it as a filtering roadblock and camp under a Kanaky flag, with rules against alcohol and looting. Gendarmes destroyed it once before 28 May; occupants said shots were fired at it from a civilian car in the night of 25–26 May; drunk youths set up their own barricade on the expressway in the night of 31 May–1 June and two were arrested; tyres burned again after the arrests of 19 June. Police dismantled the camp in late July and it was rebuilt further inside the neighbourhood.",
+"note_fr": "À partir de la fin de matinée du 13 mai, une foule, dont certains avec des drapeaux du FLNKS, a bloqué le rond-point et la route avec des palettes, des pneus et des carcasses de voitures (jugement du tribunal). Les barrages de Normandie ont été dégagés dans la nuit du 26 au 27 mai. Groupe Info route du Mont-Dore (Facebook) : entre le 13 et le 16 mai 2024, des habitants ont signalé des hommes au rond-point près du Collège de Normandie bloquant le passage vers Robinson, avec des feux, des arbres en flammes couchés en travers de la route et des insultes, tandis que les autres directions restaient franchissables. Groupe Info Route NC (Facebook, signalements d'habitants) : dans la semaine du 6 au 14 juin, la route était signalée bloquée au rond-point de Normandie, à côté du laboratoire incendié. Le journal de Hamid Mokaddem suit ce barrage de l'intérieur : à partir du 20 mai environ, des anciens du quartier, avec des militants de la CCAT, de l'USTKE et de partis, l'ont tenu comme un barrage filtrant et un campement sous un drapeau de Kanaky, avec des règles interdisant l'alcool et le pillage. Les gendarmes l'ont détruit une fois avant le 28 mai ; ses occupants ont déclaré que des coups de feu avaient été tirés sur lui depuis une voiture civile dans la nuit du 25 au 26 mai ; des jeunes ivres ont dressé leur propre barricade sur la voie express dans la nuit du 31 mai au 1er juin et deux ont été interpellés ; des pneus ont de nouveau brûlé après les interpellations du 19 juin. La police a démantelé le campement fin juillet et il a été reconstruit plus à l'intérieur du quartier.",
+"source": "Tribunal administratif / Mokaddem, Chroniques de Kanaky",
+"first_reported": "2024-05-13",
+"last_reported": "2024-07-31"
+}
+},
+{
+"type": "Feature",
+"id": "BAR-061",
+"geometry": {
+"type": "Point",
+"coordinates": [
+166.52057,
+-22.22849
+]
+},
+"properties": {
+"id": "BAR-061",
+"name": "Boulari",
+"place": "Mont-Dore",
+"holder": "u",
+"exact": 0,
+"note": "Security forces retook control of Boulari on 27 May with six squadrons; 120 car wrecks were removed from the Médipôle–Boulari zone.",
+"note_fr": "Les forces de l'ordre ont repris le contrôle de Boulari le 27 mai avec six escadrons ; 120 carcasses de voitures ont été enlevées de la zone Médipôle-Boulari.",
+"source": "Haut-commissariat",
+"first_reported": "2024-05-27",
+"last_reported": "2024-05-27"
+}
+},
+{
+"type": "Feature",
+"id": "BAR-062",
+"geometry": {
+"type": "Point",
+"coordinates": [
+166.45462,
+-22.28916
+]
+},
+"properties": {
+"id": "BAR-062",
+"name": "Tuband",
+"place": "Nouméa",
+"holder": "u",
+"exact": 0,
+"note": "Security operation on 22 May; barricades cleared on 25, 27 and 28 May. Placed in the neighbourhood, not at a specific junction. Angleviel's book, citing La Voix du Caillou, has residents' groups and youths clashing here all afternoon on 14 May with police between them, and a first clean-up of the roundabout under police protection on 20 May.",
+"note_fr": "Opération des forces de l'ordre le 22 mai ; barrages dégagés les 25, 27 et 28 mai. Placés dans le quartier, et non à un carrefour précis. Le livre d'Angleviel, citant La Voix du Caillou, indique que des collectifs de riverains et des jeunes se sont affrontés ici tout l'après-midi du 14 mai, la police s'interposant entre eux, et qu'un premier nettoyage du rond-point a eu lieu sous protection policière le 20 mai.",
+"source": "Haut-commissariat / Angleviel, Nouvelle-Calédonie 2025",
+"first_reported": "2024-05-22",
+"last_reported": "2024-05-28"
+}
+},
+{
+"type": "Feature",
+"id": "BAR-063",
+"geometry": {
+"type": "Point",
+"coordinates": [
+166.47062,
+-22.25056
+]
+},
+"properties": {
+"id": "BAR-063",
+"name": "Foyer wallisien",
+"place": "Magenta, Nouméa",
+"holder": "u",
+"exact": 1,
+"note": "Barricades around the Wallisian and Futunian centre cleared and secured on 25 May and cleaned again on 28 May.",
+"note_fr": "Barrages autour du foyer wallisien et futunien dégagés et sécurisés le 25 mai, puis nettoyés de nouveau le 28 mai.",
+"source": "Haut-commissariat",
+"first_reported": "2024-05-25",
+"last_reported": "2024-05-28"
+}
+},
+{
+"type": "Feature",
+"id": "BAR-064",
+"geometry": {
+"type": "Point",
+"coordinates": [
+166.4447,
+-22.2857
+]
+},
+"properties": {
+"id": "BAR-064",
+"name": "Rond-point de l'Orphelinat",
+"place": "Orphelinat, Nouméa",
+"holder": "r",
+"exact": 0,
+"note": "Large, well-built barricade by the De Gaulle monument, put up over several days by residents; white flags marked 'Paix' from about 22 May. Still standing on 28 May. Described on 1 June as the first barricade protecting the whole south; on 17 August it was still not dismantled and 'ready to be used again'.",
+"note_fr": "Grand barrage solidement construit près du monument De Gaulle, érigé en plusieurs jours par des riverains ; drapeaux blancs portant l'inscription « Paix » à partir du 22 mai environ. Toujours en place le 28 mai. Décrit le 1er juin comme le premier barrage protégeant tout le sud ; le 17 août, il n'était toujours pas démonté et « prêt à resservir ».",
+"source": "Blog Une Khâgne aux antipodes",
+"first_reported": "2024-05-18",
+"last_reported": "2024-08-17"
+}
+},
+{
+"type": "Feature",
+"id": "BAR-065",
+"geometry": {
+"type": "Point",
+"coordinates": [
+166.4402,
+-22.2907
+]
+},
+"properties": {
+"id": "BAR-065",
+"name": "Side streets of Port Plaisance",
+"name_fr": "Rues adjacentes de Port Plaisance",
+"place": "Baie des Citrons / Orphelinat, Nouméa",
+"holder": "r",
+"exact": 0,
+"note": "Barricades across the side streets to keep intruders out, reported on 17 May; closed at night by residents with white flags. Placed in the neighbourhood, not at a junction. Still in place on 9 June, fewer by 30 June.",
+"note_fr": "Barrages en travers des rues adjacentes pour empêcher les intrusions, signalés le 17 mai ; fermés la nuit par des riverains avec des drapeaux blancs. Placés dans le quartier, et non à un carrefour. Toujours en place le 9 juin, moins nombreux le 30 juin.",
+"source": "Blog Une Khâgne aux antipodes",
+"first_reported": "2024-05-17",
+"last_reported": "2024-06-09"
+}
+},
+{
+"type": "Feature",
+"id": "BAR-066",
+"geometry": {
+"type": "Point",
+"coordinates": [
+166.4543,
+-22.3003
+]
+},
+"properties": {
+"id": "BAR-066",
+"name": "Side streets of Val Plaisance",
+"name_fr": "Rues adjacentes de Val Plaisance",
+"place": "Val Plaisance / Anse-Vata, Nouméa",
+"holder": "r",
+"exact": 0,
+"note": "Barricades across the side streets to keep intruders out, reported on 17 May; closed at night by residents with white flags. Placed in the neighbourhood, not at a junction. Still in place on 9 June, fewer by 30 June.",
+"note_fr": "Barrages en travers des rues adjacentes pour empêcher les intrusions, signalés le 17 mai ; fermés la nuit par des riverains avec des drapeaux blancs. Placés dans le quartier, et non à un carrefour. Toujours en place le 9 juin, moins nombreux le 30 juin.",
+"source": "Blog Une Khâgne aux antipodes",
+"first_reported": "2024-05-17",
+"last_reported": "2024-06-09"
+}
+},
+{
+"type": "Feature",
+"id": "BAR-067",
+"geometry": {
+"type": "Point",
+"coordinates": [
+166.51179,
+-22.21849
+]
+},
+"properties": {
+"id": "BAR-067",
+"name": "Robinson",
+"place": "Mont-Dore",
+"holder": "r",
+"exact": 0,
+"note": "Residents' barricades named in a blog post of 25 May, without detail. Placed in the neighbourhood. Info route du Mont-Dore group: reported blocked in the first days (13–16 May), and the Normandie roundabout blocked the way to Robinson. Info Route NC group (Facebook, residents' reports): in the week of 6–14 June the security forces were clearing the Total roundabout at Robinson; between July and September a post reported smoke and the start of a new barricade on the Robinson road.",
+"note_fr": "Barrages de riverains cités dans un billet de blog du 25 mai, sans précision. Placés dans le quartier. Groupe Info route du Mont-Dore : signalé bloqué les premiers jours (13-16 mai), et le rond-point de Normandie bloquait l'accès à Robinson. Groupe Info Route NC (Facebook, signalements de riverains) : dans la semaine du 6 au 14 juin, les forces de l'ordre dégageaient le rond-point Total à Robinson ; entre juillet et septembre, une publication a signalé de la fumée et le début d'un nouveau barrage sur la route de Robinson.",
+"source": "Blog Une Khâgne aux antipodes",
+"first_reported": "2024-05-14",
+"last_reported": null
+}
+},
+{
+"type": "Feature",
+"id": "BAR-068",
+"geometry": {
+"type": "Point",
+"coordinates": [
+166.42937,
+-22.16096
+]
+},
+"properties": {
+"id": "BAR-068",
+"name": "Nakutakoin housing estate",
+"name_fr": "Lotissement Nakutakoin",
+"place": "RT1, Dumbéa / Païta",
+"holder": "r",
+"exact": 0,
+"note": "Residents organised to defend the estate with hunting rifles from 15 May; the army arrived nearby overnight on 15–16 May.",
+"note_fr": "Des riverains se sont organisés pour défendre le lotissement avec des fusils de chasse à partir du 15 mai ; l'armée est arrivée à proximité dans la nuit du 15 au 16 mai.",
+"source": "Blog Une Khâgne aux antipodes",
+"first_reported": "2024-05-15",
+"last_reported": "2024-05-16"
+}
+},
+{
+"type": "Feature",
+"id": "BAR-069",
+"geometry": {
+"type": "Point",
+"coordinates": [
+166.56415,
+-22.26741
+]
+},
+"properties": {
+"id": "BAR-069",
+"name": "Vallon-Dore",
+"place": "Mont-Dore",
+"holder": "u",
+"exact": 0,
+"note": "Reported blocked on its east side on 23 May; no detail.",
+"note_fr": "Signalé bloqué côté est le 23 mai ; sans précision.",
+"source": "Blog Une Khâgne aux antipodes",
+"first_reported": "2024-05-23",
+"last_reported": null
+}
+},
+{
+"type": "Feature",
+"id": "BAR-070",
+"geometry": {
+"type": "Point",
+"coordinates": [
+166.4585,
+-22.2905
+]
+},
+"properties": {
+"id": "BAR-070",
+"name": "Promenade Pierre-Vernier, towards the Tuband estate",
+"name_fr": "Promenade Pierre-Vernier, vers le lotissement Tuband",
+"place": "Tuband / Sainte-Marie, Nouméa",
+"holder": "r",
+"exact": 0,
+"note": "Described on 10 June as the largest of the southern residents' barricades; another nearby was built from flower pots. Placed on the promenade, not at the junction.",
+"note_fr": "Décrit le 10 juin comme le plus grand des barrages de riverains du sud ; un autre, à proximité, était fait de pots de fleurs. Placé sur la promenade, et non au carrefour.",
+"source": "Blog Une Khâgne aux antipodes",
+"first_reported": "2024-06-10",
+"last_reported": null
+}
+},
+{
+"type": "Feature",
+"id": "BAR-071",
+"geometry": {
+"type": "Point",
+"coordinates": [
+166.061,
+-21.87
+]
+},
+"properties": {
+"id": "BAR-071",
+"name": "RT1 at the Thio turn-off",
+"name_fr": "RT1 à l'embranchement de Thio",
+"place": "Boulouparis",
+"holder": "p",
+"exact": 0,
+"note": "Barricade dismantled by gendarmes with a helicopter and GIGN around 2 June, then partly rebuilt; later clearances ended in fires. Placed near the junction. Info Route NC group (Facebook, residents' reports): a filtering roadblock stood at the Thio turn-off in the first days (13–16 May). The mayor described a filtering roadblock here on 17 May. The security forces assaulted it on 24 and 29 May, the second time pursuing people as far as the Nassirah tribe (17 arrests, three convictions); it was active again on 30 May, and on 5 June people from the roadblock clashed with gendarmes in the village. On 23 June Boulouparis was impassable in both directions.",
+"note_fr": "Barrage démonté par les gendarmes avec un hélicoptère et le GIGN vers le 2 juin, puis partiellement reconstruit ; les dégagements suivants se sont terminés par des incendies. Placé près du carrefour. Groupe Info Route NC (Facebook, signalements de riverains) : un barrage filtrant se tenait à l'embranchement de Thio les premiers jours (13-16 mai). Le maire a décrit un barrage filtrant à cet endroit le 17 mai. Les forces de l'ordre lui ont donné l'assaut les 24 et 29 mai, la seconde fois en poursuivant des personnes jusqu'à la tribu de Nassirah (17 interpellations, trois condamnations) ; il était de nouveau actif le 30 mai et, le 5 juin, des personnes venues du barrage ont affronté les gendarmes dans le village. Le 23 juin, Boulouparis était infranchissable dans les deux sens.",
+"source": "Blog Une Khâgne aux antipodes",
+"first_reported": "2024-05-14",
+"last_reported": null
+}
+},
+{
+"type": "Feature",
+"id": "BAR-072",
+"geometry": {
+"type": "Point",
+"coordinates": [
+166.21555,
+-21.61158
+]
+},
+"properties": {
+"id": "BAR-072",
+"name": "Thio",
+"place": "RP4 at the Saint-Pierre tribe, Thio",
+"place_fr": "RP4 à la tribu de Saint-Pierre, Thio",
+"holder": "u",
+"exact": 0,
+"note": "Road blocked by a construction machine; gendarmes cleared it early on 15 August and were then attacked, and a 43-year-old man was shot dead. Angleviel's book places it on the RP4 at the Saint-Pierre tribe, held by about twenty people from about 6 am. The marker is in Thio, not at the tribe.",
+"note_fr": "Route bloquée par un engin de chantier ; les gendarmes l'ont dégagée tôt le 15 août, puis ont été attaqués, et un homme de 43 ans a été tué par balle. Le livre d'Angleviel le situe sur la RP4 à la tribu de Saint-Pierre, tenu par une vingtaine de personnes à partir de 6 h environ. Le repère est à Thio, et non à la tribu.",
+"source": "Blog Une Khâgne aux antipodes / Angleviel, Nouvelle-Calédonie 2025",
+"first_reported": "2024-08-15",
+"last_reported": "2024-08-15"
+}
+},
+{
+"type": "Feature",
+"id": "BAR-073",
+"geometry": {
+"type": "Point",
+"coordinates": [
+165.0713,
+-20.91717
+]
+},
+"properties": {
+"id": "BAR-073",
+"name": "Bopope, Koné–Tiwaka road",
+"name_fr": "Bopope, route Koné-Tiwaka",
+"place": "Koné (north)",
+"place_fr": "Koné (Nord)",
+"holder": "u",
+"exact": 0,
+"note": "Barricade photographed around 20 June, built partly from looted household appliances.",
+"note_fr": "Barrage photographié vers le 20 juin, construit en partie avec des appareils électroménagers pillés.",
+"source": "Blog Une Khâgne aux antipodes",
+"first_reported": "2024-06-20",
+"last_reported": null
+}
+},
+{
+"type": "Feature",
+"id": "BAR-074",
+"geometry": {
+"type": "Point",
+"coordinates": [
+165.8285,
+-21.39604
+]
+},
+"properties": {
+"id": "BAR-074",
+"name": "Mairie de Kouaoua",
+"place": "Kouaoua (east coast)",
+"place_fr": "Kouaoua (côte Est)",
+"holder": "u",
+"exact": 1,
+"note": "Around 9 June the mayor could not reach the town hall, during incidents at the SLN mine sites.",
+"note_fr": "Vers le 9 juin, le maire ne pouvait pas accéder à la mairie, lors d'incidents sur les sites miniers de la SLN.",
+"source": "Blog Une Khâgne aux antipodes",
+"first_reported": "2024-06-09",
+"last_reported": null
+}
+},
+{
+"type": "Feature",
+"id": "BAR-075",
+"geometry": {
+"type": "Point",
+"coordinates": [
+166.56507,
+-20.59877
+]
+},
+"properties": {
+"id": "BAR-075",
+"name": "Mairie d'Ouvéa",
+"place": "Ouvéa, Loyalty Islands",
+"place_fr": "Ouvéa, îles Loyauté",
+"holder": "u",
+"exact": 1,
+"note": "Town hall reported blocked around 10 June.",
+"note_fr": "Mairie signalée bloquée vers le 10 juin.",
+"source": "Blog Une Khâgne aux antipodes",
+"first_reported": "2024-06-10",
+"last_reported": null
+}
+},
+{
+"type": "Feature",
+"id": "BAR-076",
+"geometry": {
+"type": "Point",
+"coordinates": [
+166.45737,
+-22.29611
+]
+},
+"properties": {
+"id": "BAR-076",
+"name": "Rue Michel-Kauma",
+"place": "Val Plaisance end, Nouméa",
+"place_fr": "Côté Val Plaisance, Nouméa",
+"holder": "r",
+"exact": 0,
+"note": "Residents' barricade at the Val Plaisance end of the street, reported first-hand by the map's author; no published source found. Dates are assumed from the neighbouring residents' barricades, which went up from 14 May 2024. Placed at the southern end of the street.",
+"note_fr": "Barrage de riverains à l'extrémité de la rue côté Val Plaisance, rapporté de première main par l'auteur de la carte ; aucune source publiée trouvée. Les dates sont supposées d'après les barrages de riverains voisins, érigés à partir du 14 mai 2024. Placé à l'extrémité sud de la rue.",
+"source": "Local knowledge",
+"source_fr": "Connaissance locale",
+"first_reported": "2024-05-14",
+"last_reported": null
+}
+},
+{
+"type": "Feature",
+"id": "BAR-077",
+"geometry": {
+"type": "Point",
+"coordinates": [
+166.57265,
+-22.27552
+]
+},
+"properties": {
+"id": "BAR-077",
+"name": "École des Dauphins, route de la Corniche",
+"place": "Mont-Dore Sud, Mont-Dore",
+"holder": "u",
+"exact": 0,
+"note": "A filtering roadblock was set up at 14:30 in front of the school's bus stop between 13 and 16 May 2024; fires were lit on the road but traffic passed and the school was untouched. Residents' reports in the Info route du Mont-Dore group; dates are known only to within the week searched. Info Route NC group (Facebook, residents' reports): a post in the Info Mont-Dore NC group in the second half of May says a stolen ambulance, badly damaged, was seen at the Corniche roadblock.",
+"note_fr": "Un barrage filtrant a été installé à 14 h 30 devant l'arrêt de bus de l'école entre le 13 et le 16 mai 2024 ; des feux ont été allumés sur la chaussée, mais la circulation passait et l'école n'a pas été touchée. Signalements de riverains dans le groupe Info route du Mont-Dore ; les dates ne sont connues qu'à la semaine de recherche près. Groupe Info Route NC (Facebook, signalements de riverains) : une publication dans le groupe Info Mont-Dore NC, dans la seconde quinzaine de mai, indique qu'une ambulance volée, très endommagée, a été vue au barrage de la Corniche.",
+"source": "Facebook (Info route du Mont-Dore group)",
+"source_fr": "Facebook (groupe Info route du Mont-Dore)",
+"first_reported": "2024-05-14",
+"last_reported": "2024-05-16"
+}
+},
+{
+"type": "Feature",
+"id": "BAR-078",
+"geometry": {
+"type": "Point",
+"coordinates": [
+166.6228,
+-22.2735
+]
+},
+"properties": {
+"id": "BAR-078",
+"name": "Plum roundabout (mairie annexe)",
+"name_fr": "Rond-point de Plum (mairie annexe)",
+"place": "Plum, Mont-Dore",
+"holder": "r",
+"exact": 0,
+"note": "Filtering roadblock with chicanes from the first days. By 17–21 May it opened at 06:00 and closed at 18:00, and a post said its purpose was to control who came into Plum after attempted intrusions at night. Still listed among the roadblocks in mid-June. Residents' reports in the Info route du Mont-Dore group; dates are known only to within the week searched. A post in the week of 6–14 June says the security forces had since come to the roundabout.",
+"note_fr": "Barrage filtrant avec chicanes dès les premiers jours. Vers le 17-21 mai, il ouvrait à 6 h et fermait à 18 h, et une publication indiquait qu'il avait pour but de contrôler qui entrait à Plum après des tentatives d'intrusion nocturnes. Figurait toujours parmi les barrages à la mi-juin. Signalements de riverains dans le groupe Info route du Mont-Dore ; les dates ne sont connues qu'à la semaine de recherche près. Une publication de la semaine du 6 au 14 juin indique que les forces de l'ordre étaient depuis venues au rond-point.",
+"source": "Facebook (Info route du Mont-Dore group)",
+"source_fr": "Facebook (groupe Info route du Mont-Dore)",
+"first_reported": "2024-05-14",
+"last_reported": "2024-06-23"
+}
+},
+{
+"type": "Feature",
+"id": "BAR-079",
+"geometry": {
+"type": "Point",
+"coordinates": [
+166.60878,
+-22.25127
+]
+},
+"properties": {
+"id": "BAR-079",
+"name": "Col de Plum (Plum side)",
+"name_fr": "Col de Plum (côté Plum)",
+"place": "Plum, Mont-Dore",
+"holder": "r",
+"exact": 0,
+"note": "Road blocked at the foot of the pass on the Plum side around 17–21 May 2024, to control access to Plum; drivers were sent round by Vallon-Dore. A post said there was no stone-throwing here. Still listed as a roadblock in mid-June. Residents' reports in the Info route du Mont-Dore group; dates are known only to within the week searched. In the last week of June the security forces blocked the road at the foot of the pass on the Mouirange side and at the Plum station.",
+"note_fr": "Route bloquée au pied du col côté Plum vers le 17-21 mai 2024, pour contrôler l'accès à Plum ; les automobilistes étaient déviés par Vallon-Dore. Une publication indiquait qu'il n'y avait pas de jets de pierres ici. Figurait toujours parmi les barrages à la mi-juin. Signalements de riverains dans le groupe Info route du Mont-Dore ; les dates ne sont connues qu'à la semaine de recherche près. Dans la dernière semaine de juin, les forces de l'ordre ont bloqué la route au pied du col côté Mouirange et à la station de Plum.",
+"source": "Facebook (Info route du Mont-Dore group)",
+"source_fr": "Facebook (groupe Info route du Mont-Dore)",
+"first_reported": "2024-05-17",
+"last_reported": "2024-06-30"
+}
+},
+{
+"type": "Feature",
+"id": "BAR-080",
+"geometry": {
+"type": "Point",
+"coordinates": [
+166.59124,
+-22.23804
+]
+},
+"properties": {
+"id": "BAR-080",
+"name": "Jardins de Belep",
+"place": "La Coulée, Mont-Dore",
+"holder": "u",
+"exact": 0,
+"note": "Roadblock listed with those at the Plum pass and La Briqueterie in mid-June 2024; a post in the week of 6–14 June reported the road blocked by a large fight. Two attempted carjackings were reported here on 11 June. Residents' reports in the Info route du Mont-Dore group; dates are known only to within the week searched. In the week of 15–23 June two posts said the security forces had closed the road here to clear it.",
+"note_fr": "Barrage cité avec ceux du col de Plum et de La Briqueterie à la mi-juin 2024 ; une publication de la semaine du 6 au 14 juin a signalé la route bloquée par une importante bagarre. Deux tentatives de car-jacking ont été signalées ici le 11 juin. Signalements de riverains dans le groupe Info route du Mont-Dore ; les dates ne sont connues qu'à la semaine de recherche près. Dans la semaine du 15 au 23 juin, deux publications indiquaient que les forces de l'ordre avaient fermé la route ici pour la dégager.",
+"source": "Facebook (Info route du Mont-Dore group)",
+"source_fr": "Facebook (groupe Info route du Mont-Dore)",
+"first_reported": "2024-06-11",
+"last_reported": "2024-06-23"
+}
+},
+{
+"type": "Feature",
+"id": "BAR-081",
+"geometry": {
+"type": "Point",
+"coordinates": [
+166.4886,
+-22.2212
+]
+},
+"properties": {
+"id": "BAR-081",
+"name": "Korail roundabout, Pont-des-Français",
+"name_fr": "Rond-point Korail, Pont-des-Français",
+"place": "Pont-des-Français, Mont-Dore",
+"holder": "u",
+"exact": 0,
+"note": "A post in the Info Route NC group in the first days (13–16 May 2024) warned of a roadblock at the Korail roundabout held by about thirty people carrying sabres and hammers. Residents' unverified report; placed at the roundabout by the shopping centre.",
+"note_fr": "Une publication dans le groupe Info Route NC, les premiers jours (13-16 mai 2024), mettait en garde contre un barrage au rond-point Korail tenu par une trentaine de personnes munies de sabres et de marteaux. Signalement de riverains non vérifié ; placé au rond-point près du centre commercial.",
+"source": "Facebook (Info Route NC group)",
+"source_fr": "Facebook (groupe Info Route NC)",
+"first_reported": "2024-05-14",
+"last_reported": "2024-05-16"
+}
+},
+{
+"type": "Feature",
+"id": "BAR-082",
+"geometry": {
+"type": "Point",
+"coordinates": [
+166.13053,
+-21.92427
+]
+},
+"properties": {
+"id": "BAR-082",
+"name": "Ouinané (RT1)",
+"place": "Boulouparis",
+"holder": "u",
+"exact": 0,
+"note": "On 17 May the mayor of Boulouparis described a filtering roadblock level with the Ouinané tribe. On 23 June burning car wrecks lay on the road, and on 26 June glass and stones, with gendarmerie armoured vehicles stationed there. Residents' posts in the Info Route NC group (Facebook) say that in late June it was blocking at 12:23 one day, turning back firefighters and a patient-transport vehicle, and passable again on 27 June; the press does not confirm that detail. Placed at the Ouinané bus stop on the RT1.",
+"note_fr": "Le 17 mai, le maire de Boulouparis a décrit un barrage filtrant à hauteur de la tribu de Ouinané. Le 23 juin, des carcasses de voitures en feu se trouvaient sur la route, et le 26 juin du verre et des pierres, avec des blindés de la gendarmerie stationnés sur place. Des publications de riverains dans le groupe Info Route NC (Facebook) indiquent que, fin juin, il était bloquant à 12 h 23 un jour, refoulant des pompiers et un véhicule de transport sanitaire, et de nouveau franchissable le 27 juin ; la presse ne confirme pas ce détail. Placé à l'arrêt de bus de Ouinané sur la RT1.",
+"source": "La Voix du Caillou / La 1ère",
+"first_reported": "2024-05-17",
+"last_reported": "2024-06-27"
+}
+},
+{
+"type": "Feature",
+"id": "BAR-083",
+"geometry": {
+"type": "Point",
+"coordinates": [
+166.01225,
+-21.85985
+]
+},
+"properties": {
+"id": "BAR-083",
+"name": "Ouitchambo (RT1)",
+"place": "Boulouparis",
+"holder": "u",
+"exact": 0,
+"note": "A small roadblock of trees appeared on 23 June and motorists cleared it themselves; on 26 June drivers still had to weave through at the tribe entrance, and a resident's post reports a lot of debris on 27 June. Placed at the Ouitchambo bus stop.",
+"note_fr": "Un petit barrage d'arbres est apparu le 23 juin et des automobilistes l'ont dégagé eux-mêmes ; le 26 juin, les conducteurs devaient encore slalomer à l'entrée de la tribu, et la publication d'un riverain signale beaucoup de débris le 27 juin. Placé à l'arrêt de bus de Ouitchambo.",
+"source": "La 1ère",
+"first_reported": "2024-06-23",
+"last_reported": "2024-06-27"
+}
+},
+{
+"type": "Feature",
+"id": "BAR-084",
+"geometry": {
+"type": "Point",
+"coordinates": [
+166.11567,
+-21.90308
+]
+},
+"properties": {
+"id": "BAR-084",
+"name": "Pont de la Ouenghi (RT1)",
+"place": "Boulouparis",
+"holder": "u",
+"exact": 1,
+"note": "A small roadblock appeared on 23 June and motorists cleared it; armoured vehicles were reported between the Ouenghi and Tomo. Single source.",
+"note_fr": "Un petit barrage est apparu le 23 juin et des automobilistes l'ont dégagé ; des blindés ont été signalés entre la Ouenghi et Tomo. Source unique.",
+"source": "La 1ère",
+"first_reported": "2024-06-23",
+"last_reported": "2024-06-23"
+}
+},
+{
+"type": "Feature",
+"id": "BAR-085",
+"geometry": {
+"type": "Point",
+"coordinates": [
+165.00951,
+-21.3061
+]
+},
+"properties": {
+"id": "BAR-085",
+"name": "Népoui turn-off (RT1)",
+"name_fr": "Embranchement de Népoui (RT1)",
+"place": "Poya",
+"holder": "p",
+"exact": 0,
+"note": "On 25–26 June many chicanes marked a CCAT roadblock at the access to the SLN mine; traffic wove through. A resident's post in the Info Route NC group (Facebook) speaks of alternating traffic every 30 minutes in late June; the press does not confirm that. Placed at the Népoui road junction.",
+"note_fr": "Les 25 et 26 juin, de nombreuses chicanes signalaient un barrage de la CCAT à l'accès à la mine de la SLN ; la circulation se faisait en slalomant. La publication d'un riverain dans le groupe Info Route NC (Facebook) évoque une circulation alternée toutes les 30 minutes fin juin ; la presse ne le confirme pas. Placé au carrefour de la route de Népoui.",
+"source": "La 1ère",
+"first_reported": "2024-06-25",
+"last_reported": "2024-06-26"
+}
+},
+{
+"type": "Feature",
+"id": "BAR-086",
+"geometry": {
+"type": "Point",
+"coordinates": [
+165.1422,
+-21.32092
+]
+},
+"properties": {
+"id": "BAR-086",
+"name": "Basse-Poya bridge",
+"name_fr": "Pont de Basse-Poya",
+"place": "Poya",
+"holder": "p",
+"exact": 0,
+"note": "On 13 August, three months into the unrest, CCAT-linked protesters and gendarmes faced each other across the bridge at the junction with the tribes; no vehicle could reach the village and tear gas was used. Clashes went on until the night of 15 August; calm returned on 16 August.",
+"note_fr": "Le 13 août, trois mois après le début des émeutes, des militants liés à la CCAT et des gendarmes se sont fait face de part et d'autre du pont, au carrefour menant aux tribus ; aucun véhicule ne pouvait rejoindre le village et du gaz lacrymogène a été utilisé. Les affrontements se sont poursuivis jusqu'à la nuit du 15 août ; le calme est revenu le 16 août.",
+"source": "La 1ère",
+"first_reported": "2024-08-13",
+"last_reported": "2024-08-15"
+}
+},
+{
+"type": "Feature",
+"id": "BAR-087",
+"geometry": {
+"type": "Point",
+"coordinates": [
+165.82818,
+-21.65147
+]
+},
+"properties": {
+"id": "BAR-087",
+"name": "La Foa–Sarraméa road",
+"name_fr": "Route La Foa-Sarraméa",
+"place": "La Foa / Sarraméa",
+"holder": "u",
+"exact": 0,
+"note": "On 25–26 June drivers were diverted by Sarraméa and had to weave between obstacles for several kilometres. Single source. Placed at the Sarraméa bridge on the RP5; the exact stretch is not stated.",
+"note_fr": "Les 25 et 26 juin, les automobilistes étaient déviés par Sarraméa et devaient slalomer entre des obstacles sur plusieurs kilomètres. Source unique. Placé au pont de Sarraméa sur la RP5 ; le tronçon exact n'est pas précisé.",
+"source": "La 1ère",
+"first_reported": "2024-06-25",
+"last_reported": "2024-06-26"
+}
+},
+{
+"type": "Feature",
+"id": "BAR-088",
+"geometry": {
+"type": "Point",
+"coordinates": [
+166.07812,
+-21.73345
+]
+},
+"properties": {
+"id": "BAR-088",
+"name": "Kouergoa, Thio–Boulouparis road",
+"name_fr": "Kouergoa, route Thio-Boulouparis",
+"place": "Boulouparis / Thio",
+"holder": "u",
+"exact": 0,
+"note": "In early August the road was strewn with felled trees and car wrecks. A car swerving round a tree hit an oncoming vehicle, most likely on 3 August, and a 57-year-old passenger died the next day; the prosecutor opened a case against whoever placed the obstacles. Placed at the Kouergoa tribe.",
+"note_fr": "Début août, la route était jonchée d'arbres abattus et de carcasses de voitures. Une voiture qui faisait un écart pour éviter un arbre a percuté un véhicule arrivant en sens inverse, très probablement le 3 août, et un passager de 57 ans est décédé le lendemain ; le procureur a ouvert une enquête contre les personnes ayant placé les obstacles. Placé à la tribu de Kouergoa.",
+"source": "La 1ère",
+"first_reported": "2024-08-03",
+"last_reported": "2024-08-03"
+}
+},
+{
+"type": "Feature",
+"id": "BAR-089",
+"geometry": {
+"type": "Point",
+"coordinates": [
+165.39925,
+-21.07003
+]
+},
+"properties": {
+"id": "BAR-089",
+"name": "Ponérihouen gendarmerie brigade",
+"name_fr": "Brigade de gendarmerie de Ponérihouen",
+"place": "Ponérihouen",
+"holder": "p",
+"exact": 1,
+"note": "After a local CCAT decision on 22 June, about 200 marchers besieged the brigade from 23 June: car wrecks were dragged across the access road, trees felled on the helicopter pad, water and power cut. The gendarmes were resupplied by air for about three weeks, until mid-July (court report of October 2024).",
+"note_fr": "Après une décision de la CCAT locale le 22 juin, environ 200 marcheurs ont assiégé la brigade à partir du 23 juin : des carcasses de voitures ont été traînées en travers de la route d'accès, des arbres abattus sur l'aire de pose d'hélicoptère, l'eau et l'électricité coupées. Les gendarmes ont été ravitaillés par les airs pendant environ trois semaines, jusqu'à la mi-juillet (compte rendu d'audience d'octobre 2024).",
+"source": "LNC",
+"first_reported": "2024-06-23",
+"last_reported": "2024-07-15"
+}
+},
+{
+"type": "Feature",
+"id": "BAR-090",
+"geometry": {
+"type": "Point",
+"coordinates": [
+166.50462,
+-22.22681
+]
+},
+"properties": {
+"id": "BAR-090",
+"name": "VDE at the La Conception roundabout",
+"name_fr": "VDE au rond-point de La Conception",
+"place": "La Conception, Mont-Dore",
+"holder": "u",
+"exact": 1,
+"note": "The expressway (VDE) between La Conception and Boulari. LNC found large stones laid on the carriageway near the roundabout, forcing drivers into the left lane, and a young man directing traffic from an office chair in the middle of the road; traffic resumed after the security forces' operation at Boulari on Sunday 26 May. Residents' posts (Facebook road groups): the roundabout was blocked in the first days; one undated post says the VDE was blocked again between Boulari and La Conception with no car getting through; in the week of 22–28 May barricades were being put back one day, and the road was passable from Tina-sur-Mer to Boulari on another.",
+"note_fr": "La voie express (VDE) entre La Conception et Boulari. LNC a constaté de grosses pierres posées sur la chaussée près du rond-point, obligeant les automobilistes à emprunter la voie de gauche, et un jeune homme réglant la circulation depuis une chaise de bureau au milieu de la route ; la circulation a repris après l'opération des forces de l'ordre à Boulari le dimanche 26 mai. Publications de riverains (groupes Facebook d'info route) : le rond-point était bloqué les premiers jours ; une publication non datée indique que la VDE était de nouveau bloquée entre Boulari et La Conception, sans qu'aucune voiture ne passe ; dans la semaine du 22 au 28 mai, des barrages étaient remis en place un jour, et la route était praticable de Tina-sur-Mer à Boulari un autre jour.",
+"source": "LNC / Facebook road groups",
+"source_fr": "LNC / groupes Facebook d'info route",
+"first_reported": "2024-05-14",
+"last_reported": "2024-05-27"
+}
+},
+{
+"type": "Feature",
+"id": "BAR-091",
+"geometry": {
+"type": "Point",
+"coordinates": [
+166.4844,
+-22.21089
+]
+},
+"properties": {
+"id": "BAR-091",
+"name": "Route de Yahoué",
+"place": "Yahoué, Mont-Dore / Dumbéa",
+"holder": "u",
+"exact": 0,
+"note": "One resident's post in the second half of June 2024 warns of barricades on the route de Yahoué that could still be passed; the exact day is not known. At other times drivers used this road as the way round the blocked RT1 at Auteuil. Not confirmed by the press. Placed mid-way along the road.",
+"note_fr": "La publication d'un riverain, dans la seconde quinzaine de juin 2024, met en garde contre des barrages sur la route de Yahoué qui restaient franchissables ; le jour exact n'est pas connu. À d'autres moments, les automobilistes empruntaient cette route pour contourner la RT1 bloquée à Auteuil. Non confirmé par la presse. Placés à mi-parcours de la route.",
+"source": "Info Route NC group (Facebook)",
+"source_fr": "Groupe Info Route NC (Facebook)",
+"first_reported": "2024-06-15",
+"last_reported": "2024-06-30"
+}
+},
+{
+"type": "Feature",
+"id": "BAR-092",
+"geometry": {
+"type": "Point",
+"coordinates": [
+166.47355,
+-22.2193
+]
+},
+"properties": {
+"id": "BAR-092",
+"name": "Avenue Paul-Émile-Victor, Koutio",
+"place": "Koutio, Dumbéa",
+"holder": "u",
+"exact": 0,
+"note": "One resident's post, most likely from the second half of June 2024: a tree across the avenue at 20:30, and stones thrown at cars as they turned round. The exact day is not known and the press does not confirm it. Placed mid-way along the avenue.",
+"note_fr": "La publication d'un riverain, très probablement de la seconde quinzaine de juin 2024 : un arbre en travers de l'avenue à 20 h 30, et des pierres lancées sur les voitures qui faisaient demi-tour. Le jour exact n'est pas connu et la presse ne le confirme pas. Placé à mi-parcours de l'avenue.",
+"source": "Info Route NC group (Facebook)",
+"source_fr": "Groupe Info Route NC (Facebook)",
+"first_reported": "2024-06-15",
+"last_reported": "2024-06-30"
+}
+},
+{
+"type": "Feature",
+"id": "BAR-093",
+"geometry": {
+"type": "Point",
+"coordinates": [
+166.447966,
+-22.260247
+]
+},
+"properties": {
+"id": "BAR-093",
+"name": "Rue Dumont-d'Urville / rue Paul-Bert",
+"place": "Vallée-du-Tir, Nouméa",
+"holder": "p",
+"exact": 1,
+"note": "A resident saw men stacking and burning tyres on rue Dumont-d'Urville around midday on 13 May; by early afternoon the valley was sealed by barricades held by masked men. On 17 May he counted about twenty across the valley, this one built on a burned car wreck; by 28 May the local CCAT group had its base under a marquee on the same street. More than 400 gendarmes and CRS cleared the valley in a few hours on 29 May, with an armoured vehicle at this corner; lighter barricades reappeared that night, and filtering barricades were still being cleared daily in July and August. He heard a violent clash here on the evening of 22 June. The diary says residents put up no barricades of their own in the valley.",
+"note_fr": "Un riverain a vu des hommes empiler et brûler des pneus rue Dumont-d'Urville vers midi le 13 mai ; en début d'après-midi, la vallée était bouclée par des barrages tenus par des hommes masqués. Le 17 mai, il en a compté une vingtaine dans la vallée, celui-ci étant construit sur une carcasse de voiture incendiée ; le 28 mai, le groupe local de la CCAT avait installé sa base sous un chapiteau dans la même rue. Plus de 400 gendarmes et CRS ont dégagé la vallée en quelques heures le 29 mai, avec un blindé à cet angle ; des barrages plus légers sont réapparus cette nuit-là, et des barrages filtrants étaient encore dégagés quotidiennement en juillet et en août. Il a entendu un violent affrontement ici dans la soirée du 22 juin. Le journal indique que les riverains n'ont érigé aucun barrage de leur côté dans la vallée.",
+"source": "Nebois, Vivre en cendres",
+"first_reported": "2024-05-13",
+"last_reported": "2024-08-12"
+}
+},
+{
+"type": "Feature",
+"id": "BAR-094",
+"geometry": {
+"type": "Point",
+"coordinates": [
+166.44463,
+-22.26022
+]
+},
+"properties": {
+"id": "BAR-094",
+"name": "Rond-point Berthelot (Mageco)",
+"place": "Vallée-du-Tir, Nouméa",
+"holder": "p",
+"exact": 1,
+"note": "The western way out of the valley. A resident's diary calls it the place where the trouble started locally, and says that from 19 May cars could leave and return here if the people on the barricade recognised the driver as a resident.",
+"note_fr": "La sortie ouest de la vallée. Le journal d'un riverain le désigne comme l'endroit où les troubles ont commencé localement, et indique qu'à partir du 19 mai les voitures pouvaient sortir et revenir par ici si les personnes présentes sur le barrage reconnaissaient le conducteur comme un riverain.",
+"source": "Nebois, Vivre en cendres",
+"first_reported": "2024-05-13",
+"last_reported": "2024-05-29"
+}
+}
+]
+}
