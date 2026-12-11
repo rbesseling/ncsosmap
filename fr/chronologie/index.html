@@ -72,12 +72,35 @@
 .prov{font-size:12px;line-height:1.4;margin:6px 0 0;padding:6px 8px;border-left:3px solid #888;background:rgba(128,128,128,.12);border-radius:3px}
 .when{font-size:12.5px;line-height:1.45;margin:6px 0 0}
 .lang{font-size:12px;margin:0 0 6px}.lang b{font-weight:700}
+/* ---- site look (matches the home page) */
+  body { font-size:16px; line-height:1.6; }
+  main { padding:34px 20px 56px; }
+  h1 { font-size:34px; line-height:1.15; margin:0 0 12px; letter-spacing:-.01em; }
+  h2 { font-size:21px; margin:40px 0 10px; }
+  h3 { font-size:16px; }
+  p { max-width:760px; }
+  .lede { font-size:18px; color:#4a5361; max-width:700px; }
+  .note { font-size:14px; max-width:760px; }
+  .when { font-size:15px; line-height:1.6; margin:0 0 12px; }
+  .prov { font-size:14px; line-height:1.55; margin:14px 0; padding:14px 18px; background:#fff; border:1px solid var(--line); border-left:1px solid var(--line); border-radius:10px; color:#4a5361; max-width:none; }
+  .card { padding:18px; }
+  .card.note { border-left:4px solid #b7791f; color:var(--ink); font-size:14.5px; }
+  .phases button { font-size:14px; padding:7px 13px; border-color:#cfc9be; }
+  .ctl { font-size:14px; }
+  .ctl button { font-size:13px; font-weight:650; padding:5px 10px; border-color:#cfc9be; }
+  .ctl button:hover, .phases button:not(.on):hover { background:#f1eee8; }
+  #side p { font-size:14px; }
+  .stat b { font-size:26px; }
+  table { font-size:14px; }
+  .tl h3 span { font-size:14px; }
+  @media (max-width:820px) { h1 { font-size:28px; } }
 </style>
 </head>
 <body>
 <nav class="site" aria-label="Navigation principale"><a class="brand" href="../"><svg width="20" height="20" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="24" fill="none" stroke="#f0883e" stroke-width="7"/><circle cx="32" cy="32" r="11" fill="#e5484d"/></svg><span>NC 2024 : la carte <small>Nouvelle-Calédonie, émeutes de 2024</small></span></a><div class="links"><a href="../carte/">Carte</a><a href="./" class="on" aria-current="page">Chronologie</a><a href="../donnees/">Données</a><a href="../a-propos/">À propos</a></div><div class="lg"><b>FR</b><a href="../../en/timeline/" lang="en" hreflang="en" title="English">EN</a></div></nav>
 <main>
-<h1>Émeutes de 2024 en Nouvelle-Calédonie : chronologie et tendances</h1>
+<p class="kicker">Nouvelle-Calédonie, émeutes de 2024</p>
+<h1>Chronologie et tendances</h1>
 <p class="lede">Ce que les sites cartographiés montrent sur le moment et le lieu où des bâtiments ont été touchés, sur la façon dont les violences se sont déplacées et sur ce qui a été visé. Réalisé à partir des mêmes données que la carte des dégâts : <span id="nAll"></span> bâtiments, <span id="nB"></span> zones de barrages et les décès recensés.</p>
 <p class="when"><b>Quand cela s’est produit.</b> Les émeutes ont commencé dans la soirée du 13 mai 2024, alors que le Parlement français débattait d’une modification du corps électoral pour les élections provinciales. Les destructions les plus graves ont eu lieu du 13 au 15 mai. L’état d’urgence a été en vigueur du 15 au 28 mai, et la réforme a été suspendue le 12 juin. Les violences ont repris à partir du 23 juin, après le transfert dans l’Hexagone de responsables indépendantistes interpellés, et se sont poursuivies par endroits jusqu’en septembre. Le couvre-feu nocturne a été levé le 2 décembre 2024.</p>
 <p class="prov"><b>Recherche indépendante en sources ouvertes.</b> Tout ce qui est présenté ici est compilé à partir d’informations accessibles au public : articles de presse, publications gouvernementales, OpenStreetMap et livres publiés, tous répertoriés dans l’<a href="../carte/">onglet Sources de la carte</a>. Il ne s’agit pas d’un document officiel et il peut contenir des erreurs ou des lacunes. <a href="../donnees/">Télécharger les données</a> (CSV et GeoJSON, licence ODbL).</p>
