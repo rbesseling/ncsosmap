@@ -432,7 +432,10 @@ $("tlPlay").onclick = ()=>{ if(timer){ stop(); return; }
   $("tlPlay").textContent="Pause";
   timer=setInterval(()=>{ const r=$("tlRange"); if(+r.value>=NDAYS-1){ stop(); return; } r.value=+r.value+1; tday=+r.value; refresh(); },450); };
 map.on("zoomend",()=>{ if(heat) refresh(); });
+// A link such as …/#q=Plexus opens the map with that search filled in and the first match shown.
+if(location.hash.startsWith("#q=")){ try{ $("q").value=decodeURIComponent(location.hash.slice(3)); }catch(e){} }
 refresh();
+if($("q").value.trim()){ const f=items.find(i=>i.el.style.display!=="none"); if(f) setTimeout(()=>f.el.click(),300); }
 // ---- tabs
 function tab(t){ [["Sites","paneSites"],["Sum","paneSum"],["Src","paneSrc"]].forEach(([k,p])=>{ $(p).hidden=k!==t; $("tab"+k).classList.toggle("on",k===t); }); }
 ["Sites","Sum","Src"].forEach(k=>$("tab"+k).onclick=()=>tab(k));

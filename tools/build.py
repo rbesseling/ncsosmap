@@ -79,7 +79,35 @@ FILES = [  # table key, French label, English label
     ('S', 'Bâtiments et sites endommagés', 'Damaged buildings and sites'), ('B', 'Barrages', 'Barricades'), ('K', 'Décès', 'Deaths'),
     ('A', 'Interpellations', 'Arrests'), ('D', 'Décompte par quartier (liste gouvernementale)', 'Counts by neighbourhood (government list)'),
     ('R', 'Sites vérifiés non endommagés', 'Sites checked and not damaged')]
-def docs(data):
+TYPES = [('retail', 'Commerces et centres commerciaux', 'Shops and shopping centres'), ('industry', 'Usines, entrepôts et ateliers', 'Factories, warehouses and workshops'),
+         ('public', 'Services publics et santé', 'Public and health services'), ('school', 'Écoles et formation', 'Schools and training'),
+         ('culture', 'Vie associative, culture et sport', 'Community, culture and sport'), ('worship', 'Lieux de culte', 'Places of worship'), ('other', 'Autre ou inconnu', 'Other or unknown')]
+FEATURED = ['Médiathèque de Rivière-Salée', 'Plexus shopping centre', 'Jacarandas / Louise-de-Greslan school complex', 'Église de Saint-Louis']  # English names, must have a photo
+MON = {'fr': 'janvier février mars avril mai juin juillet août septembre octobre novembre décembre'.split(), 'en': 'January February March April May June July August September October November December'.split()}
+def home_parts(data, F, lang):
+    """The home page's two small charts and its example sites."""
+    import html, urllib.parse, collections
+    fr = lang == 'fr'; e = html.escape; S = F['S'] if fr else data['S']
+    per = collections.Counter(r[9] for r in data['S'] if r[9]); days = ['2024-05-%02d' % d for d in range(13, 32)]; top = max(per[d] for d in days)
+    tip = (lambda d, n: '%d mai : %d' % (int(d[-2:]), n)) if fr else (lambda d, n: '%d May: %d' % (int(d[-2:]), n))
+    day = '<div class="daychart" role="img" aria-label="%s">%s</div><div class="dayaxis" aria-hidden="true">%s</div>' % (
+        e('; '.join(tip(d, per[d]) for d in days)),
+        ''.join('<div style="height:%.1f%%" title="%s">%s</div>' % (100.0 * per[d] / top, tip(d, per[d]), '<span>%d</span>' % per[d] if per[d] else '') for d in days),
+        ''.join('<span>%s</span>' % (int(d[-2:]) if int(d[-2:]) % 2 else '') for d in days))
+    cnt = collections.Counter(r[8] for r in data['S']); mx = max(cnt.values())
+    typ = '<div class="typechart">%s</div>' % ''.join('<div class="r"><span>%s</span><i style="width:%.1f%%"></i><b>%d</b></div>' % (lf if fr else le, 100.0 * cnt[k] / mx, cnt[k])
+                                                   for k, lf, le in sorted(TYPES, key=lambda t: (t[0] == 'other', -cnt[t[0]])))
+    cards = ''
+    for name in FEATURED:
+        i = next(n for n, r in enumerate(data['S']) if r[0] == name); r = S[i]; m = data['MEDIA'][name]; assert m[0] and m[4] == 'photo', name
+        y, mo, d = map(int, r[9].split('-'))
+        when = (('vers le ' if r[10] else '') + '%s %s %d' % ('1er' if d == 1 else d, MON['fr'][mo - 1], y)) if fr else (('around ' if r[10] else '') + '%d %s %d' % (d, MON['en'][mo - 1], y))
+        cards += ('<article class="f"><img src="%s" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"><div><h3>%s</h3><p>%s</p><p>%s</p>'
+                  '<small><a href="%s" target="_blank" rel="noopener">Photo%s %s ↗</a></small><a class="go" href="@MAP@#q=%s">%s</a></div></article>') % (
+            e(m[0]), e(r[0]), e(r[1]), when[0].upper() + when[1:], e(m[3]), ' :' if fr else ':', e(m[2]), urllib.parse.quote(r[0]), 'Voir sur la carte →' if fr else 'See on the map →')
+    later = sum(n for d, n in per.items() if d > '2024-05-31')
+    return {'DAYCHART': day, 'TYPECHART': typ, 'FEATURED': cards, 'N_LATER': str(later)}
+def docs(data, F):
     """Home, data and about pages, from the fragments in tools/pages/."""
     n_src = sum(len(g[2]) for g in data['SRC'])
     pts = json.dumps([[round(r[2], 4), round(r[3], 4)] for r in data['S']], separators=(',', ':'))
@@ -97,7 +125,7 @@ def docs(data):
         table = '<table><thead><tr><th>%s</th><th>%s</th><th>%s</th></tr></thead><tbody>%s</tbody></table>' % ((('Fichier', 'Lignes', 'Télécharger') if fr else ('File', 'Rows', 'Download')) + (rows,))
         for name in ('home', 'data', 'about'):
             body = rd('tools/pages/%s.%s.html' % (name, lang))
-            for k, v in {'N_BLD': num(len(data['S'])), 'N_BAR': num(len(data['B'])), 'N_SRC': num(n_src), 'N_DATED': num(sum(1 for r in data['S'] if r[9])), 'POINTS': pts, 'FILES': table}.items():
+            for k, v in {**home_parts(data, F, lang), 'N_BLD': num(len(data['S'])), 'N_BAR': num(len(data['B'])), 'N_SRC': num(n_src), 'N_DATED': num(sum(1 for r in data['S'] if r[9])), 'POINTS': pts, 'FILES': table}.items():
                 body = body.replace('@@%s@@' % k, v)
             assert '@@' not in body, name
             wr(site.PAGES[name][lang] + '/index.html', site.doc(name, lang, titles[name][lang], body))
@@ -124,7 +152,7 @@ def main():
     page('map', 'fr', fill(rd('tools/map.shell.fr.html'), F))
     geojson(data, F)
     page('timeline', 'fr', timeline(rd('tools/timeline.template.fr.html'), F['S'], F['B'], F['K'], lambda x: TL_FR.get(x, x)))
-    docs(data)
+    docs(data, F)
     # The four nc-2024-*.html files at the root are the frozen single-file originals (11 Dec 2026). Never written here.
     wr('index.html', site.redirect('fr/'))
 
