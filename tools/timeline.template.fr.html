@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Émeutes de 2024 en Nouvelle-Calédonie : chronologie et tendances</title>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<!--@HEAD@-->
 <style>
   :root { --bg:#f7f5f1; --panel:#ffffff; --ink:#1f2328; --muted:#667080; --line:#e2ded6; --accent:#0b5cad;
           --g0:#257de0; --g1:#f47230; --g2:#00b894; --g3:#f2a600; --g4:#ee7fac; }
@@ -62,13 +63,12 @@
 </style>
 </head>
 <body>
+<!--@NAV@-->
 <main>
-<p class="note"><a href="nc-2024-damage-map.fr.html">← Retour à la carte des dégâts</a></p>
-<div class="lang"><a href="nc-2024-timeline.html" lang="en" hreflang="en">English</a> · <b>Français</b></div>
 <h1>Émeutes de 2024 en Nouvelle-Calédonie : chronologie et tendances</h1>
 <p class="lede">Ce que les sites cartographiés montrent sur le moment et le lieu où des bâtiments ont été touchés, sur la façon dont les violences se sont déplacées et sur ce qui a été visé. Réalisé à partir des mêmes données que la carte des dégâts : <span id="nAll"></span> bâtiments, <span id="nB"></span> zones de barrages et les décès recensés.</p>
 <p class="when"><b>Quand cela s’est produit.</b> Les émeutes ont commencé dans la soirée du 13 mai 2024, alors que le Parlement français débattait d’une modification du corps électoral pour les élections provinciales. Les destructions les plus graves ont eu lieu du 13 au 15 mai. L’état d’urgence a été en vigueur du 15 au 28 mai, et la réforme a été suspendue le 12 juin. Les violences ont repris à partir du 23 juin, après le transfert dans l’Hexagone de responsables indépendantistes interpellés, et se sont poursuivies par endroits jusqu’en septembre. Le couvre-feu nocturne a été levé le 2 décembre 2024.</p>
-<p class="prov"><b>Recherche indépendante en sources ouvertes.</b> Tout ce qui est présenté ici est compilé à partir d’informations accessibles au public : articles de presse, publications gouvernementales, OpenStreetMap et livres publiés, tous répertoriés dans l’<a href="nc-2024-damage-map.fr.html">onglet Sources de la carte</a>. Il ne s’agit pas d’un document officiel et il peut contenir des erreurs ou des lacunes. <a href="https://github.com/rbesseling/ncsosmap/tree/main/data">Télécharger les données</a> (CSV et GeoJSON, licence ODbL).</p>
+<p class="prov"><b>Recherche indépendante en sources ouvertes.</b> Tout ce qui est présenté ici est compilé à partir d’informations accessibles au public : articles de presse, publications gouvernementales, OpenStreetMap et livres publiés, tous répertoriés dans l’<a href="@MAP@">onglet Sources de la carte</a>. Il ne s’agit pas d’un document officiel et il peut contenir des erreurs ou des lacunes. <a href="@DATA@">Télécharger les données</a> (CSV et GeoJSON, licence ODbL).</p>
 
 <div class="card note" style="max-width:none">
 <b>À lire d’abord.</b> Seuls <span id="nDated"></span> des <span id="nAll2"></span> bâtiments cartographiés portent une date, et plus de la moitié de ces dates sont approximatives (un site signalé incendié « dans les premiers jours » est classé au 14 mai). Les sites non datés sont pour la plupart des entreprises issues de la liste du gouvernement, qui ne donne aucune date. Le tableau jour par jour repose donc sur les sites que la presse a datés, ce qui favorise les bâtiments publics, les écoles et les commerces connus. Les chiffres portent sur les sites cartographiés, non sur l’ensemble des dégâts : environ 2 500 bâtiments endommagés ont été signalés au total. Les tendances ci-dessous sont ma lecture de ces données partielles, non des conclusions établies.
@@ -157,7 +157,7 @@
 <p>L’échantillon daté est réduit et inégal. La couverture de presse a été la plus dense pendant la première semaine et à Nouméa, et les journalistes n’ont pas pu accéder à plusieurs quartiers pendant des jours ; certaines dates de la première semaine sont donc le jour où un incendie a été signalé, non celui où il a été allumé. Les 199 sites non datés sont pour la plupart des entreprises privées de Ducos, Montravel et Normandie ; si leurs dates étaient connues, elles renforceraient probablement le pic de la première semaine, mais c’est une hypothèse. Les dates des barrages sont celles du premier et du dernier signalement trouvés, non le fruit d’une observation continue. L’auteur d’un incendie donné n’est connu que lorsqu’une procédure judiciaire a désigné quelqu’un. La carte en direct que la province Sud a tenue pendant les émeutes, qui aurait permis de dater bien davantage d’incendies, a été demandée mais n’a pas été obtenue.</p>
 <p class="note">Dix-sept des dates du 14 mai reposent uniquement sur une liste de sites qui a circulé ce jour-là et qui est reproduite dans le journal d’un habitant (Nebois, <i>Vivre en cendres</i>) ; elles sont signalées comme approximatives. Deux journaux (celui de Nebois, depuis Vallée-du-Tir, et celui de Mokaddem, depuis Petite Normandie) donnent à la carte sa vue la plus rapprochée de quartiers précis ; tous deux sont des témoignages personnels.</p>
 <h2>Sources du contexte politique</h2>
-<p class="note">Les sites, les barrages et les décès sont sourcés sur la <a href="nc-2024-damage-map.fr.html">carte des dégâts</a>, sous « Sources ». Les éléments de contexte de la chronologie ont été vérifiés à partir des sources suivantes :</p>
+<p class="note">Les sites, les barrages et les décès sont sourcés sur la <a href="@MAP@">carte des dégâts</a>, sous « Sources ». Les éléments de contexte de la chronologie ont été vérifiés à partir des sources suivantes :</p>
 <ul class="note">
 <li>Vote des 14-15 mai, 351 voix contre 153 : <a href="https://lcp.fr/actualites/nouvelle-caledonie-le-projet-de-loi-constitutionnelle-sur-le-degel-du-corps-electoral">LCP</a>; <a href="https://www.vie-publique.fr/loi/292831-nouvelle-caledonie-projet-de-loi-corps-electoral-et-loi-du-15-avril-2024">Vie-publique</a></li>
 <li>Couvre-feu du 14 mai : <a href="https://nouvelle-caledonie.gouv.fr/contenu/telechargement/11465/98686/file/20240514+-+CP+du+14+mai+2024+16H30.pdf">communiqué du haut-commissariat, 14 mai 2024</a></li>
@@ -171,6 +171,7 @@
 <li>24 septembre 2024 : <a href="https://www.lnc.nc/article/nouvelle-caledonie/politique/a-quoi-peut-on-s-attendre-le-24-septembre">LNC</a>; <a href="https://lepetitjournal.com/nouvelle-caledonie/actualites/la-fete-de-la-citoyennete-en-nouvelle-caledonie-fait-redouter-de-nouvelles-violences-393238">Le Petit Journal</a></li>
 </ul>
 </main>
+<!--@FOOT@-->
 <div id="tip"></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet.heat/0.2.0/leaflet-heat.js"></script>

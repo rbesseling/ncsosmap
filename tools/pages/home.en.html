@@ -1,0 +1,34 @@
+<section class="hero">
+  <div>
+    <h1>New Caledonia 2024: damage map</h1>
+    <p class="lede">Where and when buildings were burned or damaged, where the barricades stood and where people were killed during the unrest that began on 13 May 2024. Compiled from public sources.</p>
+    <div class="btns"><a class="btn" href="@MAP@">Open the map</a><a class="btn alt" href="@TIMELINE@">See the timeline</a></div>
+  </div>
+  <div class="heromap"><div id="hm"></div><a class="cover" href="@MAP@" aria-label="Open the interactive map"><span>Open the map →</span></a></div>
+</section>
+<section class="stats" aria-label="Key figures">
+  <div><b>@@N_BLD@@</b>damaged buildings and sites mapped</div>
+  <div><b>@@N_BAR@@</b>barricade areas</div>
+  <div><b>14</b>people killed by gunfire</div>
+  <div><b>@@N_SRC@@</b>sources referenced</div>
+</section>
+<h2>Explore</h2>
+<section class="cards">
+  <a class="c" href="@MAP@"><h3>Map</h3><p>Every site with its note, its source and, where known, its date. Filters by type, a day-by-day mode, a heatmap, and aerial views before and after.</p><span>Open the map →</span></a>
+  <a class="c" href="@TIMELINE@"><h3>Timeline</h3><p>How the violence moved, period by period, and what was targeted: shops, schools, public buildings, places of worship.</p><span>See the timeline →</span></a>
+  <a class="c" href="@DATA@"><h3>Data</h3><p>The full dataset as CSV and GeoJSON, with a permanent identifier for every record, under the open ODbL licence.</p><span>Download the data →</span></a>
+</section>
+<h2>In brief</h2>
+<p>The unrest began on the evening of 13 May 2024, as the French parliament debated a change to the electoral roll for provincial elections. The worst destruction came on 13–15 May. A state of emergency ran from 15 to 28 May, and the reform was suspended on 12 June. Violence flared again from 23 June, after arrested independence leaders were transferred to mainland France, and continued in places into September. The night curfew was lifted on 2 December 2024.</p>
+<div class="box caveat">
+  <p><b>Read this before using these pages.</b> This is a partial picture: about 2,500 buildings were reported damaged, and @@N_BLD@@ are shown here. Only @@N_DATED@@ carry a date, often an approximate one. It is independent research, not an official record. <a href="@ABOUT@">Method, sources and limits →</a></p>
+</div>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script>
+(function(){ if(!window.L) return; const P=@@POINTS@@;
+  const m=L.map("hm",{zoomControl:false,dragging:false,scrollWheelZoom:false,doubleClickZoom:false,boxZoom:false,keyboard:false,touchZoom:false}).setView([-22.238,166.468],12);
+  L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}",{maxZoom:19,attribution:"Esri, HERE, Garmin, © OpenStreetMap contributors"}).addTo(m);
+  P.forEach(p=>L.circleMarker(p,{radius:3.5,weight:.6,color:"#7a1010",fillColor:"#d32f2f",fillOpacity:.75,interactive:false}).addTo(m));
+})();
+</script>

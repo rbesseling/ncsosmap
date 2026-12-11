@@ -18,10 +18,15 @@ Outputs
 import re, json, math, os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from extract_strings import ROOT, COLS, strings
-import datastore
+import datastore, frame as site
 
 def rd(p): return open(os.path.join(ROOT, p), encoding='utf-8').read()
-def wr(p, t): open(os.path.join(ROOT, p), 'w', encoding='utf-8').write(t)
+def wr(p, t):
+    p = os.path.join(ROOT, p); os.makedirs(os.path.dirname(p), exist_ok=True); open(p, 'w', encoding='utf-8').write(t)
+def page(name, lang, text):
+    """Write a finished page to its folder, inside the site frame."""
+    title = re.search(r'<title>(.*?)</title>', text).group(1)
+    wr(site.PAGES[name][lang] + '/index.html', site.frame(text, name, lang, title))
 BLOCKS = ['S', 'D', 'A', 'K', 'R', 'B']; LINES = ['MEDIA', 'SRC', 'COST']
 
 def fill(shell, d):
@@ -69,11 +74,38 @@ def geojson(data, F):
             feats.append({'type': 'Feature', 'id': i, 'geometry': {'type': 'Point', 'coordinates': [r[names.index('lon')], r[names.index('lat')]]}, 'properties': p})
         wr('data/geojson/' + fn.replace('.csv', '.geojson'), json.dumps({'type': 'FeatureCollection', 'features': feats}, ensure_ascii=False, indent=0) + '\n')
 
+FILES = [  # table key, French label, English label
+    ('S', 'Bâtiments et sites endommagés', 'Damaged buildings and sites'), ('B', 'Barrages', 'Barricades'), ('K', 'Décès', 'Deaths'),
+    ('A', 'Interpellations', 'Arrests'), ('D', 'Décompte par quartier (liste gouvernementale)', 'Counts by neighbourhood (government list)'),
+    ('R', 'Sites vérifiés non endommagés', 'Sites checked and not damaged')]
+def docs(data):
+    """Home, data and about pages, from the fragments in tools/pages/."""
+    n_src = sum(len(g[2]) for g in data['SRC'])
+    pts = json.dumps([[round(r[2], 4), round(r[3], 4)] for r in data['S']], separators=(',', ':'))
+    titles = {'home': {'fr': 'Nouvelle-Calédonie 2024 : carte des dégâts des émeutes', 'en': 'New Caledonia 2024: damage map of the unrest'},
+              'data': {'fr': 'Données · Nouvelle-Calédonie 2024 : carte des dégâts', 'en': 'Data · New Caledonia 2024: damage map'},
+              'about': {'fr': 'À propos · Nouvelle-Calédonie 2024 : carte des dégâts', 'en': 'About · New Caledonia 2024: damage map'}}
+    for lang in ('fr', 'en'):
+        fr = lang == 'fr'; num = (lambda n: format(n, ',').replace(',', '\u202f')) if fr else (lambda n: format(n, ','))
+        rows = ''
+        for key, lf, le in FILES:
+            fn = datastore.T[key][0]
+            rows += '<tr><td><b>%s</b><br><code>%s</code></td><td class="n">%s</td><td class="dl"><a class="btn sm" href="@DATADIR@%s" download>CSV</a> <a class="btn sm alt" href="@DATADIR@geojson/%s" download>GeoJSON</a></td></tr>' % (lf if fr else le, fn, num(len(data[key])), fn, fn.replace('.csv', '.geojson'))
+        rows += '<tr><td><b>%s</b><br><code>sources.csv</code>, <code>source_groups.csv</code></td><td class="n">%s</td><td class="dl"><a class="btn sm" href="@DATADIR@sources.csv" download>CSV</a> <a class="btn sm alt" href="@DATADIR@source_groups.csv" download>%s</a></td></tr>' % ('Sources consultées' if fr else 'Sources consulted', num(n_src), 'Groupes' if fr else 'Groups')
+        rows += '<tr><td><b>%s</b><br><code>costs.csv</code></td><td class="n">%s</td><td class="dl"><a class="btn sm" href="@DATADIR@costs.csv" download>CSV</a></td></tr>' % ('Estimations de coût' if fr else 'Cost estimates', len(data['COST']))
+        table = '<table><thead><tr><th>%s</th><th>%s</th><th>%s</th></tr></thead><tbody>%s</tbody></table>' % ((('Fichier', 'Lignes', 'Télécharger') if fr else ('File', 'Rows', 'Download')) + (rows,))
+        for name in ('home', 'data', 'about'):
+            body = rd('tools/pages/%s.%s.html' % (name, lang))
+            for k, v in {'N_BLD': num(len(data['S'])), 'N_BAR': num(len(data['B'])), 'N_SRC': num(n_src), 'N_DATED': num(sum(1 for r in data['S'] if r[9])), 'POINTS': pts, 'FILES': table}.items():
+                body = body.replace('@@%s@@' % k, v)
+            assert '@@' not in body, name
+            wr(site.PAGES[name][lang] + '/index.html', site.doc(name, lang, titles[name][lang], body))
+
 def main():
     data = datastore.load()
     en = fill(rd('tools/map.shell.en.html'), data)
-    wr('nc-2024-damage-map.html', en)
-    wr('nc-2024-timeline.html', timeline(rd('tools/timeline.template.html'), data['S'], data['B'], data['K']))
+    page('map', 'en', en)
+    page('timeline', 'en', timeline(rd('tools/timeline.template.html'), data['S'], data['B'], data['K']))
 
     fr = json.loads(rd('tools/i18n/fr.json'))
     missing = [x for x in strings(en) if x not in fr]
@@ -88,9 +120,12 @@ def main():
     F['MEDIA'] = {t(k): [v[0], v[1], MEDIA_FR.get(v[2], v[2])] + v[3:] for k, v in data['MEDIA'].items()}
     for r in F['A']: r[5] = r[5].replace(',', '\u202f') if isinstance(r[5], str) else r[5]
     assert len(F['MEDIA']) == len(data['MEDIA'])
-    wr('nc-2024-damage-map.fr.html', fill(rd('tools/map.shell.fr.html'), F))
+    page('map', 'fr', fill(rd('tools/map.shell.fr.html'), F))
     geojson(data, F)
-    wr('nc-2024-timeline.fr.html', timeline(rd('tools/timeline.template.fr.html'), F['S'], F['B'], F['K'], lambda x: TL_FR.get(x, x)))
+    page('timeline', 'fr', timeline(rd('tools/timeline.template.fr.html'), F['S'], F['B'], F['K'], lambda x: TL_FR.get(x, x)))
+    docs(data)
+    for old, (name, lang) in site.OLD.items(): wr(old, site.redirect(site.PAGES[name][lang] + '/', lang))
+    wr('index.html', site.redirect('fr/'))
 
     print('buildings', len(data['S']), 'dated', sum(1 for r in data['S'] if r[9]), '| barricades', len(data['B']), '| deaths', len(data['K']))
     if missing:

@@ -1,0 +1,34 @@
+<section class="hero">
+  <div>
+    <h1>Nouvelle-Calédonie 2024&nbsp;: carte des dégâts</h1>
+    <p class="lede">Où et quand des bâtiments ont été incendiés ou endommagés, où se trouvaient les barrages et où des personnes ont été tuées pendant les émeutes qui ont débuté le 13 mai 2024. Établi à partir de sources publiques.</p>
+    <div class="btns"><a class="btn" href="@MAP@">Ouvrir la carte</a><a class="btn alt" href="@TIMELINE@">Voir la chronologie</a></div>
+  </div>
+  <div class="heromap"><div id="hm"></div><a class="cover" href="@MAP@" aria-label="Ouvrir la carte interactive"><span>Ouvrir la carte →</span></a></div>
+</section>
+<section class="stats" aria-label="Chiffres clés">
+  <div><b>@@N_BLD@@</b>bâtiments et sites endommagés cartographiés</div>
+  <div><b>@@N_BAR@@</b>zones de barrages</div>
+  <div><b>14</b>personnes tuées par balle</div>
+  <div><b>@@N_SRC@@</b>sources référencées</div>
+</section>
+<h2>Explorer</h2>
+<section class="cards">
+  <a class="c" href="@MAP@"><h3>Carte</h3><p>Chaque site avec sa note, sa source et, quand elle est connue, sa date. Filtres par type, mode jour par jour, carte de chaleur et vues aériennes avant et après.</p><span>Ouvrir la carte →</span></a>
+  <a class="c" href="@TIMELINE@"><h3>Chronologie</h3><p>Comment les violences se sont déplacées, période par période, et ce qui a été visé : commerces, écoles, bâtiments publics, lieux de culte.</p><span>Voir la chronologie →</span></a>
+  <a class="c" href="@DATA@"><h3>Données</h3><p>Le jeu de données complet en CSV et en GeoJSON, avec un identifiant permanent par enregistrement, sous licence ouverte ODbL.</p><span>Télécharger les données →</span></a>
+</section>
+<h2>En bref</h2>
+<p>Les émeutes ont commencé le soir du 13 mai 2024, alors que le Parlement français débattait d’une modification du corps électoral pour les élections provinciales. Les destructions les plus graves ont eu lieu du 13 au 15 mai. L’état d’urgence a été en vigueur du 15 au 28 mai, et la réforme a été suspendue le 12 juin. Les violences ont repris à partir du 23 juin, après le transfert en métropole de responsables indépendantistes interpellés, et se sont poursuivies par endroits jusqu’en septembre. Le couvre-feu nocturne a été levé le 2 décembre 2024.</p>
+<div class="box caveat">
+  <p><b>À lire avant d’utiliser ces pages.</b> C’est un tableau partiel : environ 2 500 bâtiments ont été signalés comme endommagés, et @@N_BLD@@ figurent ici. Seuls @@N_DATED@@ portent une date, souvent approximative. Il s’agit d’une recherche indépendante, pas d’un document officiel. <a href="@ABOUT@">Méthode, sources et limites →</a></p>
+</div>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script>
+(function(){ if(!window.L) return; const P=@@POINTS@@;
+  const m=L.map("hm",{zoomControl:false,dragging:false,scrollWheelZoom:false,doubleClickZoom:false,boxZoom:false,keyboard:false,touchZoom:false}).setView([-22.238,166.468],12);
+  L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}",{maxZoom:19,attribution:"Esri, HERE, Garmin, © les contributeurs d’OpenStreetMap"}).addTo(m);
+  P.forEach(p=>L.circleMarker(p,{radius:3.5,weight:.6,color:"#7a1010",fillColor:"#d32f2f",fillOpacity:.75,interactive:false}).addTo(m));
+})();
+</script>

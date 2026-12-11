@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>New Caledonia 2024 unrest: timeline and patterns</title>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<!--@HEAD@-->
 <style>
   :root { --bg:#f7f5f1; --panel:#ffffff; --ink:#1f2328; --muted:#667080; --line:#e2ded6; --accent:#0b5cad;
           --g0:#257de0; --g1:#f47230; --g2:#00b894; --g3:#f2a600; --g4:#ee7fac; }
@@ -62,13 +63,12 @@
 </style>
 </head>
 <body>
+<!--@NAV@-->
 <main>
-<p class="note"><a href="nc-2024-damage-map.html">← Back to the damage map</a></p>
-<div class="lang"><b>English</b> · <a href="nc-2024-timeline.fr.html" lang="fr" hreflang="fr">Français</a></div>
 <h1>New Caledonia 2024 unrest: timeline and patterns</h1>
 <p class="lede">What the mapped sites show about when and where buildings were hit, how the violence moved, and what was targeted. Built from the same data as the damage map: <span id="nAll"></span> buildings, <span id="nB"></span> barricade areas and the recorded deaths.</p>
 <p class="when"><b>When it happened.</b> The unrest began on the evening of 13 May 2024, as the French parliament debated a change to the electoral roll for provincial elections. The worst destruction came on 13–15 May. A state of emergency ran from 15 to 28 May, and the reform was suspended on 12 June. Violence flared again from 23 June, after arrested independence leaders were transferred to mainland France, and continued in places into September. The night curfew was lifted on 2 December 2024.</p>
-<p class="prov"><b>Independent open-source research.</b> Everything shown here is compiled from publicly available information: press reports, government publications, OpenStreetMap and published books, all listed in the <a href="nc-2024-damage-map.html">map's Sources tab</a>. It is not an official record and may contain errors or gaps. <a href="https://github.com/rbesseling/ncsosmap/tree/main/data">Download the data</a> (CSV and GeoJSON, ODbL licence).</p>
+<p class="prov"><b>Independent open-source research.</b> Everything shown here is compiled from publicly available information: press reports, government publications, OpenStreetMap and published books, all listed in the <a href="@MAP@">map's Sources tab</a>. It is not an official record and may contain errors or gaps. <a href="@DATA@">Download the data</a> (CSV and GeoJSON, ODbL licence).</p>
 
 <div class="card note" style="max-width:none">
 <b>Read this first.</b> Only <span id="nDated"></span> of the <span id="nAll2"></span> mapped buildings carry a date, and more than half of those dates are approximate (a site reported burned "in the first days" is filed under 14 May). The undated sites are mostly businesses from the government's list, which gives no dates. So the day-by-day picture rests on the sites the press dated, which favours public buildings, schools and well-known shops. Counts are mapped sites, not all damage: about 2,500 buildings were reported damaged in total. The patterns below are my reading of this partial data, not established findings.
@@ -157,7 +157,7 @@
 <p>The dated sample is small and uneven. Press coverage was densest in the first week and in Nouméa, and journalists could not reach several districts for days, so some first-week dates are the day a fire was reported, not the day it was set. The 199 undated sites are mostly private businesses in Ducos, Montravel and Normandie; if their dates were known they would probably strengthen the first-week peak, but that is an assumption. Barricade dates are the first and last reports found, not continuous observation. Who set a given fire is known only where a court case has named someone. The live map that province Sud ran during the riots, which would have dated many more fires, has been requested but not obtained.</p>
 <p class="note">Seventeen of the 14 May dates rest only on a list of sites that circulated that day and is reproduced in a resident's diary (Nebois, <i>Vivre en cendres</i>); they are marked approximate. Two diaries (Nebois from Vallée-du-Tir, Mokaddem from Petite Normandie) give the map its closest view of single neighbourhoods; both are personal testimony.</p>
 <h2>Sources for the political context</h2>
-<p class="note">Sites, barricades and deaths are sourced on the <a href="nc-2024-damage-map.html">damage map</a> under "Sources". The context statements in the timeline were checked against these:</p>
+<p class="note">Sites, barricades and deaths are sourced on the <a href="@MAP@">damage map</a> under "Sources". The context statements in the timeline were checked against these:</p>
 <ul class="note">
 <li>Vote of 14–15 May, 351 to 153: <a href="https://lcp.fr/actualites/nouvelle-caledonie-le-projet-de-loi-constitutionnelle-sur-le-degel-du-corps-electoral">LCP</a>; <a href="https://www.vie-publique.fr/loi/292831-nouvelle-caledonie-projet-de-loi-corps-electoral-et-loi-du-15-avril-2024">Vie-publique</a></li>
 <li>Curfew of 14 May: <a href="https://nouvelle-caledonie.gouv.fr/contenu/telechargement/11465/98686/file/20240514+-+CP+du+14+mai+2024+16H30.pdf">haut-commissariat communiqué, 14 May 2024</a></li>
@@ -171,6 +171,7 @@
 <li>24 September 2024: <a href="https://www.lnc.nc/article/nouvelle-caledonie/politique/a-quoi-peut-on-s-attendre-le-24-septembre">LNC</a>; <a href="https://lepetitjournal.com/nouvelle-caledonie/actualites/la-fete-de-la-citoyennete-en-nouvelle-caledonie-fait-redouter-de-nouvelles-violences-393238">Le Petit Journal</a></li>
 </ul>
 </main>
+<!--@FOOT@-->
 <div id="tip"></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet.heat/0.2.0/leaflet-heat.js"></script>
