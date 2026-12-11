@@ -106,7 +106,9 @@ def home_parts(data, F, lang):
                   '<small><a href="%s" target="_blank" rel="noopener">Photo%s %s ↗</a></small><a class="go" href="@MAP@#q=%s">%s</a></div></article>') % (
             e(m[0]), e(r[0]), e(r[1]), when[0].upper() + when[1:], e(m[3]), ' :' if fr else ':', e(m[2]), urllib.parse.quote(r[0]), 'Voir sur la carte →' if fr else 'See on the map →')
     later = sum(n for d, n in per.items() if d > '2024-05-31')
-    return {'DAYCHART': day, 'TYPECHART': typ, 'FEATURED': cards, 'N_LATER': str(later)}
+    n = len(data['S']); dated = sum(1 for r in data['S'] if r[9]); miss = int(round((2500 - n) / 100.0) * 100)
+    return {'DAYCHART': day, 'TYPECHART': typ, 'FEATURED': cards, 'N_LATER': str(later), 'PCT': str(round(100.0 * n / 2500)),
+            'N_MISS': format(miss, ',').replace(',', '\u202f' if fr else ','), 'N_UNDATED': str(n - dated)}
 def docs(data, F):
     """Home, data and about pages, from the fragments in tools/pages/."""
     n_src = sum(len(g[2]) for g in data['SRC'])

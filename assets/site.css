@@ -97,3 +97,6 @@ body.doc * { box-sizing:border-box; }
 .dates li::before { content:""; position:absolute; top:-8px; left:0; width:13px; height:13px; border-radius:50%; background:#fff; border:3px solid #1f2328; }
 .dates li b { display:block; color:#1f2328; font-size:15px; margin-bottom:2px; }
 @media (max-width:900px) { .two { grid-template-columns:1fr; } .feat { grid-template-columns:1fr 1fr; } .dates { grid-template-columns:1fr; border-top:0; border-left:3px solid #1f2328; } .dates li { padding:0 0 14px 18px; } .dates li::before { top:4px; left:-8px; } }
+.stats small { display:block; margin-top:8px; font-size:12.5px; line-height:1.4; color:#8a93a0; }
+.stats .cov { display:block; height:6px; border-radius:3px; background:#e6e2da; margin:9px 0 0; overflow:hidden; }
+.stats .cov i { display:block; height:100%; background:#c62828; border-radius:3px; }
