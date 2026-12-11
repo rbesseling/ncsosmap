@@ -26,6 +26,7 @@ def wr(p, t):
 def page(name, lang, text):
     """Write a finished page to its folder, inside the site frame."""
     title = re.search(r'<title>(.*?)</title>', text).group(1)
+    text = text.replace('@@N@@', str(len(datastore.read_table('S'))))
     wr(site.PAGES[name][lang] + '/index.html', site.frame(text, name, lang, title))
 BLOCKS = ['S', 'D', 'A', 'K', 'R', 'B']; LINES = ['MEDIA', 'SRC', 'COST']
 
