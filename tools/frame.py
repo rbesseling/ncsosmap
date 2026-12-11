@@ -13,12 +13,12 @@ PAGES = {  # page -> language -> folder (each holds an index.html)
 OLD = {'nc-2024-damage-map.html': ('map', 'en'), 'nc-2024-damage-map.fr.html': ('map', 'fr'),
        'nc-2024-timeline.html': ('timeline', 'en'), 'nc-2024-timeline.fr.html': ('timeline', 'fr')}
 T = {
- 'fr': dict(brand='Nouvelle-Calédonie 2024', tag='carte des dégâts', map='Carte', timeline='Chronologie', data='Données', about='À propos', home='Accueil',
+ 'fr': dict(brand='NC 2024\u00a0: la carte', tag='Nouvelle-Calédonie, émeutes de 2024', map='Carte', timeline='Chronologie', data='Données', about='À propos', home='Accueil',
             other='English', me='Français', nav='Navigation principale',
             foot1="Recherche indépendante en sources ouvertes sur les émeutes qui ont débuté en Nouvelle-Calédonie le 13 mai 2024. Ce n’est pas un document officiel ; il peut comporter des erreurs ou des lacunes.",
             pages='Pages', more='Données et contact', lic='Données sous licence ODbL 1.0', fix='Signaler une erreur', code='Code et données sur GitHub', upd='Dernière mise à jour des données : ',
             desc="Carte et chronologie des bâtiments endommagés, des barrages et des morts pendant les émeutes de 2024 en Nouvelle-Calédonie, établies à partir de sources publiques. Données ouvertes."),
- 'en': dict(brand='New Caledonia 2024', tag='damage map', map='Map', timeline='Timeline', data='Data', about='About', home='Home',
+ 'en': dict(brand='NC 2024: the map', tag='New Caledonia, 2024 unrest', map='Map', timeline='Timeline', data='Data', about='About', home='Home',
             other='Français', me='English', nav='Main navigation',
             foot1='Independent open-source research on the unrest that began in New Caledonia on 13 May 2024. It is not an official record and may contain errors or gaps.',
             pages='Pages', more='Data and contact', lic='Data licensed under ODbL 1.0', fix='Report an error', code='Code and data on GitHub', upd='Data last updated: ',
@@ -54,7 +54,7 @@ def head(page, lang, title):
         '<link rel="canonical" href="%s">' % here,
         '<link rel="alternate" hreflang="%s" href="%s">' % (lang, here),
         '<link rel="alternate" hreflang="%s" href="%s">' % (o, BASE + PAGES[page][o] + '/'),
-        '<meta property="og:type" content="website">', '<meta property="og:site_name" content="%s : %s">' % (e(t['brand']), e(t['tag'])) if lang == 'fr' else '<meta property="og:site_name" content="%s: %s">' % (e(t['brand']), e(t['tag'])),
+        '<meta property="og:type" content="website">', '<meta property="og:site_name" content="%s">' % e(t['brand']),
         '<meta property="og:title" content="%s">' % e(title), '<meta property="og:description" content="%s">' % e(t['desc']),
         '<meta property="og:url" content="%s">' % here, '<meta property="og:image" content="%sassets/share.png">' % BASE,
         '<meta name="twitter:card" content="summary_large_image">'])
@@ -69,9 +69,9 @@ def nav(page, lang):
 def foot(page, lang):
     frm = PAGES[page][lang]; t = T[lang]
     li = ''.join('<li><a href="%s">%s</a></li>' % (url(p, lang, frm), t[p]) for p in ('home', 'map', 'timeline', 'data', 'about'))
-    return ('<footer class="sitefoot"><div class="in"><div><b>%s : %s</b><p>%s</p><p>%s%s</p></div><div><b>%s</b><ul>%s</ul></div>'
+    return ('<footer class="sitefoot"><div class="in"><div><b>%s</b><p>%s</p><p>%s%s</p></div><div><b>%s</b><ul>%s</ul></div>'
             '<div><b>%s</b><ul><li><a href="%s">%s</a></li><li><a href="%s/issues">%s</a></li><li><a href="%s">%s</a></li></ul></div></div></footer>') % (
-        t['brand'], t['tag'], t['foot1'], t['upd'], updated(lang), t['pages'], li, t['more'],
+        t['brand'], t['foot1'], t['upd'], updated(lang), t['pages'], li, t['more'],
         REPO + '/blob/main/data/LICENSE.md', t['lic'], REPO, t['fix'], REPO, t['code'])
 
 def links(s, page, lang):
@@ -89,5 +89,5 @@ def doc(page, lang, title, body):
     return frame('<!DOCTYPE html>\n<html lang="%s">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n<title>%s</title>\n<!--@HEAD@-->\n</head>\n<body class="doc">\n<!--@NAV@-->\n<main>\n%s\n</main>\n<!--@FOOT@-->\n</body>\n</html>\n' % (lang, html.escape(title), body), page, lang, title)
 
 def redirect(target, lang='fr'):
-    return ('<!DOCTYPE html>\n<html lang="%s"><head><meta charset="utf-8">\n<title>Nouvelle-Calédonie 2024 : carte des dégâts</title>\n<meta http-equiv="refresh" content="0; url=%s">\n'
+    return ('<!DOCTYPE html>\n<html lang="%s"><head><meta charset="utf-8">\n<title>NC 2024 : la carte</title>\n<meta http-equiv="refresh" content="0; url=%s">\n'
             '<link rel="canonical" href="%s">\n</head><body><p><a href="%s">%s</a></p></body></html>\n') % (lang, target, BASE + target, target, 'Continuer' if lang == 'fr' else 'Continue')

@@ -82,9 +82,9 @@ def docs(data):
     """Home, data and about pages, from the fragments in tools/pages/."""
     n_src = sum(len(g[2]) for g in data['SRC'])
     pts = json.dumps([[round(r[2], 4), round(r[3], 4)] for r in data['S']], separators=(',', ':'))
-    titles = {'home': {'fr': 'Nouvelle-Calédonie 2024 : carte des dégâts des émeutes', 'en': 'New Caledonia 2024: damage map of the unrest'},
-              'data': {'fr': 'Données · Nouvelle-Calédonie 2024 : carte des dégâts', 'en': 'Data · New Caledonia 2024: damage map'},
-              'about': {'fr': 'À propos · Nouvelle-Calédonie 2024 : carte des dégâts', 'en': 'About · New Caledonia 2024: damage map'}}
+    titles = {'home': {'fr': 'NC 2024 : la carte. Dégâts des émeutes de 2024 en Nouvelle-Calédonie', 'en': 'NC 2024: the map. Damage from the 2024 unrest in New Caledonia'},
+              'data': {'fr': 'Données · NC 2024 : la carte', 'en': 'Data · NC 2024: the map'},
+              'about': {'fr': 'À propos · NC 2024 : la carte', 'en': 'About · NC 2024: the map'}}
     for lang in ('fr', 'en'):
         fr = lang == 'fr'; num = (lambda n: format(n, ',').replace(',', '\u202f')) if fr else (lambda n: format(n, ','))
         rows = ''
