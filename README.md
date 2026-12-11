@@ -11,7 +11,7 @@ Each page is a single self-contained HTML file. Sources are listed in the map's 
 
 ## Data
 
-The dataset is in [`data/`](data/) as CSV files, with GeoJSON copies in `data/geojson/`. Every record has a permanent ID. See [`data/README.md`](data/README.md) for the columns, codes and limits.
+The dataset is in [`data/`](data/) as CSV files, with GeoJSON copies in `data/geojson/`. Every record has a permanent ID. See [`data/README.md`](data/README.md) for the columns, codes and limits. The dataset is licensed under the [ODbL 1.0](data/LICENSE.md); photos, source material and the page code are not covered by it.
 
 ## Editing
 

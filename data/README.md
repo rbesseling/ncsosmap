@@ -70,7 +70,9 @@ Common to most tables:
 
 Sources include press reports, official publications, the New Caledonia government's open data, the business register (RIDET), published books, public Facebook posts and OpenStreetMap. Many positions were taken from OpenStreetMap (© OpenStreetMap contributors, ODbL).
 
-No licence has been chosen for this dataset yet. Until one is, please ask before redistributing it.
+The dataset is licensed under the Open Database License (ODbL) v1.0: you may copy, adapt and share it if you credit the source and release adapted versions under the same licence. See [LICENSE.md](LICENSE.md) for the notice, what it does not cover (photos, source material, code) and the third-party terms.
+
+Suggested credit: New Caledonia 2024 unrest dataset, https://github.com/rbesseling/ncsosmap, ODbL 1.0.
 
 ## Editing
 
