@@ -1,0 +1,11 @@
+<p class="kicker">New Caledonia, 2024 unrest</p>
+<h1>The sites in pictures</h1>
+<p class="lede">@@N_PHOTOS@@ burned or damaged buildings for which the press published a photo, oldest first. Each card links to the site on the map and to the original publication.</p>
+<div class="box caveat"><p>These are the best-documented sites, not necessarily the worst hit: the press mostly photographed public buildings, schools and large shops. Photos are loaded from their publishers' sites, credited under each image, and remain their property.</p></div>
+<div class="chips" role="group" aria-label="Filter by type">@@CHIPS@@</div>
+<section class="feat gallery">@@GALLERY@@</section>
+<script>
+(function(){ const chips=[...document.querySelectorAll(".chips button")], cards=[...document.querySelectorAll(".gallery .f")];
+  chips.forEach(b=>b.onclick=()=>{ chips.forEach(c=>{ c.classList.toggle("on",c===b); c.setAttribute("aria-pressed",c===b); });
+    cards.forEach(c=>c.style.display=!b.dataset.t||c.dataset.type===b.dataset.t?"":"none"); }); })();
+</script>

@@ -82,6 +82,7 @@ FILES = [  # table key, French label, English label
 TYPES = [('retail', 'Commerces et centres commerciaux', 'Shops and shopping centres'), ('industry', 'Usines, entrepôts et ateliers', 'Factories, warehouses and workshops'),
          ('public', 'Services publics et santé', 'Public and health services'), ('school', 'Écoles et formation', 'Schools and training'),
          ('culture', 'Vie associative, culture et sport', 'Community, culture and sport'), ('worship', 'Lieux de culte', 'Places of worship'), ('other', 'Autre ou inconnu', 'Other or unknown')]
+STATUS = {'b': ('Incendié ou détruit', 'Burned or destroyed'), 'p': ('Partiellement incendié ou endommagé', 'Partly burned or damaged'), 'o': ('Ruine (OpenStreetMap)', 'Ruin (OpenStreetMap)')}
 FEATURED = ['Médiathèque de Rivière-Salée', 'Plexus shopping centre', 'Jacarandas / Louise-de-Greslan school complex', 'Église de Saint-Louis']  # English names, must have a photo
 MON = {'fr': 'janvier février mars avril mai juin juillet août septembre octobre novembre décembre'.split(), 'en': 'January February March April May June July August September October November December'.split()}
 def home_parts(data, F, lang):
@@ -97,17 +98,30 @@ def home_parts(data, F, lang):
     cnt = collections.Counter(r[8] for r in data['S']); mx = max(cnt.values())
     typ = '<div class="typechart">%s</div>' % ''.join('<div class="r"><span>%s</span><i style="width:%.1f%%"></i><b>%d</b></div>' % (lf if fr else le, 100.0 * cnt[k] / mx, cnt[k])
                                                    for k, lf, le in sorted(TYPES, key=lambda t: (t[0] == 'other', -cnt[t[0]])))
-    cards = ''
-    for name in FEATURED:
-        i = next(n for n, r in enumerate(data['S']) if r[0] == name); r = S[i]; m = data['MEDIA'][name]; assert m[0] and m[4] == 'photo', name
+    def when(r):
+        if not r[9]: return 'Date non précisée' if fr else 'Date not reported'
         y, mo, d = map(int, r[9].split('-'))
-        when = (('vers le ' if r[10] else '') + '%s %s %d' % ('1er' if d == 1 else d, MON['fr'][mo - 1], y)) if fr else (('around ' if r[10] else '') + '%d %s %d' % (d, MON['en'][mo - 1], y))
-        cards += ('<article class="f"><img src="%s" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"><div><h3>%s</h3><p>%s</p><p>%s</p>'
-                  '<small><a href="%s" target="_blank" rel="noopener">Photo%s %s ↗</a></small><a class="go" href="@MAP@#q=%s">%s</a></div></article>') % (
-            e(m[0]), e(r[0]), e(r[1]), when[0].upper() + when[1:], e(m[3]), ' :' if fr else ':', e(m[2]), urllib.parse.quote(r[0]), 'Voir sur la carte →' if fr else 'See on the map →')
+        w = (('vers le ' if r[10] else '') + '%s %s %d' % ('1er' if d == 1 else d, MON['fr'][mo - 1], y)) if fr else (('around ' if r[10] else '') + '%d %s %d' % (d, MON['en'][mo - 1], y))
+        return w[0].upper() + w[1:]
+    def card(i, note=False):
+        r = S[i]; m = data['MEDIA'][data['S'][i][0]]
+        return ('<article class="f" data-type="%s"><img src="%s" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"><div><h3>%s</h3><p>%s</p><p>%s%s</p>%s'
+                '<small><a href="%s" target="_blank" rel="noopener">Photo%s %s ↗</a></small><a class="go" href="@MAP@#q=%s">%s</a></div></article>') % (
+            r[8], e(m[0]), e(r[0]), e(r[1]), when(r), (' · ' + STATUS[r[4]][0 if fr else 1]) if note else '', '<p class="n">%s</p>' % e(r[6]) if note and r[6] else '',
+            e(m[3]), ' :' if fr else ':', e(m[2]), urllib.parse.quote(r[0]), 'Voir sur la carte →' if fr else 'See on the map →')
+    cards = ''.join(card(next(n for n, r in enumerate(data['S']) if r[0] == name)) for name in FEATURED)
+    # photo page: every building with a photo, one card per distinct photo, oldest first
+    seen = set(); pick = []
+    for i, r in sorted(enumerate(data['S']), key=lambda x: (x[1][9] or '9999', x[1][0])):
+        m = data['MEDIA'].get(r[0])
+        if m and m[0] and m[4] == 'photo' and m[0] not in seen: seen.add(m[0]); pick.append(i)
+    tc = collections.Counter(data['S'][i][8] for i in pick)
+    chips = '<button class="on" data-t="">%s <span>%d</span></button>' % ('Tous' if fr else 'All', len(pick)) + ''.join(
+        '<button data-t="%s">%s <span>%d</span></button>' % (k, lf if fr else le, tc[k]) for k, lf, le in TYPES if tc[k])
     later = sum(n for d, n in per.items() if d > '2024-05-31')
     n = len(data['S']); dated = sum(1 for r in data['S'] if r[9]); miss = int(round((2500 - n) / 100.0) * 100)
-    return {'DAYCHART': day, 'TYPECHART': typ, 'FEATURED': cards, 'N_LATER': str(later), 'PCT': str(round(100.0 * n / 2500)),
+    return {'GALLERY': ''.join(card(i, True) for i in pick), 'CHIPS': chips, 'N_PHOTOS': str(len(pick)),
+            'DAYCHART': day, 'TYPECHART': typ, 'FEATURED': cards, 'N_LATER': str(later), 'PCT': str(round(100.0 * n / 2500)),
             'N_MISS': format(miss, ',').replace(',', '\u202f' if fr else ','), 'N_UNDATED': str(n - dated)}
 def docs(data, F):
     """Home, data and about pages, from the fragments in tools/pages/."""
@@ -115,7 +129,8 @@ def docs(data, F):
     pts = json.dumps([[round(r[2], 4), round(r[3], 4)] for r in data['S']], separators=(',', ':'))
     titles = {'home': {'fr': 'NC 2024 : la carte. Dégâts des émeutes de 2024 en Nouvelle-Calédonie', 'en': 'NC 2024: the map. Damage from the 2024 unrest in New Caledonia'},
               'data': {'fr': 'Données · NC 2024 : la carte', 'en': 'Data · NC 2024: the map'},
-              'about': {'fr': 'À propos · NC 2024 : la carte', 'en': 'About · NC 2024: the map'}}
+              'about': {'fr': 'À propos · NC 2024 : la carte', 'en': 'About · NC 2024: the map'},
+              'sites': {'fr': 'Photos · NC 2024 : la carte', 'en': 'Photos · NC 2024: the map'}}
     for lang in ('fr', 'en'):
         fr = lang == 'fr'; num = (lambda n: format(n, ',').replace(',', '\u202f')) if fr else (lambda n: format(n, ','))
         rows = ''
@@ -125,7 +140,7 @@ def docs(data, F):
         rows += '<tr><td><b>%s</b><br><code>sources.csv</code>, <code>source_groups.csv</code></td><td class="n">%s</td><td class="dl"><a class="btn sm" href="@DATADIR@sources.csv" download>CSV</a> <a class="btn sm alt" href="@DATADIR@source_groups.csv" download>%s</a></td></tr>' % ('Sources consultées' if fr else 'Sources consulted', num(n_src), 'Groupes' if fr else 'Groups')
         rows += '<tr><td><b>%s</b><br><code>costs.csv</code></td><td class="n">%s</td><td class="dl"><a class="btn sm" href="@DATADIR@costs.csv" download>CSV</a></td></tr>' % ('Estimations de coût' if fr else 'Cost estimates', len(data['COST']))
         table = '<table><thead><tr><th>%s</th><th>%s</th><th>%s</th></tr></thead><tbody>%s</tbody></table>' % ((('Fichier', 'Lignes', 'Télécharger') if fr else ('File', 'Rows', 'Download')) + (rows,))
-        for name in ('home', 'data', 'about'):
+        for name in ('home', 'data', 'about', 'sites'):
             body = rd('tools/pages/%s.%s.html' % (name, lang))
             for k, v in {**home_parts(data, F, lang), 'N_BLD': num(len(data['S'])), 'N_BAR': num(len(data['B'])), 'N_SRC': num(n_src), 'N_DATED': num(sum(1 for r in data['S'] if r[9])), 'POINTS': pts, 'FILES': table}.items():
                 body = body.replace('@@%s@@' % k, v)

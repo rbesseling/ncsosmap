@@ -100,3 +100,15 @@ body.doc * { box-sizing:border-box; }
 .stats small { display:block; margin-top:8px; font-size:12.5px; line-height:1.4; color:#8a93a0; }
 .stats .cov { display:block; height:6px; border-radius:3px; background:#e6e2da; margin:9px 0 0; overflow:hidden; }
 .stats .cov i { display:block; height:100%; background:#c62828; border-radius:3px; }
+.chips { display:flex; flex-wrap:wrap; gap:6px; margin:22px 0 14px; }
+.chips button { font:inherit; font-size:14px; font-weight:600; padding:7px 13px; border-radius:999px; border:1px solid #cfc9be; background:#fff; color:#1f2328; cursor:pointer; }
+.chips button span { color:#8a93a0; font-weight:500; margin-left:2px; }
+.chips button:hover { background:#f1eee8; }
+.chips button.on { background:#1f2328; border-color:#1f2328; color:#fff; }
+.chips button.on span { color:#c9ced6; }
+.chips button:focus-visible { outline:2px solid #0b5cad; outline-offset:2px; }
+.gallery { grid-template-columns:repeat(3,1fr); }
+.gallery .f img { height:200px; }
+.gallery .f .n { font-size:13.5px; color:#4a5361; margin-top:4px; display:-webkit-box; -webkit-line-clamp:4; -webkit-box-orient:vertical; overflow:hidden; }
+@media (max-width:900px) { .gallery { grid-template-columns:1fr 1fr; } }
+@media (max-width:560px) { .gallery, .feat { grid-template-columns:1fr; } }

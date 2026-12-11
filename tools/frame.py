@@ -7,18 +7,19 @@ PAGES = {  # page -> language -> folder (each holds an index.html)
     'home': {'fr': 'fr', 'en': 'en'},
     'map': {'fr': 'fr/carte', 'en': 'en/map'},
     'timeline': {'fr': 'fr/chronologie', 'en': 'en/timeline'},
+    'sites': {'fr': 'fr/photos', 'en': 'en/photos'},
     'data': {'fr': 'fr/donnees', 'en': 'en/data'},
     'about': {'fr': 'fr/a-propos', 'en': 'en/about'},
 }
 OLD = {'nc-2024-damage-map.html': ('map', 'en'), 'nc-2024-damage-map.fr.html': ('map', 'fr'),
        'nc-2024-timeline.html': ('timeline', 'en'), 'nc-2024-timeline.fr.html': ('timeline', 'fr')}
 T = {
- 'fr': dict(brand='NC 2024\u00a0: la carte', tag='Nouvelle-Calédonie, émeutes de 2024', map='Carte', timeline='Chronologie', data='Données', about='À propos', home='Accueil',
+ 'fr': dict(brand='NC 2024\u00a0: la carte', tag='Nouvelle-Calédonie, émeutes de 2024', map='Carte', timeline='Chronologie', sites='Photos', data='Données', about='À propos', home='Accueil',
             other='English', me='Français', nav='Navigation principale',
             foot1="Recherche indépendante en sources ouvertes sur les émeutes qui ont débuté en Nouvelle-Calédonie le 13 mai 2024. Ce n’est pas un document officiel ; il peut comporter des erreurs ou des lacunes.",
             pages='Pages', more='Données et contact', lic='Données sous licence ODbL 1.0', fix='Signaler une erreur', code='Code et données sur GitHub', upd='Dernière mise à jour des données : ',
             desc="Carte et chronologie des bâtiments endommagés, des barrages et des morts pendant les émeutes de 2024 en Nouvelle-Calédonie, établies à partir de sources publiques. Données ouvertes."),
- 'en': dict(brand='NC 2024: the map', tag='New Caledonia, 2024 unrest', map='Map', timeline='Timeline', data='Data', about='About', home='Home',
+ 'en': dict(brand='NC 2024: the map', tag='New Caledonia, 2024 unrest', map='Map', timeline='Timeline', sites='Photos', data='Data', about='About', home='Home',
             other='Français', me='English', nav='Main navigation',
             foot1='Independent open-source research on the unrest that began in New Caledonia on 13 May 2024. It is not an official record and may contain errors or gaps.',
             pages='Pages', more='Data and contact', lic='Data licensed under ODbL 1.0', fix='Report an error', code='Code and data on GitHub', upd='Data last updated: ',
@@ -48,7 +49,7 @@ def head(page, lang, title):
     frm = PAGES[page][lang]; t = T[lang]; o = 'en' if lang == 'fr' else 'fr'; e = html.escape
     here = BASE + frm + '/'
     return '\n'.join([
-        '<link rel="stylesheet" href="%s">' % rel(frm, 'assets/site.css'),
+        '<link rel="stylesheet" href="%s?v=%s">' % (rel(frm, 'assets/site.css'), __import__('hashlib').md5(open(os.path.join(ROOT, 'assets/site.css'), 'rb').read()).hexdigest()[:8]),
         '<link rel="icon" type="image/svg+xml" href="%s">' % rel(frm, 'assets/favicon.svg'),
         '<meta name="description" content="%s">' % e(t['desc']),
         '<link rel="canonical" href="%s">' % here,
@@ -61,14 +62,14 @@ def head(page, lang, title):
 
 def nav(page, lang):
     frm = PAGES[page][lang]; t = T[lang]; o = 'en' if lang == 'fr' else 'fr'
-    links = ''.join('<a href="%s"%s>%s</a>' % (url(p, lang, frm), ' class="on" aria-current="page"' if p == page else '', t[p]) for p in ('map', 'timeline', 'data', 'about'))
+    links = ''.join('<a href="%s"%s>%s</a>' % (url(p, lang, frm), ' class="on" aria-current="page"' if p == page else '', t[p]) for p in ('map', 'timeline', 'sites', 'data', 'about'))
     lg = ('<b>FR</b><a href="%s" lang="en" hreflang="en" title="English">EN</a>' if lang == 'fr' else '<a href="%s" lang="fr" hreflang="fr" title="Français">FR</a><b>EN</b>') % url(page, o, frm)
     return '<nav class="site" aria-label="%s"><a class="brand" href="%s">%s<span>%s <small>%s</small></span></a><div class="links">%s</div><div class="lg">%s</div></nav>' % (
         t['nav'], url('home', lang, frm), MARK, t['brand'], t['tag'], links, lg)
 
 def foot(page, lang):
     frm = PAGES[page][lang]; t = T[lang]
-    li = ''.join('<li><a href="%s">%s</a></li>' % (url(p, lang, frm), t[p]) for p in ('home', 'map', 'timeline', 'data', 'about'))
+    li = ''.join('<li><a href="%s">%s</a></li>' % (url(p, lang, frm), t[p]) for p in ('home', 'map', 'timeline', 'sites', 'data', 'about'))
     return ('<footer class="sitefoot"><div class="in"><div><b>%s</b><p>%s</p><p>%s%s</p></div><div><b>%s</b><ul>%s</ul></div>'
             '<div><b>%s</b><ul><li><a href="%s">%s</a></li><li><a href="%s/issues">%s</a></li><li><a href="%s">%s</a></li></ul></div></div></footer>') % (
         t['brand'], t['foot1'], t['upd'], updated(lang), t['pages'], li, t['more'],
