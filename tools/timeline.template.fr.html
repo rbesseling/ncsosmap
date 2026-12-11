@@ -14,11 +14,11 @@
   h1 { font-size:26px; line-height:1.2; margin:0 0 6px; }
   h2 { font-size:19px; margin:38px 0 8px; }
   h3 { font-size:15px; margin:22px 0 4px; }
-  p { margin:0 0 12px; max-width:74ch; }
+  p { margin:0 0 12px; }
   .lede { color:var(--muted); font-size:15px; }
   a { color:var(--accent); }
   .card { background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:16px; margin:14px 0; }
-  .note { font-size:13px; color:var(--muted); max-width:80ch; }
+  .note { font-size:13px; color:var(--muted); }
   .phases { display:flex; flex-wrap:wrap; gap:6px; margin:0 0 10px; }
   .phases button { font:inherit; font-size:13px; font-weight:600; padding:6px 11px; border-radius:999px; border:1px solid var(--line); background:#fff; color:var(--ink); cursor:pointer; }
   .phases button.on { background:var(--ink); color:#fff; border-color:var(--ink); }
@@ -79,7 +79,7 @@
   <div class="phases" id="phases" role="group" aria-label="Période"></div>
   <div class="ctl" style="margin:0 0 8px;align-items:center"><label style="font-weight:600"><input type="checkbox" id="dayOn"> Jour par jour</label><button id="dayPlay" disabled>Lecture</button><input type="range" id="dayRange" min="0" max="154" value="0" step="1" disabled aria-label="Jour" style="flex:1;min-width:160px;max-width:520px"><span id="dayLab" class="note" style="min-width:130px"></span></div>
   <div class="ctl" style="margin:0 0 10px"><label style="font-weight:600"><input type="checkbox" id="showHeat"> Carte de chaleur : colorer les zones les plus touchées pendant la période sélectionnée</label></div>
-  <p class="note" style="margin:0 0 10px;max-width:760px"><b>Mode d’emploi.</b> <b>Jour par jour</b> fait défiler la période du 13 mai au 14 octobre 2024 : déplacez le curseur ou appuyez sur Lecture. Les bâtiments datés du jour sélectionné sont dessinés en grand avec un contour sombre ; les précédents restent petits et estompés. La <b>carte de chaleur</b> colore les zones où les bâtiments datés sont les plus rapprochés, de l’orange clair (peu) au rouge foncé (beaucoup). Elle suit les boutons de période, ou le curseur en mode jour par jour, où elle cumule tout ce qui est daté jusqu’à ce jour.</p>
+  <p class="note" style="margin:0 0 10px"><b>Mode d’emploi.</b> <b>Jour par jour</b> fait défiler la période du 13 mai au 14 octobre 2024 : déplacez le curseur ou appuyez sur Lecture. Les bâtiments datés du jour sélectionné sont dessinés en grand avec un contour sombre ; les précédents restent petits et estompés. La <b>carte de chaleur</b> colore les zones où les bâtiments datés sont les plus rapprochés, de l’orange clair (peu) au rouge foncé (beaucoup). Elle suit les boutons de période, ou le curseur en mode jour par jour, où elle cumule tout ce qui est daté jusqu’à ce jour.</p>
   <div class="mapwrap">
     <div id="map"></div>
     <div id="side"></div>
