@@ -27,3 +27,7 @@ The CSV files in `data/` are the source of truth. Every page under `fr/` and `en
 - French text for the data: `tools/i18n/fr.json` (English string to French); the build lists any string that has no translation yet.
 
 Do not edit the pages under `fr/` and `en/` directly: the build overwrites them. The four `nc-2024-*.html` files at the root are the original single-file pages, frozen as they were on 11 December 2026 and kept as a backup: the build does not touch them, and their data is not updated. The French text is a machine translation and has not been reviewed by a native speaker.
+
+## Photo backup
+
+The photos shown on the site belong to their publishers and are not stored in this repository. `python3 -I tools/backup_photos.py "<folder>"` saves a private copy of each one, with an index of its source, credit and checksum, to a folder of your choice outside the repository.
