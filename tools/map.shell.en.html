@@ -119,6 +119,10 @@
   #tl button:not(:disabled):hover { background:#f1eee8; }
   input[type=checkbox], input[type=radio], input[type=range] { accent-color:#1f2328; }
   @media (max-width:820px) { body { grid-template-columns:1fr; } h1 { font-size:20px; } }
+  .mkin { border-top:1px solid #ddd; margin-top:6px; padding-top:6px; }
+  .mkin label { display:block; }
+  @media (max-width:820px) { .leaflet-control-layers-toggle { width:40px !important; height:40px !important; }
+    .leaflet-control-layers-expanded { max-width:calc(100vw - 80px); font-size:13px; } .leaflet-control-layers-expanded label { padding:3px 0; } }
 </style>
 </head>
 <body>
@@ -258,10 +262,13 @@ const osm = L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoo
 // Esri World Imagery Wayback releases; capture dates checked against Esri's metadata service for Nouméa, Dumbéa and Païta
 const wb = rel => L.tileLayer("https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/"+rel+"/{z}/{y}/{x}",{maxZoom:19,maxNativeZoom:18,attribution:'Imagery: Esri World Imagery Wayback, Maxar'});
 let showMarkers = true, showHeat = false, heat = null;
-L.control.layers({"Street map":street,"Street map (OpenStreetMap)":osm,"Aerial before (Sept 2019; Païta Nov 2022)":wb(13968),"Aerial after (Aug–Sept 2024; Païta Feb 2025)":wb(48925),"Aerial later (Sept 2025)":wb(32246)},null,{collapsed:false}).addTo(map);
+const PHONE = matchMedia("(max-width:820px)").matches;
+const lc = L.control.layers({"Street map":street,"Street map (OpenStreetMap)":osm,"Aerial before (Sept 2019; Païta Nov 2022)":wb(13968),"Aerial after (Aug–Sept 2024; Païta Feb 2025)":wb(48925),"Aerial later (Sept 2025)":wb(32246)},null,{collapsed:PHONE}).addTo(map);
 const mk = L.control({position:"topright"});
 mk.onAdd = ()=>{ const d=L.DomUtil.create("div","leaflet-control-layers leaflet-control-layers-expanded"); d.innerHTML='<label style="cursor:pointer"><input type="checkbox" checked> Show markers</label><label style="cursor:pointer" title="Shades the areas where the buildings currently shown sit closest together. Follows the filters and the day-by-day slider."><input type="checkbox" id="heatOn"> Heatmap of damaged buildings</label><div id="heatKey" style="display:none;font-size:11px;margin-top:3px">fewer <span style="display:inline-block;vertical-align:middle;width:70px;height:8px;border-radius:4px;background:linear-gradient(90deg,#fde0b2,#fba94c,#e8590c,#8f1d0a)"></span> more<div style="max-width:230px;margin:3px 0 6px;line-height:1.35;color:#555;white-space:normal">Shades the areas where the buildings shown sit closest together. It follows the filters on the left and, with “Day by day” ticked below the map, adds up everything dated so far. Untick “Show markers” to see it clearly.</div></div>'; L.DomEvent.disableClickPropagation(d); const [a,b]=d.querySelectorAll("input"); a.onchange=e=>{ showMarkers=e.target.checked; refresh(); }; b.onchange=e=>{ showHeat=e.target.checked; d.querySelector("#heatKey").style.display=showHeat?"":"none"; refresh(); }; return d; };
 mk.addTo(map);
+// On a phone the layer menu folds into one button, and the marker / heatmap switches move inside it.
+if(PHONE){ const box=mk.getContainer(); box.className="mkin"; lc.getContainer().querySelector(".leaflet-control-layers-list").appendChild(box); }
 const esc = t => t.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const $ = id => document.getElementById(id);
 const list = $("list"), filters = $("filters");
