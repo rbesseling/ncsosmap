@@ -2,10 +2,19 @@
 <h1>The sites in pictures</h1>
 <p class="lede">@@N_PHOTOS@@ burned or damaged buildings for which the press published a photo, oldest first. Each card links to the site on the map and to the original publication.</p>
 <div class="box caveat"><p>These are the best-documented sites, not necessarily the worst hit: the press mostly photographed public buildings, schools and large shops. Photos are loaded from their publishers' sites, credited under each image, and remain their property.</p></div>
+<p class="muted" style="margin:18px 0 -10px">Click a card for more detail.</p>
 <div class="chips" role="group" aria-label="Filter by type">@@CHIPS@@</div>
 <section class="feat gallery">@@GALLERY@@</section>
+<dialog id="detail" aria-labelledby="dtitle"><button class="x" aria-label="Close" title="Close">×</button><div id="dcontent"></div></dialog>
 <script>
-(function(){ const chips=[...document.querySelectorAll(".chips button")], cards=[...document.querySelectorAll(".gallery .f")];
+(function(){ const chips=[...document.querySelectorAll(".chips button")], cards=[...document.querySelectorAll(".gallery .f")], dlg=document.getElementById("detail"), box=document.getElementById("dcontent");
   chips.forEach(b=>b.onclick=()=>{ chips.forEach(c=>{ c.classList.toggle("on",c===b); c.setAttribute("aria-pressed",c===b); });
-    cards.forEach(c=>c.style.display=!b.dataset.t||c.dataset.type===b.dataset.t?"":"none"); }); })();
+    cards.forEach(c=>c.style.display=!b.dataset.t||c.dataset.type===b.dataset.t?"":"none"); });
+  // Clicking a card (anywhere but its links) opens the detail view.
+  function open(c){ box.replaceChildren(c.querySelector("template").content.cloneNode(true)); dlg.showModal(); dlg.scrollTop=0; }
+  cards.forEach(c=>{ c.tabIndex=0; c.setAttribute("role","button");
+    c.addEventListener("click",e=>{ if(!e.target.closest("a")) open(c); });
+    c.addEventListener("keydown",e=>{ if((e.key==="Enter"||e.key===" ")&&e.target===c){ e.preventDefault(); open(c); } }); });
+  dlg.querySelector(".x").onclick=()=>dlg.close();
+  dlg.addEventListener("click",e=>{ if(e.target===dlg) dlg.close(); }); })();
 </script>

@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Émeutes de 2024 en Nouvelle-Calédonie : chronologie et tendances</title>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
-<link rel="stylesheet" href="../../assets/site.css?v=1c0b1165">
+<link rel="stylesheet" href="../../assets/site.css?v=e8784510">
 <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
 <meta name="description" content="Carte et chronologie des bâtiments endommagés, des barrages et des morts pendant les émeutes de 2024 en Nouvelle-Calédonie, établies à partir de sources publiques. Données ouvertes.">
 <link rel="canonical" href="https://rbesseling.github.io/ncsosmap/fr/chronologie/">
@@ -104,6 +104,20 @@
   .toc a.on { background:var(--ink); color:#fff; }
   .toc + h2 { margin-top:22px; }
   @media (max-width:820px) { .toc { flex-wrap:nowrap; overflow-x:auto; } .toc span { display:none; } }
+  /* popups: same card look as the rest of the site */
+  .leaflet-popup-content-wrapper { border-radius:10px; border:1px solid #e2ded6; box-shadow:0 6px 24px rgba(31,35,40,.18); color:#4a5361; }
+  .leaflet-popup-content { margin:14px 16px 14px; font:13.5px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; }
+  .leaflet-popup-content b { font-size:16px; line-height:1.25; color:#1f2328; font-weight:650; }
+  .leaflet-popup-content small { font-size:12px; color:#667080; }
+  .leaflet-popup-content a { color:#0b5cad; }
+  .leaflet-popup-tip { box-shadow:none; border:1px solid #e2ded6; }
+  .leaflet-container a.leaflet-popup-close-button { top:6px; right:6px; width:26px; height:26px; font:20px/24px sans-serif; color:#667080; border-radius:50%; }
+  .leaflet-container a.leaflet-popup-close-button:hover { background:#f1eee8; color:#1f2328; }
+  .tag { font-size:11.5px; font-weight:600; padding:2px 9px; border-radius:999px; margin:6px 5px 6px 0; }
+  .tag.loc { background:#f1eee8; color:#4a5361; }
+  .pmedia { margin-top:10px; padding-top:10px; border-top:1px solid #e2ded6; }
+  .pmedia .pimg { border-radius:8px; max-height:200px; margin-bottom:6px; }
+  .dnames { font-size:12.5px; border:1px solid #e2ded6; border-radius:8px; padding:6px 8px; }
 </style>
 </head>
 <body>
