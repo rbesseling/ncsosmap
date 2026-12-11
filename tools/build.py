@@ -124,7 +124,7 @@ def main():
     geojson(data, F)
     page('timeline', 'fr', timeline(rd('tools/timeline.template.fr.html'), F['S'], F['B'], F['K'], lambda x: TL_FR.get(x, x)))
     docs(data)
-    for old, (name, lang) in site.OLD.items(): wr(old, site.redirect(site.PAGES[name][lang] + '/', lang))
+    # The four nc-2024-*.html files at the root are the frozen single-file originals (11 Dec 2026). Never written here.
     wr('index.html', site.redirect('fr/'))
 
     print('buildings', len(data['S']), 'dated', sum(1 for r in data['S'] if r[9]), '| barricades', len(data['B']), '| deaths', len(data['K']))

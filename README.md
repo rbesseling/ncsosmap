@@ -26,4 +26,4 @@ The CSV files in `data/` are the source of truth. Every page under `fr/` and `en
 - Map interface: `tools/map.shell.en.html` and `tools/map.shell.fr.html`. Timeline: `tools/timeline.template.html` and `tools/timeline.template.fr.html`. A change to an English file has to be repeated in the French one.
 - French text for the data: `tools/i18n/fr.json` (English string to French); the build lists any string that has no translation yet.
 
-Do not edit the pages under `fr/` and `en/` directly: the build overwrites them. The `nc-2024-*.html` files at the root only redirect old links to the new addresses. The French text is a machine translation and has not been reviewed by a native speaker.
+Do not edit the pages under `fr/` and `en/` directly: the build overwrites them. The four `nc-2024-*.html` files at the root are the original single-file pages, frozen as they were on 11 December 2026 and kept as a backup: the build does not touch them, and their data is not updated. The French text is a machine translation and has not been reviewed by a native speaker.
