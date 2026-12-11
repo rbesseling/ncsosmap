@@ -138,6 +138,10 @@
   /* phone: the map takes most of the screen and the panel scrolls below it with the page */
   @media (max-width:820px) { html, body { height:auto; } body { grid-template-rows:auto auto auto; }
     #map { height:62vh; height:62svh; min-height:300px; } aside { overflow:visible; } }
+  .search { display:flex; align-items:center; gap:10px; padding:12px 18px 10px; border-bottom:1px solid var(--line); }
+  .search input { flex:1; min-width:0; font:inherit; font-size:14px; padding:8px 11px; border:1px solid #cfc9be; border-radius:8px; background:#fff; color:var(--ink); }
+  .search input:focus { outline:2px solid var(--ink); outline-offset:1px; border-color:var(--ink); }
+  .search span { font-size:12.5px; color:var(--muted); white-space:nowrap; font-variant-numeric:tabular-nums; }
 </style>
 </head>
 <body>
@@ -151,7 +155,9 @@
   </header>
   <div class="tabs"><button id="tabSites" class="on">Sites</button><button id="tabSum">Synthèse et coûts</button><button id="tabSrc">Sources</button></div>
   <div id="paneSites">
+    <div class="search"><input type="search" id="q" placeholder="Chercher un lieu, un commerce, une rue" aria-label="Chercher parmi les sites" autocomplete="off"><span id="qn" aria-live="polite"></span></div>
     <div class="filters" id="filters"></div>
+    <p id="qnone" class="note" style="display:none;padding:12px 18px;margin:0">Aucun site ne correspond. Essayez un mot plus court, ou vérifiez les filtres et le mode jour par jour.</p>
     <div id="list"></div>
   </div>
   <div id="paneSum" hidden>
@@ -977,9 +983,16 @@ S.forEach(r=>{ const n=dayOf(r[9]); if(n!==null&&n>=0&&n<NDAYS) perDay[n]++; });
 const maxDay = Math.max(...perDay);
 $("spark").innerHTML = perDay.map(v=>`<i style="height:${v?Math.max(8,Math.sqrt(v/maxDay)*100):0}%"></i>`).join("");
 const sparkBars = [...$("spark").children];
+// Search: every word typed must appear in the site's name, place, type, note or source (accents and case ignored).
+const norm = x => String(x).normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
+const hay = i => i.hay || (i.hay = norm(i.el.textContent+" "+(()=>{ const p=i.m.getPopup&&i.m.getPopup(), c=p&&p.getContent(); return typeof c==="string" ? c.replace(/<[^>]+>/g," ") : ""; })()));
+$("q").oninput = ()=>refresh();
+$("q").onkeydown = e=>{ if(e.key==="Enter"){ const f=items.find(i=>i.el.style.display!=="none"); if(f&&$("q").value.trim()) f.el.click(); } else if(e.key==="Escape"){ $("q").value=""; refresh(); } };
 function refresh(){
-  const shown = {}; let nNew=0, nCum=0, nBar=0;
-  items.forEach(i=>{ const v=!!i.vis(); if(v&&showMarkers){ i.m.addTo(map); i.style(); } else map.removeLayer(i.m); if(v){ shown[i.group]=1; if(i.group[0]==="h") nBar++; else nCum++; } i.el.style.display=v?"":"none"; });
+  const shown = {}; let nNew=0, nCum=0, nBar=0, n=0;
+  const words = norm($("q").value).split(/\s+/).filter(Boolean);
+  items.forEach(i=>{ const v=!!i.vis(), hit=v&&(!words.length||words.every(w=>hay(i).includes(w))); if(hit&&showMarkers){ i.m.addTo(map); i.style(); } else map.removeLayer(i.m); if(v){ if(i.group[0]==="h") nBar++; else nCum++; } if(hit){ shown[i.group]=1; n++; } i.el.style.display=hit?"":"none"; });
+  filters.style.display=words.length?"none":""; $("qn").textContent=words.length?`${n} résultat${n>1?"s":""}`:""; $("qnone").style.display=words.length&&!n?"":"none";
   if(heat){ map.removeLayer(heat); heat=null; }
   if(showHeat && L.heatLayer){ const pts=items.filter(i=>i.group[0]==="s"&&i.m.getLatLng&&i.vis()).map(i=>{ const c=i.m.getLatLng(); return [c.lat,c.lng,1]; });
     heat=L.heatLayer(pts,{radius:30,blur:24,minOpacity:.35,max:tday===null?10:6,maxZoom:map.getZoom(),gradient:{0.25:"#fde0b2",0.5:"#fba94c",0.75:"#e8590c",1:"#8f1d0a"}}).addTo(map); }
