@@ -128,3 +128,8 @@ body.doc * { box-sizing:border-box; }
 #detail .x { position:sticky; top:10px; float:right; margin:10px 10px -46px 0; z-index:2; width:36px; height:36px; border-radius:50%; border:0; background:rgba(31,35,40,.75); color:#fff; font:24px/34px sans-serif; cursor:pointer; }
 #detail .x:hover { background:#1f2328; }
 #detail .btns { margin-top:16px; }
+.locmap { position:relative; height:380px; margin:18px 0 14px; border:1px solid #e2ded6; border-radius:12px; overflow:hidden; background:#e9e6df; }
+.locmap #lm { position:absolute; inset:0; }
+.locmap .zb { position:absolute; left:12px; bottom:12px; z-index:500; display:flex; gap:6px; }
+.locmap .btn { cursor:pointer; font-family:inherit; }
+@media (max-width:820px) { .locmap { height:300px; } }

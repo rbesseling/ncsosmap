@@ -116,9 +116,9 @@ def home_parts(data, F, lang):
                     '<div class="btns"><a class="btn" href="@MAP@#q=%s">%s</a><a class="btn alt" href="%s" target="_blank" rel="noopener">%s ↗</a></div></div></template>') % (
                 e(m[0]), e(r[1]), e(r[0]), r[4], STATUS[r[4]][0 if fr else 1], when(r), tname, L[6] if r[5] else L[7], L[0], e(r[6]) or '—', L[1], e(r[7]),
                 L[2], ' :' if fr else ':', e(m[3]), e(m[2]), L[5], ' :' if fr else ':', IDS[i], urllib.parse.quote(r[0]), L[4], e(m[3]), L[3])
-        return ('<article class="f" data-type="%s"><img src="%s" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"><div><h3>%s</h3><p>%s</p><p>%s%s</p>%s'
+        return ('<article class="f" data-ll="%.5f,%.5f" data-st="%s" data-type="%s"><img src="%s" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"><div><h3>%s</h3><p>%s</p><p>%s%s</p>%s'
                 '<small><a href="%s" target="_blank" rel="noopener">Photo%s %s ↗</a></small><a class="go" href="@MAP@#q=%s">%s</a></div>' + more.replace('%', '%%') + '</article>') % (
-            r[8], e(m[0]), e(r[0]), e(r[1]), when(r), (' · ' + STATUS[r[4]][0 if fr else 1]) if note else '', '<p class="n">%s</p>' % e(r[6]) if note and r[6] else '',
+            r[2], r[3], r[4], r[8], e(m[0]), e(r[0]), e(r[1]), when(r), (' · ' + STATUS[r[4]][0 if fr else 1]) if note else '', '<p class="n">%s</p>' % e(r[6]) if note and r[6] else '',
             e(m[3]), ' :' if fr else ':', e(m[2]), urllib.parse.quote(r[0]), 'Voir sur la carte →' if fr else 'See on the map →')
     cards = ''.join(card(next(n for n, r in enumerate(data['S']) if r[0] == name)) for name in FEATURED)
     # photo page: every building with a photo, one card per distinct photo, oldest first

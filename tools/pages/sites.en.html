@@ -1,20 +1,32 @@
 <p class="kicker">New Caledonia, 2024 unrest</p>
 <h1>The sites in pictures</h1>
 <p class="lede">@@N_PHOTOS@@ burned or damaged buildings for which the press published a photo, oldest first. Each card links to the site on the map and to the original publication.</p>
+<div class="locmap"><div id="lm" role="img" aria-label="Map of the pictured sites"></div><div class="zb"><button id="zN" class="btn sm">Greater Nouméa</button><button id="zA" class="btn sm alt">Whole territory</button></div></div>
 <div class="box caveat"><p>These are the best-documented sites, not necessarily the worst hit: the press mostly photographed public buildings, schools and large shops. Photos are loaded from their publishers' sites, credited under each image, and remain their property.</p></div>
-<p class="muted" style="margin:18px 0 -10px">Click a card for more detail.</p>
+<p class="muted" style="margin:18px 0 -10px">Click a point or a card for more detail.</p>
 <div class="chips" role="group" aria-label="Filter by type">@@CHIPS@@</div>
 <section class="feat gallery">@@GALLERY@@</section>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <dialog id="detail" aria-labelledby="dtitle"><button class="x" aria-label="Close" title="Close">×</button><div id="dcontent"></div></dialog>
 <script>
 (function(){ const chips=[...document.querySelectorAll(".chips button")], cards=[...document.querySelectorAll(".gallery .f")], dlg=document.getElementById("detail"), box=document.getElementById("dcontent");
   chips.forEach(b=>b.onclick=()=>{ chips.forEach(c=>{ c.classList.toggle("on",c===b); c.setAttribute("aria-pressed",c===b); });
-    cards.forEach(c=>c.style.display=!b.dataset.t||c.dataset.type===b.dataset.t?"":"none"); });
+    cards.forEach(c=>{ const v=!b.dataset.t||c.dataset.type===b.dataset.t; c.style.display=v?"":"none"; if(c.mk){ if(v) c.mk.addTo(lm); else lm.removeLayer(c.mk); } }); });
   // Clicking a card (anywhere but its links) opens the detail view.
   function open(c){ box.replaceChildren(c.querySelector("template").content.cloneNode(true)); dlg.showModal(); dlg.scrollTop=0; }
   cards.forEach(c=>{ c.tabIndex=0; c.setAttribute("role","button");
     c.addEventListener("click",e=>{ if(!e.target.closest("a")) open(c); });
     c.addEventListener("keydown",e=>{ if((e.key==="Enter"||e.key===" ")&&e.target===c){ e.preventDefault(); open(c); } }); });
+  // Locator map: one point per card; a click opens the same detail view.
+  let lm=null;
+  if(window.L){ lm=L.map("lm",{scrollWheelZoom:false}).setView([-22.245,166.47],12);
+    L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}",{maxZoom:19,attribution:"Esri, HERE, Garmin, © OpenStreetMap contributors"}).addTo(lm);
+    const COL={b:"#c62828",p:"#e08a00",o:"#667080"};
+    cards.forEach(c=>{ const ll=c.dataset.ll.split(",").map(Number), col=COL[c.dataset.st]||"#667080";
+      c.mk=L.circleMarker(ll,{radius:7,weight:2,color:"#fff",fillColor:col,fillOpacity:.95}).addTo(lm).bindTooltip(c.querySelector("h3").textContent).on("click",()=>open(c)); });
+    document.getElementById("zN").onclick=()=>lm.setView([-22.245,166.47],12);
+    document.getElementById("zA").onclick=()=>lm.fitBounds(L.latLngBounds(cards.map(c=>c.dataset.ll.split(",").map(Number))),{padding:[30,30]}); }
   dlg.querySelector(".x").onclick=()=>dlg.close();
   dlg.addEventListener("click",e=>{ if(e.target===dlg) dlg.close(); }); })();
 </script>
