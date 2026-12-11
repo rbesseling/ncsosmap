@@ -71,6 +71,9 @@ def main(dest):
         except Exception as e:
             row.update(file='', saved_on='', bytes='', sha256='', status='FAILED: %s' % str(e)[:120]); failed += 1
         out.append(row); time.sleep(0.4)
+    for img, o in old.items():  # a photo the site no longer uses stays in the archive, and in the index
+        if img not in photos and o.get('file') and os.path.exists(os.path.join(dest, o['file'])):
+            out.append({**{c: o.get(c, '') for c in COLS}, 'status': 'saved; no longer shown on the site'})
     for r in out:  # the same details on the file itself: Finder's Get Info shows "Where from" and the comment
         if r['file'] and sys.platform == 'darwin':
             fp = os.path.join(dest, r['file'])
@@ -91,7 +94,7 @@ def main(dest):
                 'Last run: %s.\n' % today)
     print('photos %d | new %d | already saved %d | failed %d' % (len(out), got, kept, failed))
     for r in out:
-        if r['status'] != 'saved': print(' ', r['status'], r['image_url'])
+        if not r['status'].startswith('saved'): print(' ', r['status'], r['image_url'])
 
 
 if __name__ == '__main__':
