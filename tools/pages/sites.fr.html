@@ -14,7 +14,7 @@
   chips.forEach(b=>b.onclick=()=>{ chips.forEach(c=>{ c.classList.toggle("on",c===b); c.setAttribute("aria-pressed",c===b); });
     cards.forEach(c=>{ const v=!b.dataset.t||c.dataset.type===b.dataset.t; c.style.display=v?"":"none"; if(c.mk){ if(v) c.mk.addTo(lm); else lm.removeLayer(c.mk); } }); });
   // Clicking a card (anywhere but its links) opens the detail view.
-  function open(c){ box.replaceChildren(c.querySelector("template").content.cloneNode(true)); dlg.showModal(); dlg.scrollTop=0;
+  function open(c){ box.replaceChildren(c.querySelector("template").content.cloneNode(true)); dlg.showModal(); dlg.scrollTop=0; history.replaceState(null,"","#"+c.id);
     // Photo carousel: arrows, arrow keys or a swipe move between photos.
     const tr=box.querySelector(".car .track"), n=box.querySelector(".car .n"); if(!n) return;
     const go=d=>tr.scrollBy({left:d*tr.clientWidth,behavior:"smooth"});
@@ -33,6 +33,10 @@
       c.mk=L.circleMarker(ll,{radius:7,weight:2,color:"#fff",fillColor:col,fillOpacity:.95}).addTo(lm).bindTooltip(c.querySelector("h3").textContent).on("click",()=>open(c)); });
     document.getElementById("zN").onclick=()=>lm.setView([-22.245,166.47],12);
     document.getElementById("zA").onclick=()=>lm.fitBounds(L.latLngBounds(cards.map(c=>c.dataset.ll.split(",").map(Number))),{padding:[30,30]}); }
+  // A link such as #BLD-0033 (from a map popup, or shared) opens that site's detail view.
+  dlg.addEventListener("close",()=>history.replaceState(null,"",location.pathname+location.search));
+  const byHash=()=>{ const c=location.hash.length>1&&document.getElementById(decodeURIComponent(location.hash.slice(1))); if(c&&c.classList.contains("f")){ c.scrollIntoView({block:"center"}); open(c); } };
+  window.addEventListener("hashchange",byHash); byHash();
   dlg.querySelector(".x").onclick=()=>dlg.close();
   dlg.addEventListener("click",e=>{ if(e.target===dlg) dlg.close(); }); })();
 </script>

@@ -28,7 +28,7 @@ def page(name, lang, text):
     title = re.search(r'<title>(.*?)</title>', text).group(1)
     text = text.replace('@@N@@', str(len(datastore.read_table('S'))))
     wr(site.PAGES[name][lang] + '/index.html', site.frame(text, name, lang, title))
-BLOCKS = ['S', 'D', 'A', 'K', 'R', 'B']; LINES = ['MEDIA', 'SRC', 'COST']
+BLOCKS = ['S', 'D', 'A', 'K', 'R', 'B']; LINES = ['MEDIA', 'MORE', 'SRC', 'COST']
 
 def fill(shell, d):
     for n in BLOCKS + LINES:
@@ -85,6 +85,34 @@ TYPES = [('retail', 'Commerces et centres commerciaux', 'Shops and shopping cent
 STATUS = {'b': ('Incendié ou détruit', 'Burned or destroyed'), 'p': ('Partiellement incendié ou endommagé', 'Partly burned or damaged'), 'o': ('Ruine (OpenStreetMap)', 'Ruin (OpenStreetMap)')}
 FEATURED = ['Médiathèque de Rivière-Salée', 'Plexus shopping centre', 'Jacarandas / Louise-de-Greslan school complex', 'Église de Saint-Louis']  # English names, must have a photo
 MON = {'fr': 'janvier février mars avril mai juin juillet août septembre octobre novembre décembre'.split(), 'en': 'January February March April May June July August September October November December'.split()}
+def photo_sites(data):
+    """Rows of the buildings table shown on the Photos page: one per distinct photo, oldest first."""
+    seen = set(); pick = []
+    for i, r in sorted(enumerate(data['S']), key=lambda x: (x[1][9] or '9999', x[1][0])):
+        m = data['MEDIA'].get(r[0])
+        if m and m[0] and m[4] == 'photo' and m[0] not in seen: seen.add(m[0]); pick.append(i)
+    return pick
+def extra(): return json.loads(rd('tools/site_extra.json'))
+def more(data, names):
+    """For the map popups: site name -> [record id, photos, press reports] for each site with a detail view."""
+    ids = datastore.read_table('S', with_ids=True)[1]; x = extra()
+    return {names[i][0]: [ids[i], 1 + len(x.get(ids[i], {}).get('photos', [])), len(x.get(ids[i], {}).get('reports', []))] for i in photo_sites(data)}
+def exports(data):
+    """data/photos.csv and data/press_reports.csv, written from tools/media.json and tools/site_extra.json."""
+    import csv, io
+    ids = {}
+    for key in ('S', 'K', 'B', 'R', 'A', 'D'):
+        rows, rid = datastore.read_table(key, with_ids=True)
+        for r, i in zip(rows, rid): ids.setdefault(str(r[0]), i)
+    names = {i: n for n, i in ids.items()}; x = extra()
+    ph = [[ids[n], n, 'main', v[0], v[2], v[3], '', '', ''] for n, v in data['MEDIA'].items() if v[0]]
+    ph += [[i, names[i], 'more', p['image_url'], p['credit'], p['page_url'], p.get('published', ''), p['shows_en'], p['shows_fr']] for i, v in x.items() for p in v.get('photos', [])]
+    rp = [[i, names[i], q['date'], q['en'], q['fr'], q['source'], q['url']] for i, v in x.items() for q in v.get('reports', [])]
+    for fn, head, rows in (('photos.csv', ['record_id', 'name', 'role', 'image_url', 'credit', 'source_page', 'published_on', 'description_en', 'description_fr'], sorted(ph, key=lambda r: (r[0], r[2], r[6], r[3]))),
+                           ('press_reports.csv', ['record_id', 'name', 'date', 'report_en', 'report_fr', 'source', 'url'], sorted(rp, key=lambda r: (r[0], r[2], r[6])))):
+        o = io.StringIO(); csv.writer(o, lineterminator='\n').writerows([head] + rows)
+        with open(os.path.join(ROOT, 'data', fn), 'w', encoding='utf-8-sig', newline='') as f: f.write(o.getvalue())
+    return len(ph), len(rp)
 def home_parts(data, F, lang):
     """The home page's two small charts and its example sites."""
     import html, urllib.parse, collections
@@ -128,16 +156,13 @@ def home_parts(data, F, lang):
                 e(r[1]), e(r[0]), r[4], STATUS[r[4]][0 if fr else 1], when(r), tname, L[6] if r[5] else L[7], L[0], e(r[6]) or '—', rep, L[1], e(r[7]),
                 L[5], col, IDS[i], urllib.parse.quote(r[0]), L[4], e(m[3]), L[3])
             more = '<template>' + more + '</template>'
-        return ('<article class="f" data-ll="%.5f,%.5f" data-st="%s" data-type="%s"><img src="%s" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"><div><h3>%s</h3><p>%s</p><p>%s%s</p>%s'
+        return ('<article class="f"' + (' id="%s"' % IDS[i] if note else '') + ' data-ll="%.5f,%.5f" data-st="%s" data-type="%s"><img src="%s" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"><div><h3>%s</h3><p>%s</p><p>%s%s</p>%s'
                 '<small><a href="%s" target="_blank" rel="noopener">Photo%s %s ↗</a></small><a class="go" href="@MAP@#q=%s">%s</a></div>' + more.replace('%', '%%') + '</article>') % (
             r[2], r[3], r[4], r[8], e(m[0]), e(r[0]), e(r[1]), when(r), (' · ' + STATUS[r[4]][0 if fr else 1]) if note else '', '<p class="n">%s</p>' % e(r[6]) if note and r[6] else '',
             e(m[3]), ' :' if fr else ':', e(m[2]), urllib.parse.quote(r[0]), 'Voir sur la carte →' if fr else 'See on the map →')
     cards = ''.join(card(next(n for n, r in enumerate(data['S']) if r[0] == name)) for name in FEATURED)
     # photo page: every building with a photo, one card per distinct photo, oldest first
-    seen = set(); pick = []
-    for i, r in sorted(enumerate(data['S']), key=lambda x: (x[1][9] or '9999', x[1][0])):
-        m = data['MEDIA'].get(r[0])
-        if m and m[0] and m[4] == 'photo' and m[0] not in seen: seen.add(m[0]); pick.append(i)
+    pick = photo_sites(data)
     tc = collections.Counter(data['S'][i][8] for i in pick)
     chips = '<button class="on" data-t="">%s <span>%d</span></button>' % ('Tous' if fr else 'All', len(pick)) + ''.join(
         '<button data-t="%s">%s <span>%d</span></button>' % (k, lf if fr else le, tc[k]) for k, lf, le in TYPES if tc[k])
@@ -154,6 +179,7 @@ def docs(data, F):
               'data': {'fr': 'Données · NC 2024 : la carte', 'en': 'Data · NC 2024: the map'},
               'about': {'fr': 'À propos · NC 2024 : la carte', 'en': 'About · NC 2024: the map'},
               'sites': {'fr': 'Photos · NC 2024 : la carte', 'en': 'Photos · NC 2024: the map'}}
+    NX = exports(data)
     for lang in ('fr', 'en'):
         fr = lang == 'fr'; num = (lambda n: format(n, ',').replace(',', '\u202f')) if fr else (lambda n: format(n, ','))
         rows = ''
@@ -161,6 +187,8 @@ def docs(data, F):
             fn = datastore.T[key][0]
             rows += '<tr><td><b>%s</b><br><code>%s</code></td><td class="n">%s</td><td class="dl"><a class="btn sm" href="@DATADIR@%s" download>CSV</a> <a class="btn sm alt" href="@DATADIR@geojson/%s" download>GeoJSON</a></td></tr>' % (lf if fr else le, fn, num(len(data[key])), fn, fn.replace('.csv', '.geojson'))
         rows += '<tr><td><b>%s</b><br><code>sources.csv</code>, <code>source_groups.csv</code></td><td class="n">%s</td><td class="dl"><a class="btn sm" href="@DATADIR@sources.csv" download>CSV</a> <a class="btn sm alt" href="@DATADIR@source_groups.csv" download>%s</a></td></tr>' % ('Sources consultées' if fr else 'Sources consulted', num(n_src), 'Groupes' if fr else 'Groups')
+        for fn, lf, le, n in (('photos.csv', 'Photos de presse : liens et crédits', 'Press photos: links and credits', NX[0]), ('press_reports.csv', 'Ce que la presse a rapporté, site par site', 'What the press reported, site by site', NX[1])):
+            rows += '<tr><td><b>%s</b><br><code>%s</code></td><td class="n">%s</td><td class="dl"><a class="btn sm" href="@DATADIR@%s" download>CSV</a></td></tr>' % (lf if fr else le, fn, num(n), fn)
         rows += '<tr><td><b>%s</b><br><code>costs.csv</code></td><td class="n">%s</td><td class="dl"><a class="btn sm" href="@DATADIR@costs.csv" download>CSV</a></td></tr>' % ('Estimations de coût' if fr else 'Cost estimates', len(data['COST']))
         table = '<table><thead><tr><th>%s</th><th>%s</th><th>%s</th></tr></thead><tbody>%s</tbody></table>' % ((('Fichier', 'Lignes', 'Télécharger') if fr else ('File', 'Rows', 'Download')) + (rows,))
         for name in ('home', 'data', 'about', 'sites'):
@@ -171,7 +199,7 @@ def docs(data, F):
             wr(site.PAGES[name][lang] + '/index.html', site.doc(name, lang, titles[name][lang], body))
 
 def main():
-    data = datastore.load()
+    data = datastore.load(); data['MORE'] = more(data, data['S'])
     en = fill(rd('tools/map.shell.en.html'), data)
     page('map', 'en', en)
     page('timeline', 'en', timeline(rd('tools/timeline.template.html'), data['S'], data['B'], data['K']))
@@ -186,6 +214,7 @@ def main():
                 if isinstance(r[c], str) and r[c]: r[c] = t(r[c])
     F['SRC'] = [[t(g[0]), t(g[1]), [[t(l[0]) if g[0] == 'Books' else l[0], l[1]] for l in g[2]]] for g in data['SRC']]
     F['COST'] = [[t(c[0])] + c[1:] for c in data['COST']]
+    F['MORE'] = more(data, F['S'])
     F['MEDIA'] = {t(k): [v[0], v[1], MEDIA_FR.get(v[2], v[2])] + v[3:] for k, v in data['MEDIA'].items()}
     for r in F['A']: r[5] = r[5].replace(',', '\u202f') if isinstance(r[5], str) else r[5]
     assert len(F['MEDIA']) == len(data['MEDIA'])

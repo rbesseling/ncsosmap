@@ -16,6 +16,8 @@ It is independent open-source research, not an official record. It is incomplete
 | `undamaged_sites.csv` | 2 | A site checked and found not damaged |
 | `sources.csv`, `source_groups.csv` | 231 links | The sources consulted, by group |
 | `costs.csv` | 3 | Headline cost estimates, in billions of CFP francs |
+| `press_reports.csv` | 195 | One dated press report about one site, in English and French, with its source link |
+| `photos.csv` | 175 | One press photo of one record: where it is published, its credit and a description |
 | `geojson/*.geojson` | | The same tables as map layers, generated, with French text added as `name_fr`, `place_fr`, `note_fr`, `source_fr` |
 
 CSV files are UTF-8 with a byte-order mark, comma-separated, one header row. Coordinates are WGS 84 decimal degrees. Dates are ISO 8601 (`2024-05-14`); an empty date means unknown.
@@ -81,3 +83,9 @@ Edit the CSV files (a spreadsheet works; keep the header row and save as UTF-8 C
     python3 -I tools/build.py
 
 This regenerates the four pages and the GeoJSON files. New English text needs a French translation in `tools/i18n/fr.json`; the build lists what is missing.
+
+`press_reports.csv`: `record_id` and `name` point to a row of `buildings.csv`. `date` is the date of the event, as `YYYY-MM-DD`, `YYYY-MM` or `YYYY` when the source is no more precise. `report_en` and `report_fr` are our own summaries of what the source reported, not quotations. Where sources disagree, each row keeps its own source's version.
+
+`photos.csv`: links only. The photos belong to their publishers and photographers and are not part of this dataset or covered by its licence. `role` is `main` for the photo shown on the map and `more` for the further photos in the site's detail view. `credit` is the credit as published; `source_page` is the article the photo appears in; `published_on` and the descriptions (ours, not the publisher's caption) are filled for the `more` photos.
+
+Both files are written by `tools/build.py` from `tools/media.json` and `tools/site_extra.json`; edit those, not the CSV files.
