@@ -16,8 +16,8 @@ It is independent open-source research, not an official record. It is incomplete
 | `undamaged_sites.csv` | 2 | A site checked and found not damaged |
 | `sources.csv`, `source_groups.csv` | 231 links | The sources consulted, by group |
 | `costs.csv` | 3 | Headline cost estimates, in billions of CFP francs |
-| `press_reports.csv` | 206 | One dated press report about one site, in English and French, with its source link |
-| `photos.csv` | 180 | One press photo of one record: where it is published, its credit and a description |
+| `press_reports.csv` | 294 | One dated press report about one site, in English and French, with its source link |
+| `photos.csv` | 191 | One press photo of one record: where it is published, its credit and a description |
 | `geojson/*.geojson` | | The same tables as map layers, generated, with French text added as `name_fr`, `place_fr`, `note_fr`, `source_fr` |
 
 CSV files are UTF-8 with a byte-order mark, comma-separated, one header row. Coordinates are WGS 84 decimal degrees. Dates are ISO 8601 (`2024-05-14`); an empty date means unknown.
