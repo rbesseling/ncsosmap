@@ -13,6 +13,10 @@ Academic work, reports and overall figures on the 2024 unrest in New Caledonia, 
   - Nouméa: 37 municipal buildings hit and nearly 6 bn F of damage (mayor, council of 28 August 2024).
   - Dumbéa: about 2 bn F of damage (council minutes).
   - 98% of the incidents were in province Sud (province Sud, June 2026).
+- **Province Sud's first assessment** (Sud'Mag no. 14, September 2024):
+  - over 800 businesses destroyed, nearly 200 homes damaged, burned or looted, and over 20,000 jobs affected.
+  - Primary schools: 3 burned and 1 vandalised in Nouméa, 2 badly damaged in Dumbéa, 1 burned in Païta; about 1,500 pupils lost their school. This matches the map: Les Pervenches, Gustave-Lods and Les Orchidées burned in Nouméa, Louise-de-Greslan and Jack-Mainguet in Dumbéa, and Jean-Baptiste-Gustin in Païta.
+  - Public transport: over 1 bn F of damage and about 95% of ticket machines destroyed; the Karuïa and Carsud contracts were ended on 30 July 2024.
 - **People:** 14 dead, 765 police and gendarmes injured, 3,702 arrests (administrative tribunal judgments). The CNCDH counts 975 injured (765 police and gendarmes, 198 civilians) and 2,528 people held in custody from 13 May to 31 December 2024, 58% of them for offences against property. It gives 15 deaths by autumn 2025, one more than the 14 usually cited.
 - **Cost:** about €2.2 bn, €1.2 bn private and about €1 bn public (government figure cited by the CNCDH, avis A-2026-1, January 2026: https://www.cncdh.fr/sites/default/files/2026-01/26.01.29%20Avis%20Nouvelle-Cal%C3%A9donie.pdf).
 - **Province Nord:** 56 roadblock sites over 39 km of road, and all 48 public primary schools closed at some point. The acute phase ran from 13 May to mid-July, peaking from late May to mid-June (province Nord, 2024 activity report: https://www.province-nord.nc/sites/default/files/parution/rapport-activites-services-pn-2024.pdf).
