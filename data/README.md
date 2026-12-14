@@ -8,13 +8,13 @@ It is independent open-source research, not an official record. It is incomplete
 
 | File | Rows | What one row is |
 |---|---|---|
-| `buildings.csv` | 399 | A damaged building, business or site |
+| `buildings.csv` | 409 | A damaged building, business or site |
 | `barricades.csv` | 94 | A barricade or barricade area |
 | `deaths.csv` | 13 | A place where one or more people died |
 | `arrests.csv` | 9 | An arrest total for a zone, or an arrest event at a place |
 | `neighbourhood_counts.csv` | 44 | A neighbourhood, with the number of establishments on the government's riot-unemployment list |
 | `undamaged_sites.csv` | 2 | A site checked and found not damaged |
-| `sources.csv`, `source_groups.csv` | 231 links | The sources consulted, by group |
+| `sources.csv`, `source_groups.csv` | 232 links | The sources consulted, by group |
 | `costs.csv` | 3 | Headline cost estimates, in billions of CFP francs |
 | `press_reports.csv` | 294 | One dated press report about one site, in English and French, with its source link |
 | `photos.csv` | 191 | One press photo of one record: where it is published, its credit and a description |
@@ -70,7 +70,7 @@ Common to most tables:
 
 ## Provenance and reuse
 
-Sources include press reports, official publications, the New Caledonia government's open data, the business register (RIDET), published books, public Facebook posts and OpenStreetMap. Many positions were taken from OpenStreetMap (© OpenStreetMap contributors, ODbL).
+Sources include press reports, official publications, the New Caledonia government's open data, the business register (RIDET), published books, public Facebook posts, OpenStreetMap, and point data of burned buildings from a published study (Oedin et al. 2025, Ambio), supplied by its authors; rows it supports carry `Ambio (2025)` in `source`. Many positions were taken from OpenStreetMap (© OpenStreetMap contributors, ODbL).
 
 The dataset is licensed under the Open Database License (ODbL) v1.0: you may copy, adapt and share it if you credit the source and release adapted versions under the same licence. See [LICENSE.md](LICENSE.md) for the notice, what it does not cover (photos, source material, code) and the third-party terms.
 
