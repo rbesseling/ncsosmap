@@ -42,7 +42,7 @@ Open work on *NC 2024 : la carte*. Last updated 14 December 2026.
 
   Wayback has no image between May 2024 and March 2025 for most of them.
 - [ ] **Press not fully searched:** LNC and La Voix du Caillou (both paywalled; La Voix du Caillou's live blogs refused access). Coverage from late 2026 is thin.
-- [ ] **Sources not yet searched** (suggested 14 December 2026, in rough order of payoff):
+- [ ] **Sources not yet searched** (suggested 14 December 2026; tenders, council minutes, courts, reports and academic work were searched the same day, and imagery and OpenStreetMap are in progress):
   - Copernicus Emergency Management Service: check for a damage-mapping activation for New Caledonia in May 2024. Quick, and could settle a lot.
   - Public tenders (marchés publics NC, BOAMP): demolition and rebuilding notices for burned public buildings, with addresses.
   - Commune council minutes (Nouméa, Dumbéa, Mont-Dore, Païta): lists of damaged and demolished buildings.
@@ -53,6 +53,19 @@ Open work on *NC 2024 : la carte*. Last updated 14 December 2026.
   - Parliamentary, Cour des comptes and CESE reports; IEOM and CCI damage figures.
   - HAL and OpenEdition for academic work on the crisis.
   - Europresse (via a university login) for LNC articles; INA and NC la 1ère video archives.
+- [ ] **Leads from the 14 December document search, not yet placed or confirmed:**
+  - Government "SEMM" site at Doniambo: 630 M F rebuilding line in the 2025 budget, separate from the DAPM docks (BLD-0075). What SEMM is and where it stands is not yet known.
+  - Notary's office of Maître Philippe Rouvray, Nouméa: premises destroyed in May 2024 (government decisions, 6 November 2024). No address found.
+  - Macadam Partage premises, Doniambo: 30 M F in Nouméa's 2026 rebuilding programme. No description.
+  - Darty after-sales dock, Pont-des-Français (LNC, 9 August 2024), and Conforama (place not given).
+  - New FSH head office under construction, Koutio: damaged during the riots (IEOM 2024 report).
+  - Espace Import (Cafom group): three of seven stores and two warehouses destroyed on 14–16 May (TA judgment 2400820). The stores are not named.
+  - Jeandot group: a body shop and two other dealerships lost, not located.
+  - Générale d'Optique, Nouméa: looted and burned around 13 May (Acuité, 23 May 2024). Its Kenu-In shop is already in the Kenu-In record.
+  - Food bank (BANC) and the Centre d'accueil de Nouville: rebuilding is funded, but damage is not stated.
+  - Unopened riot-damage judgments of the administrative tribunal (juridoc.gouv.nc was down): 2500725, 2500126, 2500612, 2500874, 2500664, 2500891, 2500732, 2500646, 2600030, 2500650, 2400514, 2400521.
+- [ ] **Position checks:** BLD-0146 (Dumbéa technical services: the mayor speaks of docks at the Delmas stadium), BLD-0119 (Vival at 60 avenue d'Auteuil, next to Studio 56) and BLD-0015/0016 (Nouméa minutes place the health department and workshops at Montravel).
+- [ ] **Collège de Normandie (BLD-0141):** a fire on 30 November 2024 falls after the period the map covers. Decide whether the map's period should extend.
 - [ ] **Two OSM car-wash buildings** near -22.2313, 166.4817: now on the map from the Ambio points (BLD-0406) and confirmed by satellite imagery. Nothing left to do unless a press source turns up.
 
 ## Site and data
