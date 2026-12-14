@@ -8,13 +8,13 @@ It is independent open-source research, not an official record. It is incomplete
 
 | File | Rows | What one row is |
 |---|---|---|
-| `buildings.csv` | 420 | A damaged building, business or site |
+| `buildings.csv` | 419 | A damaged building, business or site |
 | `barricades.csv` | 94 | A barricade or barricade area |
 | `deaths.csv` | 13 | A place where one or more people died |
 | `arrests.csv` | 9 | An arrest total for a zone, or an arrest event at a place |
 | `neighbourhood_counts.csv` | 44 | A neighbourhood, with the number of establishments on the government's riot-unemployment list |
 | `undamaged_sites.csv` | 2 | A site checked and found not damaged |
-| `sources.csv`, `source_groups.csv` | 235 links | The sources consulted, by group |
+| `sources.csv`, `source_groups.csv` | 236 links | The sources consulted, by group |
 | `costs.csv` | 3 | Headline cost estimates, in billions of CFP francs |
 | `press_reports.csv` | 294 | One dated press report about one site, in English and French, with its source link |
 | `photos.csv` | 191 | One press photo of one record: where it is published, its credit and a description |
