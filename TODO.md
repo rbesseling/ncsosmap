@@ -42,6 +42,17 @@ Open work on *NC 2024 : la carte*. Last updated 14 December 2026.
 
   Wayback has no image between May 2024 and March 2025 for most of them.
 - [ ] **Press not fully searched:** LNC and La Voix du Caillou (both paywalled; La Voix du Caillou's live blogs refused access). Coverage from late 2026 is thin.
+- [ ] **Sources not yet searched** (suggested 14 December 2026, in rough order of payoff):
+  - Copernicus Emergency Management Service: check for a damage-mapping activation for New Caledonia in May 2024. Quick, and could settle a lot.
+  - Public tenders (marchés publics NC, BOAMP): demolition and rebuilding notices for burned public buildings, with addresses.
+  - Commune council minutes (Nouméa, Dumbéa, Mont-Dore, Païta): lists of damaged and demolished buildings.
+  - Court decisions (Légifrance, Judilibre, Conseil d'État): insurance and State-liability cases naming buildings and dates.
+  - JONC and Province Sud official acts: demolition, rebuilding and business-aid decisions.
+  - Business closures and liquidations (RIDET, legal notices) since May 2024.
+  - Georep.nc aerial imagery after May 2024, and the OpenStreetMap edit history (buildings marked as ruins).
+  - Parliamentary, Cour des comptes and CESE reports; IEOM and CCI damage figures.
+  - HAL and OpenEdition for academic work on the crisis.
+  - Europresse (via a university login) for LNC articles; INA and NC la 1ère video archives.
 - [ ] **Two OSM car-wash buildings** near -22.2313, 166.4817: now on the map from the Ambio points (BLD-0406) and confirmed by satellite imagery. Nothing left to do unless a press source turns up.
 
 ## Site and data
