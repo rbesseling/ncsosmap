@@ -42,7 +42,7 @@ Open work on *NC 2024 : la carte*. Last updated 14 December 2026.
 
   Wayback has no image between May 2024 and March 2025 for most of them.
 - [ ] **Press not fully searched:** LNC and La Voix du Caillou (both paywalled; La Voix du Caillou's live blogs refused access). Coverage from late 2026 is thin.
-- [ ] **Sources not yet searched** (suggested 14 December 2026; tenders, council minutes, courts, reports and academic work were searched the same day, and imagery and OpenStreetMap are in progress):
+- [ ] **Sources not yet searched** (suggested 14 December 2026; tenders, council minutes, courts, reports and academic work were searched the same day, and Copernicus, Georep and OpenStreetMap history the same day):
   - Copernicus Emergency Management Service: check for a damage-mapping activation for New Caledonia in May 2024. Quick, and could settle a lot.
   - Public tenders (marchés publics NC, BOAMP): demolition and rebuilding notices for burned public buildings, with addresses.
   - Commune council minutes (Nouméa, Dumbéa, Mont-Dore, Païta): lists of damaged and demolished buildings.
@@ -64,6 +64,17 @@ Open work on *NC 2024 : la carte*. Last updated 14 December 2026.
   - Générale d'Optique, Nouméa: looted and burned around 13 May (Acuité, 23 May 2024). Its Kenu-In shop is already in the Kenu-In record.
   - Food bank (BANC) and the Centre d'accueil de Nouville: rebuilding is funded, but damage is not stated.
   - Unopened riot-damage judgments of the administrative tribunal (juridoc.gouv.nc was down): 2500725, 2500126, 2500612, 2500874, 2500664, 2500891, 2500732, 2500646, 2600030, 2500650, 2400514, 2400521.
+- [ ] **Leads from the 14 December imagery and OpenStreetMap search:**
+  - Copernicus EMS has no public activation for the unrest. Two non-public activations, EMSR723 and EMSR724, fall in the riot week (17–23 May 2024). It is not known what they cover. You could ask Copernicus EMS.
+  - Georep's restricted SERAIL HD imagery may hold drone captures from after May 2024. Look at the inconclusive Ambio points (BLD-0400 to 0409) in the explorer (explorateur-carto.georep.nc) and its "Dates du fond imagerie GNC" layer. The SERAIL aerial survey flown from October 2025 is due as a 10 cm orthophoto in 2026.
+  - OpenStreetMap edits that mark buildings as ruins or deleted since 2024. These are single sources from mappers:
+    - the Médipôle commercial building, 33 boulevard Joseph-Wamytan, Koutio: Burger King, La Winerie and an optician; deleted in 2026, tagged "ruine"; 85 m from BLD-0253
+    - 378 rue Jacques-Iékawé, Saint-Quentin: set to ruins in 2026, in an edit noting "exaction 2024"
+    - the Ducos presqu'île media library, 3 rue Marcel-Petron (cause unknown)
+    - Gitem and Atlas furniture in Ducos (deleted 2026, cause unknown)
+    - Anse Vata beach structures (deleted 2025, cause unknown)
+
+    Full results: the research session's OSM changeset scan, which is not kept. Rerun from the OSM API changeset list if needed; Overpass was down.
 - [ ] **Position checks:** BLD-0146 (Dumbéa technical services: the mayor speaks of docks at the Delmas stadium), BLD-0119 (Vival at 60 avenue d'Auteuil, next to Studio 56) and BLD-0015/0016 (Nouméa minutes place the health department and workshops at Montravel).
 - [ ] **Collège de Normandie (BLD-0141):** a fire on 30 November 2024 falls after the period the map covers. Decide whether the map's period should extend.
 - [ ] **Two OSM car-wash buildings** near -22.2313, 166.4817: now on the map from the Ambio points (BLD-0406) and confirmed by satellite imagery. Nothing left to do unless a press source turns up.
