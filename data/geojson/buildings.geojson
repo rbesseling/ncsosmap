@@ -687,9 +687,10 @@
 "place": "Saint-Louis, Mont-Dore",
 "status": "b",
 "exact": 1,
-"note": "Mission church burned in July 2024.",
-"note_fr": "Église de la mission incendiée en juillet 2024.",
-"source": "La 1ère",
+"note": "Mission church burned in July 2024. Caledonia TV's news of 17 July reports the church burned the evening before.",
+"note_fr": "Église de la mission incendiée en juillet 2024. Le journal de Caledonia TV du 17 juillet fait état de l'incendie de l'église la veille au soir.",
+"source": "La 1ère / Caledonia TV news",
+"source_fr": "La 1ère / Journal de Caledonia TV",
 "type": "worship",
 "date": "2024-07-16",
 "date_approx": 0
@@ -1666,9 +1667,10 @@
 "place": "La Roche, Maré",
 "status": "p",
 "exact": 1,
-"note": "Administrative offices burned, 16–17 June 2024.",
-"note_fr": "Bureaux administratifs incendiés, 16-17 juin 2024.",
-"source": "La 1ère",
+"note": "Administrative offices burned, 16–17 June 2024. Caledonia TV reported further theft and damage at the collège in August 2024, after months of thefts and fires.",
+"note_fr": "Bureaux administratifs incendiés, 16-17 juin 2024. Caledonia TV a fait état de nouveaux vols et dégradations au collège en août 2024, après des mois de vols et d'incendies.",
+"source": "La 1ère / Caledonia TV news",
+"source_fr": "La 1ère / Journal de Caledonia TV",
 "type": "school",
 "date": "2024-06-17",
 "date_approx": 0
@@ -1765,9 +1767,10 @@
 "place": "Tyé, Poindimié",
 "status": "p",
 "exact": 0,
-"note": "Listed mission church hit by seven simultaneous fires, 14 August 2024. A 24-year-old man was arrested on 9 October 2024 for setting curtains alight in the church, which had been left open; La 1ère reports he was sentenced to two years in prison, one suspended. Province Nord's 2024 activity report names it the listed church of Sacré-Cœur de Cié (Tyé), hit by deliberate fires.",
-"note_fr": "Église de mission classée touchée par sept départs de feu simultanés, 14 août 2024. Un homme de 24 ans a été interpellé le 9 octobre 2024 pour avoir mis le feu aux rideaux de l'église, restée ouverte ; La 1ère rapporte qu'il a été condamné à deux ans de prison, dont un avec sursis. Le rapport d'activité 2024 de la province Nord la nomme église classée du Sacré-Cœur de Cié (Tyé), victime d'incendies volontaires.",
-"source": "La 1ère / Province Nord",
+"note": "Listed mission church hit by seven simultaneous fires, 14 August 2024. A 24-year-old man was arrested on 9 October 2024 for setting curtains alight in the church, which had been left open; La 1ère reports he was sentenced to two years in prison, one suspended. Province Nord's 2024 activity report names it the listed church of Sacré-Cœur de Cié (Tyé), hit by deliberate fires. The haut-commissaire condemned the attack on a church in Poindimié on 14 August 2024; this was kept as a separate record (BLD-0155) until December 2026 and is taken to be the same event. Caledonia TV's news of 14 August reports the mission church partly burned.",
+"note_fr": "Église de mission classée touchée par sept départs de feu simultanés, 14 août 2024. Un homme de 24 ans a été interpellé le 9 octobre 2024 pour avoir mis le feu aux rideaux de l'église, restée ouverte ; La 1ère rapporte qu'il a été condamné à deux ans de prison, dont un avec sursis. Le rapport d'activité 2024 de la province Nord la nomme église classée du Sacré-Cœur de Cié (Tyé), victime d'incendies volontaires. Le haut-commissaire a condamné le 14 août 2024 l'attaque d'une église à Poindimié ; elle faisait l'objet d'une fiche séparée (BLD-0155) jusqu'en décembre 2026 et est considérée comme le même événement. Le journal de Caledonia TV du 14 août fait état de l'église de la mission partiellement incendiée.",
+"source": "La 1ère / Province Nord / Haut-commissariat / Caledonia TV news",
+"source_fr": "La 1ère / Province Nord / Haut-commissariat / Journal de Caledonia TV",
 "type": "worship",
 "date": "2024-08-14",
 "date_approx": 0
@@ -3846,30 +3849,6 @@
 },
 {
 "type": "Feature",
-"id": "BLD-0155",
-"geometry": {
-"type": "Point",
-"coordinates": [
-165.33185,
--20.9358
-]
-},
-"properties": {
-"id": "BLD-0155",
-"name": "Église de Poindimié",
-"place": "Poindimié",
-"status": "p",
-"exact": 1,
-"note": "Attempted arson, condemned by the haut-commissaire on 14 August 2024.",
-"note_fr": "Tentative d'incendie volontaire, condamnée par le haut-commissaire le 14 août 2024.",
-"source": "Haut-commissariat",
-"type": "worship",
-"date": "2024-08-13",
-"date_approx": 1
-}
-},
-{
-"type": "Feature",
 "id": "BLD-0156",
 "geometry": {
 "type": "Point",
@@ -5327,9 +5306,10 @@
 "place": "Nouville, Nouméa",
 "status": "p",
 "exact": 0,
-"note": "Three bin fires were set in the common areas and a guard was assaulted; the fires did not reach the buildings and damage was very limited (LNC, 26 September 2024). LNC dates this to the evening of Wednesday 25 September; the blog Une Khâgne aux antipodes gives the evening of 24 September. Placed on the campus, not the building.",
-"note_fr": "Trois feux de poubelles ont été allumés dans les parties communes et un gardien a été agressé ; le feu n'a pas atteint les bâtiments et les dégâts sont très limités (LNC, 26 septembre 2024). LNC situe les faits le mercredi 25 septembre au soir ; le blog Une Khâgne aux antipodes donne le 24 septembre au soir. Placé sur le campus, non sur le bâtiment.",
-"source": "Blog Une Khâgne aux antipodes / Ambio (2025) / LNC",
+"note": "Three bin fires were set in the common areas and a guard was assaulted; the fires did not reach the buildings and damage was very limited (LNC, 26 September 2024). LNC dates this to the evening of Wednesday 25 September; the blog Une Khâgne aux antipodes gives the evening of 24 September. Placed on the campus, not the building. Caledonia TV's news of 26 September also places the attempted arson in the night of Wednesday 25 to Thursday 26 September.",
+"note_fr": "Trois feux de poubelles ont été allumés dans les parties communes et un gardien a été agressé ; le feu n'a pas atteint les bâtiments et les dégâts sont très limités (LNC, 26 septembre 2024). LNC situe les faits le mercredi 25 septembre au soir ; le blog Une Khâgne aux antipodes donne le 24 septembre au soir. Placé sur le campus, non sur le bâtiment. Le journal de Caledonia TV du 26 septembre situe lui aussi la tentative d'incendie criminel dans la nuit du mercredi 25 au jeudi 26 septembre.",
+"source": "Blog Une Khâgne aux antipodes / Ambio (2025) / LNC / Caledonia TV news",
+"source_fr": "Blog Une Khâgne aux antipodes / Ambio (2025) / LNC / Journal de Caledonia TV",
 "type": "school",
 "date": "2024-09-25",
 "date_approx": 0
@@ -10585,6 +10565,32 @@
 "source": "Province Sud (2026)",
 "type": "public",
 "date": null,
+"date_approx": 1
+}
+},
+{
+"type": "Feature",
+"id": "BLD-0423",
+"geometry": {
+"type": "Point",
+"coordinates": [
+167.89779,
+-21.50021
+]
+},
+"properties": {
+"id": "BLD-0423",
+"name": "Collège de Taremen",
+"place": "Tuo, Maré, Loyalty Islands",
+"place_fr": "Tuo, Maré, îles Loyauté",
+"status": "p",
+"exact": 1,
+"note": "Caledonia TV's news of 11 September 2024 reports a fire in a room of the collège. Extent of the damage not known. Placed on the school as mapped in OpenStreetMap.",
+"note_fr": "Le journal de Caledonia TV du 11 septembre 2024 fait état de l'incendie d'un local du collège. Ampleur des dégâts inconnue. Placé sur l'établissement tel que cartographié dans OpenStreetMap.",
+"source": "Caledonia TV news",
+"source_fr": "Journal de Caledonia TV",
+"type": "school",
+"date": "2024-09-10",
 "date_approx": 1
 }
 }

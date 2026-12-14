@@ -77,6 +77,8 @@ Open work on *NC 2024 : la carte*. Last updated 14 December 2026.
     Full results: the research session's OSM changeset scan, which is not kept. Rerun from the OSM API changeset list if needed; Overpass was down.
 - [ ] **Atir dialysis team offices** (Greater Nouméa) were ransacked after 13 May 2024 (Baroux et al. 2024, Bull Dial Domic). Find the address before mapping.
 - [ ] **Haut-commissariat report** *Délinquance en Nouvelle-Calédonie : bilan 2024 et stratégie 2025*, p. 30 on damage (cited by the CNCDH). Not found online.
+- [ ] **Red Cross premises in Païta:** a Caledonia TV item of about 26–27 June 2024 ("École, gendarmerie et la Croix-Rouge incendiés à Paita", https://www.youtube.com/watch?v=dGV36dluTsY) reports it burned. The school and gendarmerie are probably BLD-0139 and BLD-0111. Find the Red Cross address.
+- [ ] **YouTube video pages** were blocked (bot check), so the full descriptions and auto-captions of Caledonia TV's daily news, which could date many first-week fires, were not read. Try from a normal browser.
 - [ ] **Position checks:** BLD-0146 (Dumbéa technical services: the mayor speaks of docks at the Delmas stadium), BLD-0119 (Vival at 60 avenue d'Auteuil, next to Studio 56) and BLD-0015/0016 (Nouméa minutes place the health department and workshops at Montravel).
 - [ ] **Collège de Normandie (BLD-0141):** a fire on 30 November 2024 falls after the period the map covers. Decide whether the map's period should extend.
 - [ ] **Two OSM car-wash buildings** near -22.2313, 166.4817: now on the map from the Ambio points (BLD-0406) and confirmed by satellite imagery. Nothing left to do unless a press source turns up.
