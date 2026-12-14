@@ -10313,6 +10313,251 @@
 "date": "2024-05-16",
 "date_approx": 1
 }
+},
+{
+"type": "Feature",
+"id": "BLD-0411",
+"geometry": {
+"type": "Point",
+"coordinates": [
+166.44827,
+-22.23922
+]
+},
+"properties": {
+"id": "BLD-0411",
+"name": "But Cosy furniture store, Ducos",
+"name_fr": "Magasin d’ameublement But Cosy, Ducos",
+"place": "61 rue Fernand-Forest, Ducos, Nouméa",
+"status": "b",
+"exact": 0,
+"note": "The warehouse of the furniture store burned in the night of 14–15 May 2024, “as did the buildings around it”; firefighters were there from 2 a.m. for eight hours (La Voix du Caillou, 15 May). The competition authority’s decision of June 2026 says the store at 61 rue Fernand-Forest was destroyed in the riots; a replacement is planned at no. 52. Named in the list of premises burned or set on fire in Le reporter indépendant’s Facebook post of 16 May 2024. Placed at the address it shares with CLPI Systems.",
+"note_fr": "L’entrepôt du magasin d’ameublement a brûlé dans la nuit du 14 au 15 mai 2024, « ainsi que les bâtiments autour » ; les pompiers y sont restés de 2 h du matin pendant huit heures (La Voix du Caillou, 15 mai). La décision de l’Autorité de la concurrence de juin 2026 indique que le magasin du 61 rue Fernand-Forest a été détruit lors des émeutes ; un nouveau magasin est prévu au n° 52. Cité dans la liste des établissements incendiés de la publication Facebook du Reporter indépendant du 16 mai 2024. Placé à l’adresse qu’il partage avec CLPI Systems.",
+"source": "La Voix du Caillou / Competition authority / Facebook (Le reporter indépendant)",
+"type": "retail",
+"date": "2024-05-15",
+"date_approx": 0
+}
+},
+{
+"type": "Feature",
+"id": "BLD-0412",
+"geometry": {
+"type": "Point",
+"coordinates": [
+166.44219,
+-22.26533
+]
+},
+"properties": {
+"id": "BLD-0412",
+"name": "Province Sud technical centre (DAEM)",
+"name_fr": "Pôle technique de la province Sud (DAEM)",
+"place": "1 rue Édouard-Unger, Vallée-du-Tir, Nouméa",
+"status": "b",
+"exact": 0,
+"note": "Technical centre of the province’s planning, equipment and resources directorate, opened in April 2024 for about 140 staff. Set on fire twice in the first two weeks of the riots (LNC, April 2025); the province has since launched its renovation. Named in the list of premises burned or set on fire in Le reporter indépendant’s Facebook post of 16 May 2024, as “a priori under control”. Placed at the site’s address point.",
+"note_fr": "Pôle technique de la direction de l’aménagement, de l’équipement et des moyens de la province, inauguré en avril 2024 pour environ 140 agents. Incendié à deux reprises au cours des deux premières semaines des émeutes (LNC, avril 2025) ; la province en a depuis lancé la rénovation. Cité dans la liste des établissements incendiés de la publication Facebook du Reporter indépendant du 16 mai 2024, comme « a priori maîtrisé ». Placé au point d’adresse du site.",
+"source": "LNC / Facebook (Le reporter indépendant)",
+"type": "public",
+"date": "2024-05-16",
+"date_approx": 1
+}
+},
+{
+"type": "Feature",
+"id": "BLD-0413",
+"geometry": {
+"type": "Point",
+"coordinates": [
+166.46708,
+-22.20897
+]
+},
+"properties": {
+"id": "BLD-0413",
+"name": "Hôtel de ville de Dumbéa",
+"place": "Koutio, Dumbéa",
+"status": "p",
+"exact": 1,
+"note": "Part of the town hall was set on fire (DNC, 7 June 2024). Named in the list of premises burned or set on fire in Le reporter indépendant’s Facebook post of 16 May 2024, which says a fire started in the wedding hall was put out.",
+"note_fr": "Une partie de la mairie a été incendiée (DNC, 7 juin 2024). Cité dans la liste des établissements incendiés de la publication Facebook du Reporter indépendant du 16 mai 2024, qui indique qu’un départ de feu dans la salle des mariages a été maîtrisé.",
+"source": "DNC / Facebook (Le reporter indépendant)",
+"type": "public",
+"date": "2024-05-16",
+"date_approx": 1
+}
+},
+{
+"type": "Feature",
+"id": "BLD-0414",
+"geometry": {
+"type": "Point",
+"coordinates": [
+166.47396,
+-22.20724
+]
+},
+"properties": {
+"id": "BLD-0414",
+"name": "Former gendarmerie, Koutio",
+"name_fr": "Ancienne gendarmerie de Koutio",
+"place": "Avenue Numa-Joubert, Koutio, Dumbéa",
+"status": "b",
+"exact": 0,
+"note": "Former Dumbéa gendarmerie station, vacated in 2022 when the brigade moved to Dumbéa-sur-Mer. Named in the list of premises burned or set on fire in Le reporter indépendant’s Facebook post of 16 May 2024. The commune lists a former gendarmerie among buildings demolished after the unrest, probably this one. Placed where OpenStreetMap still maps the old station.",
+"note_fr": "Ancienne brigade de gendarmerie de Dumbéa, libérée en 2022 lors du déménagement à Dumbéa-sur-Mer. Cité dans la liste des établissements incendiés de la publication Facebook du Reporter indépendant du 16 mai 2024. La commune cite une ancienne gendarmerie parmi les bâtiments démolis après les émeutes, probablement celle-ci. Placé là où OpenStreetMap situe encore l’ancienne brigade.",
+"source": "Facebook (Le reporter indépendant)",
+"type": "public",
+"date": "2024-05-16",
+"date_approx": 1
+}
+},
+{
+"type": "Feature",
+"id": "BLD-0415",
+"geometry": {
+"type": "Point",
+"coordinates": [
+166.46391,
+-22.26994
+]
+},
+"properties": {
+"id": "BLD-0415",
+"name": "Commissariat de Magenta",
+"place": "39 rue du 18-Juin, Magenta, Nouméa",
+"status": "p",
+"exact": 1,
+"note": "Named in the list of premises burned or set on fire in Le reporter indépendant’s Facebook post of 16 May 2024: a fire was started on the doors of the police station and quickly put out by the police. That list is the only source found.",
+"note_fr": "Cité dans la liste des établissements incendiés de la publication Facebook du Reporter indépendant du 16 mai 2024 : un début de feu sur les portes du commissariat, vite maîtrisé par les forces de l’ordre. Cette liste est la seule source trouvée.",
+"source": "Facebook (Le reporter indépendant)",
+"type": "public",
+"date": "2024-05-16",
+"date_approx": 1
+}
+},
+{
+"type": "Feature",
+"id": "BLD-0416",
+"geometry": {
+"type": "Point",
+"coordinates": [
+166.44098,
+-22.26621
+]
+},
+"properties": {
+"id": "BLD-0416",
+"name": "Total service station, Vallée-du-Tir",
+"name_fr": "Station Total, Vallée-du-Tir",
+"place": "2 rue Georges-Clemenceau, Vallée-du-Tir, Nouméa",
+"status": "p",
+"exact": 1,
+"note": "Named in the list of premises burned or set on fire in Le reporter indépendant’s Facebook post of 16 May 2024 as “Total VDT”, with the fire put out. That list is the only source found. Taken to be the station at the Vallée-du-Tir roundabout.",
+"note_fr": "Cité dans la liste des établissements incendiés de la publication Facebook du Reporter indépendant du 16 mai 2024 sous le nom « Total VDT », feu maîtrisé. Cette liste est la seule source trouvée. Supposé être la station du rond-point de la Vallée-du-Tir.",
+"source": "Facebook (Le reporter indépendant)",
+"type": "retail",
+"date": "2024-05-16",
+"date_approx": 1
+}
+},
+{
+"type": "Feature",
+"id": "BLD-0417",
+"geometry": {
+"type": "Point",
+"coordinates": [
+166.48112,
+-22.2257
+]
+},
+"properties": {
+"id": "BLD-0417",
+"name": "Dough Pizza",
+"place": "362 rue Jacques-Iékawé, Normandie, Nouméa",
+"status": "b",
+"exact": 1,
+"note": "Named in the list of premises burned or set on fire in Le reporter indépendant’s Facebook post of 16 May 2024; an earlier part of the same list had it as awaiting verification. That list is the only source found. Placed where OpenStreetMap maps the pizzeria.",
+"note_fr": "Cité dans la liste des établissements incendiés de la publication Facebook du Reporter indépendant du 16 mai 2024 ; une partie antérieure de la même liste le donnait comme en attente de vérification. Cette liste est la seule source trouvée. Placé là où OpenStreetMap situe la pizzeria.",
+"source": "Facebook (Le reporter indépendant)",
+"type": "retail",
+"date": "2024-05-16",
+"date_approx": 1
+}
+},
+{
+"type": "Feature",
+"id": "BLD-0418",
+"geometry": {
+"type": "Point",
+"coordinates": [
+166.52562,
+-22.23013
+]
+},
+"properties": {
+"id": "BLD-0418",
+"name": "Fitness Park Mont-Dore",
+"place": "394 rue de l’Anse-de-la-Mission, Boulari, Mont-Dore",
+"status": "b",
+"exact": 0,
+"note": "Named in the list of premises burned or set on fire in Le reporter indépendant’s Facebook post of 16 May 2024 as “Fitness Park Boulari”. That list is the only source found. The chain’s website no longer lists a Mont-Dore club. Placed at the address in a business directory.",
+"note_fr": "Cité dans la liste des établissements incendiés de la publication Facebook du Reporter indépendant du 16 mai 2024 sous le nom « Fitness Park Boulari ». Cette liste est la seule source trouvée. Le site de l’enseigne ne mentionne plus de club au Mont-Dore. Placé à l’adresse d’un annuaire.",
+"source": "Facebook (Le reporter indépendant)",
+"type": "culture",
+"date": "2024-05-16",
+"date_approx": 1
+}
+},
+{
+"type": "Feature",
+"id": "BLD-0419",
+"geometry": {
+"type": "Point",
+"coordinates": [
+166.44806,
+-22.25999
+]
+},
+"properties": {
+"id": "BLD-0419",
+"name": "L’Instant Traiteur caterer",
+"name_fr": "Traiteur L’Instant Traiteur",
+"place": "Rue Dumont-d’Urville, Vallée-du-Tir, Nouméa",
+"status": "b",
+"exact": 0,
+"note": "Named in the list of premises burned or set on fire in Le reporter indépendant’s Facebook post of 16 May 2024 as “Instant Traiteur VDT”. That list is the only source found. The company went into liquidation in July 2025. Placed on the street given in directories.",
+"note_fr": "Cité dans la liste des établissements incendiés de la publication Facebook du Reporter indépendant du 16 mai 2024 sous le nom « Instant Traiteur VDT ». Cette liste est la seule source trouvée. La société a été placée en liquidation en juillet 2025. Placé sur la rue indiquée par les annuaires.",
+"source": "Facebook (Le reporter indépendant)",
+"type": "retail",
+"date": "2024-05-16",
+"date_approx": 1
+}
+},
+{
+"type": "Feature",
+"id": "BLD-0420",
+"geometry": {
+"type": "Point",
+"coordinates": [
+166.4894,
+-22.22437
+]
+},
+"properties": {
+"id": "BLD-0420",
+"name": "Licorne Sports",
+"place": "Rue Georgette-Mourin, Normandie, Nouméa",
+"status": "b",
+"exact": 0,
+"note": "Named in the list of premises burned or set on fire in Le reporter indépendant’s Facebook post of 16 May 2024 as “Licorne”. That list is the only source found. Taken to be the sports-goods supplier Licorne Sports, which the government list of riot-hit establishments places in Normandie; directories give two addresses there. Placed at the one on its Facebook page.",
+"note_fr": "Cité dans la liste des établissements incendiés de la publication Facebook du Reporter indépendant du 16 mai 2024 sous le nom « Licorne ». Cette liste est la seule source trouvée. Supposé être le fournisseur d’articles de sport Licorne Sports, que la liste gouvernementale des établissements touchés situe à Normandie ; les annuaires donnent deux adresses. Placé à celle de sa page Facebook.",
+"source": "Facebook (Le reporter indépendant)",
+"type": "retail",
+"date": "2024-05-16",
+"date_approx": 1
+}
 }
 ]
 }
