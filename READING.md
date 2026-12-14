@@ -13,7 +13,9 @@ Academic work, reports and overall figures on the 2024 unrest in New Caledonia, 
   - Nouméa: 37 municipal buildings hit and nearly 6 bn F of damage (mayor, council of 28 August 2024).
   - Dumbéa: about 2 bn F of damage (council minutes).
   - 98% of the incidents were in province Sud (province Sud, June 2026).
-- **People:** 14 dead, 765 police and gendarmes injured, 3,702 arrests (administrative tribunal judgments).
+- **People:** 14 dead, 765 police and gendarmes injured, 3,702 arrests (administrative tribunal judgments). The CNCDH counts 975 injured (765 police and gendarmes, 198 civilians) and 2,528 people held in custody from 13 May to 31 December 2024, 58% of them for offences against property. It gives 15 deaths by autumn 2025, one more than the 14 usually cited.
+- **Cost:** about €2.2 bn, €1.2 bn private and about €1 bn public (government figure cited by the CNCDH, avis A-2026-1, January 2026: https://www.cncdh.fr/sites/default/files/2026-01/26.01.29%20Avis%20Nouvelle-Cal%C3%A9donie.pdf).
+- **Province Nord:** 56 roadblock sites over 39 km of road, and all 48 public primary schools closed at some point. The acute phase ran from 13 May to mid-July, peaking from late May to mid-June (province Nord, 2024 activity report: https://www.province-nord.nc/sites/default/files/parution/rapport-activites-services-pn-2024.pdf).
 
 Sources:
 - IEOM 2024: https://www.ieom.fr/IMG/pdf/rapport_annuel_nc_2024_page_a_page_bat.pdf
@@ -36,7 +38,7 @@ Only the Ambio paper (Oedin et al. 2025, already used for the map) contains a ma
 - **Dreyfus, J.-D. (2026).** Note on the Allianz ruling, AJCT (halshs-05566473). **Touzain, A. (2026).** Riots and insurance, Lexbase (hal-05651737).
 - **Leroy Desfeux & Preteseille (2025).** The state of emergency, *Revue des droits de l'homme*. https://doi.org/10.4000/13ik0
 - **Meyer, N. (2025).** The mediation mission, *RDLF*. https://doi.org/10.4000/1319w
-- **Moury et al. (2025).** Attacks on the health system, *Journal of Global Health* 15:03004. https://doi.org/10.7189/jogh.15.03004, *unchecked*; it may name health facilities.
+- **Moury et al. (2025).** "Colonial transition as a major mediator of global health transition: lessons from the 2024 New Caledonia crisis", *Journal of Global Health* 15:03004. https://doi.org/10.7189/jogh.15.03004. It names no facility; its supplementary map marks about 14 Greater Nouméa health facilities as damaged in September 2024.
 - **Health studies:**
   - Dumas et al. 2025: health workers (hal-05521565).
   - Mongardi et al. 2025: neurosurgery (hal-05633029).
@@ -54,4 +56,4 @@ Only the Ambio paper (Oedin et al. 2025, already used for the map) contains a ma
   - Angleviel (ed.), *Dépasser la crise insurrectionnelle de 2024* (Edilivre, 2025).
   - Roger, *L'archipel de la discorde* (Cerf, 2025).
 - **Bibliography:** BnF, *Le processus d'autodétermination de la Nouvelle-Calédonie* (November 2025). https://www.bnf.fr/sites/default/files/2025-11/Le%20processus%20d%27autod%C3%A9termination%20de%20la%20Nouvelle-Cal%C3%A9donie%20-%20Bibliographie.pdf
-- **Advisory opinion:** CNCDH, avis A-2026-1, « Nouvelle-Calédonie et droits fondamentaux : une analyse de la crise de 2024 » (JORF). https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000053483190, *unchecked*.
+- **Advisory opinion:** CNCDH, avis A-2026-1, « Nouvelle-Calédonie et droits fondamentaux : une analyse de la crise de 2024 » (JORF). https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000053483190 (PDF on cncdh.fr, linked above). It names no damaged site except the Camp-Est prison mutinies of 13–14 May.

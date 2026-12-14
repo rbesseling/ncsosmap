@@ -75,6 +75,8 @@ Open work on *NC 2024 : la carte*. Last updated 14 December 2026.
     - Anse Vata beach structures (deleted 2025, cause unknown)
 
     Full results: the research session's OSM changeset scan, which is not kept. Rerun from the OSM API changeset list if needed; Overpass was down.
+- [ ] **Atir dialysis team offices** (Greater Nouméa) were ransacked after 13 May 2024 (Baroux et al. 2024, Bull Dial Domic). Find the address before mapping.
+- [ ] **Haut-commissariat report** *Délinquance en Nouvelle-Calédonie : bilan 2024 et stratégie 2025*, p. 30 on damage (cited by the CNCDH). Not found online.
 - [ ] **Position checks:** BLD-0146 (Dumbéa technical services: the mayor speaks of docks at the Delmas stadium), BLD-0119 (Vival at 60 avenue d'Auteuil, next to Studio 56) and BLD-0015/0016 (Nouméa minutes place the health department and workshops at Montravel).
 - [ ] **Collège de Normandie (BLD-0141):** a fire on 30 November 2024 falls after the period the map covers. Decide whether the map's period should extend.
 - [ ] **Two OSM car-wash buildings** near -22.2313, 166.4817: now on the map from the Ambio points (BLD-0406) and confirmed by satellite imagery. Nothing left to do unless a press source turns up.

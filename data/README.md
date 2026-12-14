@@ -14,7 +14,7 @@ It is independent open-source research, not an official record. It is incomplete
 | `arrests.csv` | 9 | An arrest total for a zone, or an arrest event at a place |
 | `neighbourhood_counts.csv` | 44 | A neighbourhood, with the number of establishments on the government's riot-unemployment list |
 | `undamaged_sites.csv` | 2 | A site checked and found not damaged |
-| `sources.csv`, `source_groups.csv` | 247 links | The sources consulted, by group |
+| `sources.csv`, `source_groups.csv` | 249 links | The sources consulted, by group |
 | `costs.csv` | 3 | Headline cost estimates, in billions of CFP francs |
 | `press_reports.csv` | 294 | One dated press report about one site, in English and French, with its source link |
 | `photos.csv` | 191 | One press photo of one record: where it is published, its credit and a description |
